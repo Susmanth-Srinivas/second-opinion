@@ -1,0 +1,24 @@
+# Week 1. Versions get pinned once the environment is working.
+
+# Data and modeling
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+
+# Database
+sqlalchemy
+psycopg[binary]
+
+# API
+fastapi
+uvicorn
+pydantic
+
+# AWS and config
+boto3
+python-dotenv
+
+# Testing
+pytest
