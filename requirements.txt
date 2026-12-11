@@ -1,24 +1,24 @@
-# Week 1. Versions get pinned once the environment is working.
+# Week 1. Pinned to the versions installed and tested on Python 3.12.
 
 # Data and modeling
-pandas
-numpy
-scikit-learn
-xgboost
-shap
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+xgboost==3.4.1
+shap==0.54.1
 
 # Database
-sqlalchemy
-psycopg[binary]
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
 
 # API
-fastapi
-uvicorn
-pydantic
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic==2.14.4
 
 # AWS and config
-boto3
-python-dotenv
+boto3==1.44.22
+python-dotenv==1.2.4
 
 # Testing
-pytest
+pytest==9.2.0
