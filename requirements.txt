@@ -17,7 +17,7 @@ uvicorn==0.56.0
 pydantic==2.14.4
 
 # AWS and config
-boto3==1.44.22
+boto3[crt]==1.44.22
 python-dotenv==1.2.4
 
 # Testing
