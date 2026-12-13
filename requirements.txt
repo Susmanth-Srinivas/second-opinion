@@ -20,5 +20,8 @@ pydantic==2.14.4
 boto3[crt]==1.44.22
 python-dotenv==1.2.4
 
+# Data download
+kagglehub==1.0.3
+
 # Testing
 pytest==9.2.0
