@@ -18,6 +18,7 @@ class Scorer:
         self.numeric_features = bundle["numeric_features"]
         self.categorical_features = bundle["categorical_features"]
         self.typical_values = bundle["typical_values"]
+        self.model_version = bundle.get("trained_on", "unknown")
         self.add_features = add_features
         self.make_reason = make_reason
         self.explainer = explain.build_explainer(self.pipeline)
@@ -26,6 +27,8 @@ class Scorer:
         """Return the risk score and the top reasons that raised it."""
         columns = self.numeric_features + self.categorical_features
         row = self.add_features(pd.DataFrame([case]))[columns]
+        # A missing number arrives as None. The model needs it as NaN.
+        row = row.astype({name: float for name in self.numeric_features})
 
         probability = float(self.pipeline.predict_proba(row)[0, 1])
 

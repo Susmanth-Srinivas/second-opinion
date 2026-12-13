@@ -1,0 +1,88 @@
+"""The scoring API.
+
+Run from the project root:
+    uvicorn second_opinion.api.main:app --reload
+
+Then open http://127.0.0.1:8000/docs to try it in the browser.
+"""
+
+import os
+from contextlib import asynccontextmanager
+from typing import Optional, Union
+
+from dotenv import load_dotenv
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+from second_opinion.api import audit
+from second_opinion.data_loading import storage
+from second_opinion.domains.lending import decision as lending_decision
+from second_opinion.domains.lending.schema import LoanApplication
+from second_opinion.domains.lending.scorer import MODEL_PATH, MODEL_S3_KEY, load_scorer
+
+DOMAIN = "lending"
+
+
+class Reason(BaseModel):
+    feature: str
+    reason: str
+    value: Optional[Union[float, str]]
+    typical_value: Optional[float]
+    impact: float
+
+
+class ScoreResponse(BaseModel):
+    decision_id: int
+    score: float
+    decision: str
+    reasons: list[Reason]
+    model_version: str
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Runs once when the API starts: load settings, the model and the table."""
+    load_dotenv(".env")
+    app.state.database_url = os.environ["DATABASE_URL"]
+
+    # Use the local model file. If it is missing, fetch it from S3.
+    if not MODEL_PATH.exists():
+        storage.download_file(MODEL_S3_KEY, MODEL_PATH)
+    app.state.scorer = load_scorer(MODEL_PATH)
+
+    audit.create_decisions_table(app.state.database_url)
+    yield
+
+
+app = FastAPI(title="Second Opinion", lifespan=lifespan)
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.post("/score", response_model=ScoreResponse)
+def score(application: LoanApplication) -> ScoreResponse:
+    """Score a loan application, decide, explain, and log the decision."""
+    scorer = app.state.scorer
+    result = scorer.score(application.to_case())
+    decision = lending_decision.make_decision(result["score"])
+
+    decision_id = audit.log_decision(
+        app.state.database_url,
+        domain=DOMAIN,
+        model_version=scorer.model_version,
+        score=result["score"],
+        decision=decision,
+        reasons=result["reasons"],
+        request=application.model_dump(mode="json"),
+    )
+
+    return ScoreResponse(
+        decision_id=decision_id,
+        score=result["score"],
+        decision=decision,
+        reasons=result["reasons"],
+        model_version=scorer.model_version,
+    )

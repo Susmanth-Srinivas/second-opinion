@@ -143,10 +143,68 @@ Limits to keep in mind:
 The saved model file holds the fitted pipeline, the feature names and the
 typical values. It is stored locally in `models/` (ignored by Git) and in S3.
 
+## From score to decision (day 5)
+
+The API turns the score into one of three decisions:
+
+| Decision | Score | Share of 2014 loans | Defaulted |
+|---|---|---|---|
+| approve | below 0.15 | 66.8% | 9.2% |
+| review (a person looks at it) | 0.15 to below 0.30 | 29.0% | 21.4% |
+| decline | 0.30 and above | 4.2% | 33.1% |
+
+The cut-offs were picked on the 2014 validation loans, never on the test
+year. They are a business choice and live in
+`second_opinion/domains/lending/decision.py`. Moving them trades the amount
+of human review against the risk that is let through.
+
+Keep in mind that every loan in this data was approved by the lender. The
+decision here is a second opinion on those loans.
+
+### Do the scores match reality?
+
+On the 2014 validation loans, the average score in each band is close to the
+share that really defaulted:
+
+| Score band | Loans | Average score | Really defaulted |
+|---|---|---|---|
+| 0 to 0.05 | 20,512 | 3.4% | 3.5% |
+| 0.05 to 0.10 | 47,826 | 7.5% | 8.1% |
+| 0.10 to 0.15 | 40,210 | 12.4% | 13.4% |
+| 0.15 to 0.20 | 25,577 | 17.3% | 18.9% |
+| 0.20 to 0.25 | 14,231 | 22.3% | 22.9% |
+| 0.25 to 0.30 | 7,364 | 27.2% | 27.3% |
+| 0.30 to 0.40 | 5,431 | 33.8% | 32.2% |
+| above 0.40 | 1,419 | 45.9% | 36.4% |
+
+So a score of 0.20 does mean roughly a 20% chance of default, except at the
+very top, where the model is too pessimistic. This is a first look, not a
+full calibration study.
+
+### What the API requires
+
+18 fields are required and 46 may be left empty.
+
+A field is required when it was never empty in the training data. The model
+has no idea what an empty value there means. This was found by testing: the
+same real loan scored 0.554 with all its data, but 0.7795 when everything
+except ten basic fields was removed. After the eight never-empty credit
+fields were made required, the same loan with only required fields scores
+0.4234. Scores are most reliable when the full credit history is sent.
+
+Fields that the API does not know are rejected. This keeps location data
+such as zip code or state from reaching the model.
+
+### Audit trail
+
+Every scored application is written to the `decisions` table in PostgreSQL:
+time, domain, model version, score, decision, reasons and the full request.
+An application that fails validation is not scored and not logged.
+
 ## Not done yet
 
 - No tuning of XGBoost settings.
-- No check of how well the predicted probabilities match real default rates
-  (calibration).
+- Only a first look at how well the scores match real default rates. No full
+  calibration study.
 - No fairness checks.
 - 60 month loans and joint applications are not covered.

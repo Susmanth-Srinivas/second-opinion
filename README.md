@@ -7,9 +7,9 @@ the risky ones.
 One codebase, many domains. Each domain is a plug in folder with its own data
 loader, feature list and policy documents. Lending is the first domain.
 
-**Status:** week 1, day 4. The data is loaded and cleaned, two models are
-trained, and any loan returns a risk score with its top three reasons. No
-API yet.
+**Status:** week 1, day 5. The data is loaded and cleaned, two models are
+trained, and an API returns a risk score, a decision and the top three
+reasons for a loan, and logs every decision to PostgreSQL.
 
 ## Project layout
 
@@ -18,7 +18,9 @@ second_opinion/
   data_loading/   shared code to load and clean data
   features/       shared feature engineering
   model/          training and scoring (week 1)
-  api/            FastAPI service (week 1)
+  api/
+    main.py       FastAPI app with the /score endpoint
+    audit.py      writes every decision to PostgreSQL
   domains/
     lending/
       loader.py   reads the Lending Club data
@@ -29,8 +31,11 @@ second_opinion/
       train_models.py      trains both models, records AUC, saves the model
       reason_codes.py      plain language names for the features
       scorer.py            scores one loan and gives its top three reasons
+      schema.py            the fields of a loan application and their rules
+      decision.py          turns a score into approve, review or decline
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
+examples/         an example request for the API
 reports/          recorded results from real runs
 tests/            pytest tests
 data/             local data, ignored by Git
@@ -89,6 +94,22 @@ python -m second_opinion.domains.lending.scorer 46724420
 
 This returns the risk score and the three reasons that raised it most, found
 with SHAP and worded in plain language.
+
+## Run the API
+
+```bash
+uvicorn second_opinion.api.main:app --reload
+```
+
+Open http://127.0.0.1:8000/docs to try it in the browser, or send the example
+request from a second terminal:
+
+```bash
+curl -X POST http://127.0.0.1:8000/score -H "Content-Type: application/json" -d @examples/lending_application.json
+```
+
+The answer has the score, the decision (approve, review or decline) and the
+reasons. Each scored request is also saved as a row in the `decisions` table.
 
 ## Rules
 
