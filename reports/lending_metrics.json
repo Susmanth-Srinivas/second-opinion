@@ -1,0 +1,40 @@
+{
+  "run_date": "2026-12-13",
+  "population": "36 month individual loans issued 2007 to 2015",
+  "feature_count": 62,
+  "split": {
+    "train": {
+      "rows": 172988,
+      "default_rate": 0.1243,
+      "first_issue_date": "2007-06-01",
+      "last_issue_date": "2013-12-01"
+    },
+    "validation": {
+      "rows": 162570,
+      "default_rate": 0.1373,
+      "first_issue_date": "2014-01-01",
+      "last_issue_date": "2014-12-01"
+    },
+    "test": {
+      "rows": 282787,
+      "default_rate": 0.1488,
+      "first_issue_date": "2015-01-01",
+      "last_issue_date": "2015-12-01"
+    }
+  },
+  "auc": {
+    "logistic_regression": {
+      "validation": 0.6695,
+      "test": 0.6755
+    },
+    "xgboost": {
+      "validation": 0.6835,
+      "test": 0.6869,
+      "trees": 550
+    },
+    "reference_lender_interest_rate": {
+      "validation": 0.6577,
+      "test": 0.6784
+    }
+  }
+}

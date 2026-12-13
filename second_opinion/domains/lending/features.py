@@ -139,3 +139,53 @@ LEAKAGE_COLUMNS = [
 # Location columns. They can act as a stand-in for protected groups, so the
 # model does not use them and the agent must not cite them.
 PROXY_COLUMNS = ["zip_code", "addr_state"]
+
+
+# ---------------------------------------------------------------------------
+# Model inputs (day 3)
+# ---------------------------------------------------------------------------
+
+# Text columns. They are one-hot encoded before modeling.
+CATEGORICAL_FEATURES = ["purpose", "home_ownership", "verification_status"]
+
+# New columns made by add_engineered_features().
+ENGINEERED_FEATURES = ["credit_history_years", "fico_score", "loan_to_income"]
+
+# Clean table columns that do not go into the model as they are.
+REPLACED_FEATURES = [
+    "earliest_cr_line",  # replaced by credit_history_years
+    "fico_range_low",    # replaced by fico_score
+    "fico_range_high",   # replaced by fico_score
+    "term_months",       # always 36 in version 1, so it carries no information
+]
+
+
+def add_engineered_features(loans):
+    """Return a copy of the loans with the engineered columns added."""
+    loans = loans.copy()
+
+    # How long the applicant has had credit, measured at the application date.
+    days_of_history = (loans["issue_date"] - loans["earliest_cr_line"]).dt.days
+    loans["credit_history_years"] = days_of_history / 365.25
+
+    # The data gives a FICO range (for example 675 to 679). Use the middle.
+    loans["fico_score"] = (loans["fico_range_low"] + loans["fico_range_high"]) / 2
+
+    # Loan size compared to yearly income. Income of 0 gives an empty value.
+    income = loans["annual_inc"].where(loans["annual_inc"] > 0)
+    loans["loan_to_income"] = loans["loan_amnt"] / income
+
+    # A negative debt to income ratio is not possible. Treat it as missing.
+    loans["dti"] = loans["dti"].where(loans["dti"] >= 0)
+
+    return loans
+
+
+def get_model_features():
+    """Return the numeric and categorical column names the model uses."""
+    numeric = [
+        name
+        for name in FEATURES + ENGINEERED_FEATURES
+        if name not in CATEGORICAL_FEATURES and name not in REPLACED_FEATURES
+    ]
+    return numeric, list(CATEGORICAL_FEATURES)
