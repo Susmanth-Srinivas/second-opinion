@@ -7,7 +7,8 @@ the risky ones.
 One codebase, many domains. Each domain is a plug in folder with its own data
 loader, feature list and policy documents. Lending is the first domain.
 
-**Status:** day 1, project skeleton only. No model yet.
+**Status:** week 1, day 2. The Lending Club data is loaded into PostgreSQL and
+cleaned. No model yet.
 
 ## Project layout
 
@@ -22,6 +23,10 @@ second_opinion/
       loader.py   reads the Lending Club data
       features.py target, allowed and excluded columns
       policies/   public fair lending documents for RAG
+      download.py          downloads the raw file from Kaggle
+      load_to_postgres.py  copies the raw file into PostgreSQL
+sql/lending/      SQL to explore the data and build the clean table
+docs/             notes on what data was dropped and why
 tests/            pytest tests
 data/             local data, ignored by Git
 ```
@@ -35,6 +40,24 @@ pip install -r requirements.txt
 cp .env.example .env   # then fill in your values
 pytest
 ```
+
+## Lending data
+
+These steps need a Kaggle token and a PostgreSQL database set in `.env`.
+
+```bash
+python -m second_opinion.domains.lending.download
+python -m second_opinion.domains.lending.load_to_postgres
+psql -d second_opinion -f sql/lending/02_clean_table.sql
+```
+
+| Table | Rows | Columns |
+|---|---|---|
+| `lending_loans_raw` | 2,260,701 | 151 |
+| `lending_loans_clean` | 1,319,544 | 72 |
+
+In the clean table, 19.87% of loans defaulted. What was dropped and why is in
+[docs/lending_data_notes.md](docs/lending_data_notes.md).
 
 ## Rules
 
