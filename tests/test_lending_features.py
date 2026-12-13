@@ -68,3 +68,20 @@ def test_model_features_are_safe():
     blocked = set(features.LEAKAGE_COLUMNS + features.REFERENCE_COLUMNS + features.PROXY_COLUMNS)
     assert model_columns & blocked == set()
     assert features.TARGET not in model_columns
+
+
+def test_every_model_feature_has_a_plain_language_label():
+    from second_opinion.domains.lending import reason_codes
+
+    numeric, categorical = features.get_model_features()
+    missing = set(numeric + categorical) - set(reason_codes.FEATURE_LABELS)
+    assert missing == set()
+
+
+def test_reasons_are_worded_by_comparison_with_typical():
+    from second_opinion.domains.lending.reason_codes import make_reason
+
+    assert make_reason("dti", 30.0, 16.0) == "Debt to income ratio is higher than typical"
+    assert make_reason("fico_score", 650.0, 690.0) == "Credit score is lower than typical"
+    assert make_reason("dti", float("nan"), 16.0) == "Debt to income ratio is not on record"
+    assert make_reason("purpose", "car") == "Loan purpose: car"

@@ -106,6 +106,43 @@ December 2013 only (115,603 loans) and compared on the validation year:
 
 The difference is too small to matter, so the full window is kept.
 
+## Reasons for a score (day 4)
+
+Every score comes with the top three reasons that pushed the risk up.
+
+How it works:
+
+1. **SHAP** splits one prediction into a contribution per feature. A positive
+   contribution pushed the risk up, a negative one pushed it down. The
+   contributions plus a base value add up exactly to the model's raw output.
+   A test checks this.
+2. A text feature such as `purpose` is spread over several one-hot columns.
+   Their contributions are added up, so each feature gets one number.
+3. The three features with the largest positive contribution become the
+   reasons.
+4. Each reason is worded by comparing the applicant's value with the typical
+   value, which is the median in the training data. For example: "Debt to
+   income ratio is higher than typical".
+
+Example from a real 2015 loan with a score of 0.554:
+
+| Reason | Value | Typical |
+|---|---|---|
+| Loan purpose: small_business | small_business | |
+| Months since the oldest installment account was opened is higher than typical | 415 | 126 |
+| Loan amount compared to yearly income is higher than typical | 0.36 | 0.18 |
+
+Limits to keep in mind:
+
+- The reasons describe what the model did. They are not proof of what causes
+  a default. Some look odd, like the second one above.
+- For a very low risk loan the three "reasons" are tiny effects and can sound
+  strange. Reasons matter most for the risky loans a person will review.
+- "Typical" is the median of loans from 2007 to 2013.
+
+The saved model file holds the fitted pipeline, the feature names and the
+typical values. It is stored locally in `models/` (ignored by Git) and in S3.
+
 ## Not done yet
 
 - No tuning of XGBoost settings.

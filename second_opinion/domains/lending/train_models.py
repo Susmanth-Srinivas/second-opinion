@@ -2,18 +2,24 @@
 
 Run from the project root:
     python -m second_opinion.domains.lending.train_models
+    python -m second_opinion.domains.lending.train_models --upload
 
-Results are written to reports/lending_metrics.json.
+Results are written to reports/lending_metrics.json. The XGBoost model is
+saved to models/lending_xgboost.joblib. With --upload it is also copied to S3.
 """
 
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
+import joblib
 from sklearn.metrics import roc_auc_score
 
+from second_opinion.data_loading import storage
 from second_opinion.domains.lending import features
 from second_opinion.domains.lending.loader import load_clean_loans
+from second_opinion.domains.lending.scorer import MODEL_PATH, MODEL_S3_KEY
 from second_opinion.features.split import split_by_time
 from second_opinion.model import train
 
@@ -82,6 +88,19 @@ def main() -> dict:
 
     METRICS_PATH.parent.mkdir(parents=True, exist_ok=True)
     METRICS_PATH.write_text(json.dumps(metrics, indent=2) + "\n")
+
+    # Save everything needed to score a new case later. The typical values
+    # (training medians) are used to word the reasons.
+    bundle = {
+        "pipeline": xgboost_model,
+        "numeric_features": numeric,
+        "categorical_features": categorical,
+        "typical_values": train_part[numeric].median().to_dict(),
+        "trained_on": str(date.today()),
+    }
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(bundle, MODEL_PATH)
+
     return metrics
 
 
@@ -89,3 +108,8 @@ if __name__ == "__main__":
     results = main()
     print(json.dumps(results["auc"], indent=2))
     print(f"Saved {METRICS_PATH}")
+    print(f"Saved {MODEL_PATH}")
+
+    if "--upload" in sys.argv:
+        address = storage.upload_file(MODEL_PATH, MODEL_S3_KEY)
+        print(f"Uploaded {address}")

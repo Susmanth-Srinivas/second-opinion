@@ -6,6 +6,7 @@ numpy==2.5.5
 scikit-learn==1.10.0
 xgboost==3.4.1
 shap==0.54.1
+joblib==1.6.0
 
 # Database
 sqlalchemy==2.1.10

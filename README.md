@@ -7,8 +7,9 @@ the risky ones.
 One codebase, many domains. Each domain is a plug in folder with its own data
 loader, feature list and policy documents. Lending is the first domain.
 
-**Status:** week 1, day 3. The Lending Club data is loaded and cleaned, and
-two first models are trained. No API yet.
+**Status:** week 1, day 4. The data is loaded and cleaned, two models are
+trained, and any loan returns a risk score with its top three reasons. No
+API yet.
 
 ## Project layout
 
@@ -25,7 +26,9 @@ second_opinion/
       policies/   public fair lending documents for RAG
       download.py          downloads the raw file from Kaggle
       load_to_postgres.py  copies the raw file into PostgreSQL
-      train_models.py      trains both models and records AUC
+      train_models.py      trains both models, records AUC, saves the model
+      reason_codes.py      plain language names for the features
+      scorer.py            scores one loan and gives its top three reasons
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
 reports/          recorded results from real runs
@@ -77,6 +80,15 @@ Trained on 36 month loans issued 2007 to 2013, validated on 2014, tested on
 
 The decisions behind these numbers are in
 [docs/lending_model_notes.md](docs/lending_model_notes.md).
+
+## Score one loan
+
+```bash
+python -m second_opinion.domains.lending.scorer 46724420
+```
+
+This returns the risk score and the three reasons that raised it most, found
+with SHAP and worded in plain language.
 
 ## Rules
 
