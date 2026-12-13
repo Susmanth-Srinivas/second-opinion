@@ -1,101 +1,148 @@
 # Second Opinion
 
-A decision review system. An XGBoost model scores a case, a LangGraph agent
-checks the decision against policy documents with RAG, and a human approves
-the risky ones.
+A decision review system. A model scores a case and explains the score, an
+agent checks the decision against policy documents, and a person approves the
+risky ones.
 
 One codebase, many domains. Each domain is a plug in folder with its own data
 loader, feature list and policy documents. Lending is the first domain.
 
-**Status:** week 1, day 5. The data is loaded and cleaned, two models are
-trained, and an API returns a risk score, a decision and the top three
-reasons for a loan, and logs every decision to PostgreSQL.
+## Status
 
-## Project layout
+**Week 1 of 4 is done.** What exists today is the scoring service: data
+pipeline, risk model, explanations, API and audit trail.
 
-```
-second_opinion/
-  data_loading/   shared code to load and clean data
-  features/       shared feature engineering
-  model/          training and scoring (week 1)
-  api/
-    main.py       FastAPI app with the /score endpoint
-    audit.py      writes every decision to PostgreSQL
-  domains/
-    lending/
-      loader.py   reads the Lending Club data
-      features.py target, allowed and excluded columns
-      policies/   public fair lending documents for RAG
-      download.py          downloads the raw file from Kaggle
-      load_to_postgres.py  copies the raw file into PostgreSQL
-      train_models.py      trains both models, records AUC, saves the model
-      reason_codes.py      plain language names for the features
-      scorer.py            scores one loan and gives its top three reasons
-      schema.py            the fields of a loan application and their rules
-      decision.py          turns a score into approve, review or decline
-sql/lending/      SQL to explore the data and build the clean table
-docs/             notes on data and model decisions
-examples/         an example request for the API
-reports/          recorded results from real runs
-tests/            pytest tests
-data/             local data, ignored by Git
+| Week | Part | Status |
+|---|---|---|
+| 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
+| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | Not started |
+| 3 | QLoRA fine tuning, evaluation | Not started |
+| 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
+
+## What happens to one request
+
+```mermaid
+flowchart LR
+    A[Loan application] --> B[Validate with Pydantic]
+    B --> C[Add engineered features]
+    C --> D[XGBoost risk score]
+    D --> E[SHAP top three reasons]
+    E --> F[Decision: approve, review or decline]
+    F --> G[Log to PostgreSQL]
+    G --> H[Response]
 ```
 
-## Setup
+Example answer for a real 2015 loan (`examples/lending_application.json`):
+
+```json
+{
+  "decision_id": 1,
+  "score": 0.554,
+  "decision": "decline",
+  "reasons": [
+    {"reason": "Loan purpose: small_business"},
+    {"reason": "Months since the oldest installment account was opened is higher than typical"},
+    {"reason": "Loan amount compared to yearly income is higher than typical"}
+  ],
+  "model_version": "2026-12-13"
+}
+```
+
+The real answer also gives each reason's feature name, value, typical value
+and impact. They are left out here to keep the example short.
+
+## Results
+
+Every number below was measured on 2026-12-13. Nothing is estimated.
+
+### Data
+
+| | Rows | Columns |
+|---|---|---|
+| Raw Lending Club file (loans issued 2007 to 2018) | 2,260,701 | 151 |
+| Clean table: finished individual loans | 1,319,544 | 72 |
+| Loans used for modeling: 36 month loans issued 2007 to 2015 | 618,345 | 62 features |
+
+38 leakage columns were removed. These are columns only known after a loan
+was issued, such as payments received.
+
+### Model
+
+Trained on loans from 2007 to 2013 (172,988), validated on 2014 (162,570),
+tested on 2015 (282,787).
+
+| AUC | Validation (2014) | Test (2015) |
+|---|---|---|
+| Logistic regression baseline | 0.6695 | 0.6755 |
+| XGBoost | 0.6835 | 0.6869 |
+| Reference: the lender's own interest rate | 0.6577 | 0.6784 |
+
+XGBoost beats the baseline by 0.0114 on the test year. It never sees the
+lender's grade or interest rate, and still ranks the test year slightly
+better than the interest rate does. An AUC near 0.69 is modest, which is
+normal for this dataset.
+
+### Decisions
+
+Cut-offs were chosen on the 2014 validation loans.
+
+| Decision | Score | Share of loans | Defaulted |
+|---|---|---|---|
+| approve | below 0.15 | 66.8% | 9.2% |
+| review by a person | 0.15 to below 0.30 | 29.0% | 21.4% |
+| decline | 0.30 and above | 4.2% | 33.1% |
+
+### Tests
+
+51 tests pass, covering 74% of the code. The untested part is the three
+scripts that download the data, load it into PostgreSQL and train the models.
+A fresh install from `requirements.txt` into a new environment also passes
+all 51.
+
+Sources: [reports/lending_metrics.json](reports/lending_metrics.json),
+[docs/lending_data_notes.md](docs/lending_data_notes.md) and
+[docs/lending_model_notes.md](docs/lending_model_notes.md).
+
+## Run it yourself
+
+You need Python 3.12, PostgreSQL, and a free Kaggle account.
+
+### 1. Setup
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # then fill in your values
-pytest
 ```
 
-## Lending data
-
-These steps need a Kaggle token and a PostgreSQL database set in `.env`.
+### 2. Get the data and build the tables
 
 ```bash
+createdb second_opinion
 python -m second_opinion.domains.lending.download
 python -m second_opinion.domains.lending.load_to_postgres
 psql -d second_opinion -f sql/lending/02_clean_table.sql
 ```
 
-| Table | Rows | Columns |
-|---|---|---|
-| `lending_loans_raw` | 2,260,701 | 151 |
-| `lending_loans_clean` | 1,319,544 | 72 |
-
-In the clean table, 19.87% of loans defaulted. What was dropped and why is in
-[docs/lending_data_notes.md](docs/lending_data_notes.md).
-
-## First models
+### 3. Train the models
 
 ```bash
 python -m second_opinion.domains.lending.train_models
 ```
 
-Trained on 36 month loans issued 2007 to 2013, validated on 2014, tested on
-2015. AUC from the run on 2026-12-13:
+This writes the results to `reports/lending_metrics.json` and saves the
+XGBoost model to `models/`. Add `--upload` to also copy the model to S3.
 
-| | Validation (2014) | Test (2015) |
-|---|---|---|
-| Logistic regression | 0.6695 | 0.6755 |
-| XGBoost | 0.6835 | 0.6869 |
+### 4. Score a loan
 
-The decisions behind these numbers are in
-[docs/lending_model_notes.md](docs/lending_model_notes.md).
-
-## Score one loan
+From the command line, with a loan id from the clean table:
 
 ```bash
 python -m second_opinion.domains.lending.scorer 46724420
 ```
 
-This returns the risk score and the three reasons that raised it most, found
-with SHAP and worded in plain language.
-
-## Run the API
+Or through the API:
 
 ```bash
 uvicorn second_opinion.api.main:app --reload
@@ -108,8 +155,78 @@ request from a second terminal:
 curl -X POST http://127.0.0.1:8000/score -H "Content-Type: application/json" -d @examples/lending_application.json
 ```
 
-The answer has the score, the decision (approve, review or decline) and the
-reasons. Each scored request is also saved as a row in the `decisions` table.
+Each scored request is saved as a row in the `decisions` table.
+
+### 5. Run the tests
+
+```bash
+pytest
+pytest --cov=second_opinion   # with coverage
+```
+
+Tests that need the database or the trained model are skipped when those are
+not available.
+
+## Project layout
+
+```
+second_opinion/
+  api/
+    main.py       FastAPI app with the /score endpoint
+    audit.py      writes every decision to PostgreSQL
+  model/          shared by every domain
+    train.py      builds the baseline and the XGBoost model
+    explain.py    SHAP contributions and top risk factors
+    score.py      scores one case and gives its reasons
+  features/
+    split.py      time based split
+  data_loading/
+    storage.py    upload to and download from S3
+  domains/
+    lending/
+      download.py          downloads the raw file from Kaggle
+      load_to_postgres.py  copies the raw file into PostgreSQL
+      loader.py            reads loans from the file or the database
+      features.py          target, features, leakage list, engineered features
+      train_models.py      trains both models, records AUC, saves the model
+      reason_codes.py      plain language names for the features
+      scorer.py            scores one loan with the saved model
+      schema.py            the fields of a loan application and their rules
+      decision.py          turns a score into approve, review or decline
+      policies/            public fair lending documents for RAG (week 2)
+sql/lending/      SQL to explore the data and build the clean table
+docs/             notes on data and model decisions
+examples/         an example request for the API
+reports/          recorded results from real runs
+tests/            pytest tests
+data/, models/    local data and model files, ignored by Git
+```
+
+## Main design decisions
+
+| Decision | Reason |
+|---|---|
+| Time based split | The model is tested on loans newer than the ones it learned from, as in real use. |
+| Only finished loans | A loan without a known outcome has no label. |
+| Only 36 month loans up to 2015 | Newer loans and 60 month loans had not all finished when the data ends. |
+| The lender's grade and interest rate are not features | A second opinion should not copy the first one. |
+| Location is not a feature | Zip code and state can stand in for protected groups. The API rejects them. |
+| Raw table kept as text | The raw table stays an exact copy of the file. Types are fixed in SQL. |
+| Fields never empty in training are required by the API | The model cannot handle them missing. |
+
+The details are in [docs/lending_data_notes.md](docs/lending_data_notes.md)
+and [docs/lending_model_notes.md](docs/lending_model_notes.md).
+
+## Limits of version 1
+
+- 60 month loans and joint applications are not covered.
+- No tuning of the XGBoost settings.
+- Only a first look at how well scores match real default rates.
+- No fairness checks yet.
+- The reasons describe what the model did. They do not prove what causes a
+  default.
+- Every loan in the data was approved by the lender, so the model has never
+  seen a rejected application.
 
 ## Rules
 

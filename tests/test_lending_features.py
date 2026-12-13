@@ -85,3 +85,9 @@ def test_reasons_are_worded_by_comparison_with_typical():
     assert make_reason("fico_score", 650.0, 690.0) == "Credit score is lower than typical"
     assert make_reason("dti", float("nan"), 16.0) == "Debt to income ratio is not on record"
     assert make_reason("purpose", "car") == "Loan purpose: car"
+
+
+def test_reason_for_a_value_equal_to_typical():
+    from second_opinion.domains.lending.reason_codes import make_reason
+
+    assert make_reason("pct_tl_nvr_dlq", 100.0, 100.0) == "Share of accounts never paid late is at the typical level"

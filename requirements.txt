@@ -26,4 +26,5 @@ kagglehub==1.0.3
 
 # Testing
 pytest==9.2.0
+pytest-cov==7.1.0
 httpx2==2.18.1  # needed by FastAPI's test client
