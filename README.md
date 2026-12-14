@@ -15,7 +15,7 @@ pipeline, risk model, explanations, API and audit trail.
 | Week | Part | Status |
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
-| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | Not started |
+| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: policy search works |
 | 3 | QLoRA fine tuning, evaluation | Not started |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
@@ -94,10 +94,11 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-51 tests pass, covering 74% of the code. The untested part is the three
-scripts that download the data, load it into PostgreSQL and train the models.
-A fresh install from `requirements.txt` into a new environment also passes
-all 51.
+62 tests pass, covering 63% of the code. The untested part is the scripts
+that need an outside service: downloading the data and the regulation,
+loading PostgreSQL and Pinecone, and training the models. At the end of
+week 1, a fresh install from `requirements.txt` into a new environment
+passed all 51 tests that existed then.
 
 Sources: [reports/lending_metrics.json](reports/lending_metrics.json),
 [docs/lending_data_notes.md](docs/lending_data_notes.md) and
@@ -157,7 +158,22 @@ curl -X POST http://127.0.0.1:8000/score -H "Content-Type: application/json" -d 
 
 Each scored request is saved as a row in the `decisions` table.
 
-### 5. Run the tests
+### 5. Load the policy documents (week 2)
+
+This needs a free Pinecone account and its key in `.env`.
+
+```bash
+python -m second_opinion.domains.lending.fetch_policies
+python -m second_opinion.domains.lending.index_policies
+python -m second_opinion.domains.lending.index_policies "What must a lender tell an applicant when it denies a loan?"
+```
+
+The first command downloads Regulation B, the second stores it in Pinecone
+as 222 chunks, and the third searches it. In a check of 12 questions, the
+expected section was in the top 5 results for all 12 and was the first
+result for 9. See [docs/lending_rag_notes.md](docs/lending_rag_notes.md).
+
+### 6. Run the tests
 
 ```bash
 pytest
@@ -180,6 +196,9 @@ second_opinion/
     score.py      scores one case and gives its reasons
   features/
     split.py      time based split
+  rag/
+    chunking.py      splits policy documents into chunks
+    vector_store.py  stores and searches chunks in Pinecone
   data_loading/
     storage.py    upload to and download from S3
   domains/
@@ -193,7 +212,10 @@ second_opinion/
       scorer.py            scores one loan with the saved model
       schema.py            the fields of a loan application and their rules
       decision.py          turns a score into approve, review or decline
-      policies/            public fair lending documents for RAG (week 2)
+      fetch_policies.py    downloads Regulation B
+      index_policies.py    loads the policy chunks into Pinecone
+      retrieval_check.py   checks that searches find the right section
+      policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
 examples/         an example request for the API

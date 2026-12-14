@@ -1,0 +1,80 @@
+{
+  "questions": 12,
+  "expected_section_in_top_5": 12,
+  "expected_section_is_first": 9,
+  "embedding_model": "llama-text-embed-v2",
+  "results": [
+    {
+      "question": "What must a lender tell an applicant when it denies a loan?",
+      "expected": "1002.9",
+      "found_at": 1,
+      "top_section": "Official interpretation of Section 1002.9\u2014Notifications"
+    },
+    {
+      "question": "How many days does a creditor have to notify an applicant of its decision?",
+      "expected": "1002.9",
+      "found_at": 1,
+      "top_section": "\u00a7 1002.9 Notifications."
+    },
+    {
+      "question": "Is it enough to say the applicant did not reach the minimum credit score?",
+      "expected": "1002.9",
+      "found_at": 2,
+      "top_section": "Form C-3\u2014Sample Notice of Action Taken and Statement of Reasons (Credit Scoring)"
+    },
+    {
+      "question": "Which characteristics of an applicant may never be used in a credit decision?",
+      "expected": "1002.2",
+      "found_at": 1,
+      "top_section": "Official interpretation of Section 1002.2\u2014Definitions"
+    },
+    {
+      "question": "Can a credit scoring system take the age of an applicant into account?",
+      "expected": "1002.6",
+      "found_at": 1,
+      "top_section": "Official interpretation of Section 1002.6\u2014Rules Concerning Evaluation of Applications"
+    },
+    {
+      "question": "May a lender consider that part of the income comes from public assistance?",
+      "expected": "1002.6",
+      "found_at": 2,
+      "top_section": "Official interpretation of Section 1002.2\u2014Definitions"
+    },
+    {
+      "question": "Can a creditor ask an applicant about their marital status?",
+      "expected": "1002.5",
+      "found_at": 1,
+      "top_section": "\u00a7 1002.5 Rules concerning requests for information."
+    },
+    {
+      "question": "How long must a creditor keep the records of an application?",
+      "expected": "1002.12",
+      "found_at": 1,
+      "top_section": "\u00a7 1002.12 Record retention."
+    },
+    {
+      "question": "When does a creditor have to give the applicant a copy of the appraisal?",
+      "expected": "1002.14",
+      "found_at": 1,
+      "top_section": "\u00a7 1002.14 Rules on providing appraisals and other valuations."
+    },
+    {
+      "question": "What are examples of reasons a lender can list on a denial notice?",
+      "expected": "Form C-",
+      "found_at": 2,
+      "top_section": "Official interpretation of Section 1002.9\u2014Notifications"
+    },
+    {
+      "question": "What is the purpose of Regulation B?",
+      "expected": "1002.1",
+      "found_at": 1,
+      "top_section": "\u00a7 1002.1 Authority, scope and purpose."
+    },
+    {
+      "question": "What does adverse action mean?",
+      "expected": "1002.2",
+      "found_at": 1,
+      "top_section": "\u00a7 1002.2 Definitions."
+    }
+  ]
+}
