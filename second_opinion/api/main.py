@@ -16,9 +16,13 @@ from pydantic import BaseModel
 
 from second_opinion.api import audit
 from second_opinion.data_loading import storage
-from second_opinion.domains.lending import decision as lending_decision
 from second_opinion.domains.lending.schema import LoanApplication
-from second_opinion.domains.lending.scorer import MODEL_PATH, MODEL_S3_KEY, load_scorer
+from second_opinion.domains.lending.scorer import (
+    MODEL_PATH,
+    MODEL_S3_KEY,
+    load_scorer,
+    score_application,
+)
 
 DOMAIN = "lending"
 
@@ -66,15 +70,14 @@ def health() -> dict:
 def score(application: LoanApplication) -> ScoreResponse:
     """Score a loan application, decide, explain, and log the decision."""
     scorer = app.state.scorer
-    result = scorer.score(application.to_case())
-    decision = lending_decision.make_decision(result["score"])
+    result = score_application(scorer, application)
 
     decision_id = audit.log_decision(
         app.state.database_url,
         domain=DOMAIN,
         model_version=scorer.model_version,
         score=result["score"],
-        decision=decision,
+        decision=result["decision"],
         reasons=result["reasons"],
         request=application.model_dump(mode="json"),
     )
@@ -82,7 +85,7 @@ def score(application: LoanApplication) -> ScoreResponse:
     return ScoreResponse(
         decision_id=decision_id,
         score=result["score"],
-        decision=decision,
+        decision=result["decision"],
         reasons=result["reasons"],
         model_version=scorer.model_version,
     )

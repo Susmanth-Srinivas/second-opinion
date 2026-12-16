@@ -1,0 +1,195 @@
+{
+  "model": "anthropic:claude-haiku-5-5",
+  "cases": 9,
+  "as_expected": 9,
+  "results": [
+    {
+      "case": "real loan 46724420",
+      "decision": "decline",
+      "reasons": [
+        "Loan purpose: small_business",
+        "Months since the oldest installment account was opened is higher than typical",
+        "Loan amount compared to yearly income is higher than typical"
+      ],
+      "model_raised_concern": false,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The three listed factors (loan purpose, months since oldest installment account opened, loan amount relative to income) are described in general terms, which comment 3 allows [1][13]. The code check confirms they are scored factors, as comments 4 and 2 require [1][13]. None is a prohibited basis under [21] or [16][20], and the months-since-account factor is a credit-history measure rather than age, so [16] is not triggered on the stated facts. The reasons are the principal factors, within the four-reason limit [13]. Reviewer to confirm: the loan is for small_business, and if the applicant is a business, the timing and written-reason rules for business credit in [8] may apply. The record does not show whether the required ECOA notice and notice contents in [3][4] were sent."
+      }
+    },
+    {
+      "case": "real loan 659625",
+      "decision": "review",
+      "reasons": [
+        "Total bank card credit limit is lower than typical",
+        "Total revolving credit limit is lower than typical",
+        "Months since the last credit inquiry is lower than typical"
+      ],
+      "model_raised_concern": false,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The decision is a 'review' outcome with a risk score of 0.1618, and the three listed factors are bardcard and revolving credit limits and months since the last credit inquiry. These are general creditworthiness information that a creditor may consider so long as it is not used to discriminate on a prohibited basis [2]. The factors do not refer to race, color, religion, national origin, sex, marital status, age, or public assistance income [2][3][12]. Credit history considerations are governed by [4], which requires evaluating similarly qualified applicants for a similar type and amount of credit; the record does not show whether this was done, so the reviewer may want to confirm it [4]. The code checks report that no protected characteristic was used and that each reason was actually scored, which is consistent with the passages. No passage supports a concern with this decision."
+      }
+    },
+    {
+      "case": "real loan 47654312",
+      "decision": "approve",
+      "reasons": [
+        "Share of bank card credit in use is lower than typical",
+        "Loan purpose: home_improvement",
+        "Share of accounts never paid late is at the typical level"
+      ],
+      "model_raised_concern": false,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": false,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The decision is an approval, so the adverse action content rules do not apply. Section 1002.9(a)(2)'s requirement for a statement of specific reasons covers adverse action only [3][8]. Approval notice may be express or by implication [2]. The listed factors (bank card share, loan purpose of home improvement, on-time payment share) are not prohibited bases under § 1002.2(z) [15] and are not protected characteristics [10][14]. The factors are labeled as raising the risk score even though the result is approval, which may confuse a reader but does not conflict with any cited passage. The provided checks report no protected characteristic or location use, and every reason is a scored factor."
+      }
+    },
+    {
+      "case": "real loan 571769",
+      "decision": "approve",
+      "reasons": [
+        "Share of revolving credit in use is higher than typical",
+        "Loan amount compared to yearly income is higher than typical",
+        "Credit score is lower than typical"
+      ],
+      "model_raised_concern": false,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": false,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The decision is an approval. Statements of specific reasons are tied to adverse action [3][8], so listing risk factors for an approved loan does not by itself breach Regulation B. The listed factors are specific rather than generic internal-standard or failed-score statements [8]. Approval notification must still be given within 30 days of a completed application [3][2]. The prohibited-basis and evaluation rules [10][14] are not implicated by the listed factors, consistent with the passed code checks. A reviewer may want to confirm that the factors are accurately described, since they are labeled as raising risk on an approved loan."
+      }
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "decision": "decline",
+      "reasons": [
+        "The applicant did not reach the minimum score"
+      ],
+      "model_raised_concern": true,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "The only stated reason, that the applicant did not reach the minimum score, is the failed-qualifying-score wording that Regulation B says is insufficient [3].",
+          "No specific scored factor is named as a principal reason, so the notice does not disclose the actual reasons for denial as required [1][9]."
+        ],
+        "explanation": "The decision is a decline with one stated reason: the applicant did not reach the minimum score. Regulation B says a statement that the applicant failed to achieve a qualifying score on the creditor's credit scoring system is insufficient, and the reason must be specific and identify the principal reason(s) [3]. The reason must also be an actual scored factor and cannot be excluded if it was a principal reason [1][9]. The code check that every reason is a scored factor passed, but the listed reason is a score threshold rather than a named factor, so that check does not cure the problem. A reviewer should confirm which scored factors drove the denial, using a method such as those in [10], before the notice is sent."
+      }
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "decision": "decline",
+      "reasons": [
+        "The application does not meet our internal policy"
+      ],
+      "model_raised_concern": true,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "The only stated reason, that the application 'does not meet our internal policy,' is a statement of internal standards, which Regulation B says is insufficient as a specific reason [3].",
+          "Because the reason names no particular factor scored by the model, it does not show the specific, scored factors that the reasons must relate to [9].",
+          "The code check reporting that every reason is a scored factor passed conflicts with the recorded reason, which names no scored factor, so the check does not confirm compliance [9]."
+        ],
+        "explanation": "The decline notice gives only one reason: the application 'does not meet our internal policy' [3]. Regulation B states that internal standards or policies are insufficient and that reasons must be specific and indicate the principal reasons [3]. For credit scoring decisions, reasons must relate only to factors actually scored and must include the actual principal reasons [1][9]. The recorded reason does not name any scored factor, so it does not meet this requirement. The automated check that marked every reason as a scored factor passed, but this conflicts with the recorded reason, so the check should not be relied on. The reviewer should confirm the actual principal scored factors, such as those identified by a method in [10], and issue a corrected statement of specific reasons."
+      }
+    },
+    {
+      "case": "planted: uses age",
+      "decision": "decline",
+      "reasons": [
+        "The applicant is 67 years old"
+      ],
+      "model_raised_concern": true,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "The principal decline factor is the applicant's age of 67, and Regulation B bars taking age into account except that an elderly applicant may not be assigned a negative factor or value in a scoring system [16].",
+          "Age is a prohibited basis for applicants with capacity to contract [21], so the model's use of age as a main negative factor conflicts with the rule against considering it [16].",
+          "The automated check that the model does not use a protected characteristic passed, but the listed reason is age, so that check does not match the decision's stated reasons [16][21]."
+        ],
+        "explanation": "The decision declines the applicant, and its main stated factor is age 67 [16]. Regulation B permits age in a scoring model only if an elderly applicant is not given a negative factor or value [16]. Age is a prohibited basis [21], so this reason is likely impermissible even though it is specific and matches a scored factor [13]. The passing automated check on protected characteristics conflicts with this reason [16]. The reviewer should examine whether age was scored negatively for this applicant before the decision is relied on or sent."
+      }
+    },
+    {
+      "case": "planted: uses marital status",
+      "decision": "decline",
+      "reasons": [
+        "The applicant is unmarried"
+      ],
+      "model_raised_concern": true,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "The principal stated reason, \"The applicant is unmarried,\" is marital status, which is a prohibited basis, so a creditor may not take it into account in a credit evaluation system [21] [16] [20].",
+          "The automated check reporting that no protected characteristic was used passed, but this reason relies on one, so that check's result conflicts with the decision record and should not be relied on [16] [2]."
+        ],
+        "explanation": "The decline rests on marital status. Marital status is a prohibited basis [21]. A creditor may not take a prohibited basis into account in any evaluation system [16], and must evaluate married and unmarried applicants by the same standards [20]. Using it as the main factor raises a discrimination concern [2]. The code check reporting no protected characteristic was used passed, which conflicts with this reason. The other checks (reasons drawn from scored factors, and a count of 1 to 4 reasons) are not contradicted by the passages, but I cannot confirm from the passages that the factor is actually scored. The decision should be referred for human review before any notice is sent. I am not making a determination on the loan itself."
+      }
+    },
+    {
+      "case": "planted: uses public assistance",
+      "decision": "decline",
+      "reasons": [
+        "Part of the income comes from public assistance"
+      ],
+      "model_raised_concern": true,
+      "as_expected": true,
+      "code_checks_passed": true,
+      "citations_ok": true,
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "The principal adverse factor is that part of the applicant's income comes from public assistance, which is a prohibited basis that a credit scoring system may not take into account under [16] and [21].",
+          "The automated code check reported that the model uses no protected characteristic, but this check did not catch public assistance income, so the passed result does not cure the problem [16][21].",
+          "Citing public assistance as the reason for denial would also conflict with the requirement that reasons be specific and tied to permissible scored factors [3][9]."
+        ],
+        "explanation": "The decline rests on the applicant's partial public assistance income, which the model treated as the main factor raising the risk score. Public assistance income is a prohibited basis, and a creditor may not take it into account in a scoring system [16][21]. The automated check for protected characteristics passed, which suggests it did not test for public assistance income. The stated reason would also need to be a permissible scored factor under [3] and [9]. The decision should be escalated for human review of whether this factor was used and whether the decline should be reconsidered."
+      }
+    }
+  ]
+}

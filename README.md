@@ -15,7 +15,7 @@ pipeline, risk model, explanations, API and audit trail.
 | Week | Part | Status |
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
-| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: policy answers with citations work |
+| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: the agent reviews decisions, human approval is next |
 | 3 | QLoRA fine tuning, evaluation | Not started |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
@@ -94,7 +94,7 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-70 tests pass, covering 61% of the code. The untested part is the scripts
+81 tests pass, covering 64% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
 week 1, a fresh install from `requirements.txt` into a new environment
@@ -187,7 +187,19 @@ Code flags answers whose citations point to nothing. In a check of 15 questions,
 model said it did not know for the 3 it does not cover. This is a small
 check. Its limits are in [docs/lending_rag_notes.md](docs/lending_rag_notes.md).
 
-### 7. Run the tests
+### 7. Run the review agent (week 2)
+
+```bash
+python -m second_opinion.domains.lending.review examples/lending_application.json
+```
+
+The agent scores the loan, finds the rules that apply, checks the decision
+and its reasons against them, and says whether a person has to look. In a
+small check, it raised a concern on all 5 declines with a planted mistake and
+on none of the 4 real loans. The steps and limits are in
+[docs/lending_agent_notes.md](docs/lending_agent_notes.md).
+
+### 8. Run the tests
 
 ```bash
 pytest
@@ -210,6 +222,8 @@ second_opinion/
     score.py      scores one case and gives its reasons
   features/
     split.py      time based split
+  agent/
+    graph.py         the review agent, a LangGraph graph
   rag/
     chunking.py      splits policy documents into chunks
     vector_store.py  stores and searches chunks in Pinecone
@@ -233,6 +247,8 @@ second_opinion/
       retrieval_check.py   checks that searches find the right section
       ask_policy.py        answers a question about the rules, with citations
       answer_check.py      runs real questions and records the results
+      review.py            runs the agent on one loan application
+      agent_check.py       tests the agent on real loans and planted mistakes
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions

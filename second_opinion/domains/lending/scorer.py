@@ -15,7 +15,9 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
 from second_opinion.domains.lending import features, reason_codes
+from second_opinion.domains.lending.decision import make_decision
 from second_opinion.domains.lending.loader import CLEAN_TABLE
+from second_opinion.domains.lending.schema import LoanApplication
 from second_opinion.model.score import Scorer
 
 MODEL_PATH = Path("models/lending_xgboost.joblib")
@@ -32,6 +34,12 @@ def load_scorer(path: Path = MODEL_PATH) -> Scorer:
         add_features=features.add_engineered_features,
         make_reason=reason_codes.make_reason,
     )
+
+
+def score_application(scorer: Scorer, application: LoanApplication) -> dict:
+    """Score a validated application. Returns the score, reasons and decision."""
+    result = scorer.score(application.to_case())
+    return {**result, "decision": make_decision(result["score"])}
 
 
 def load_loan(loan_id: int) -> dict:
