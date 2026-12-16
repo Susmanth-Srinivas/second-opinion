@@ -22,7 +22,7 @@
       "review": {
         "follows_rules": true,
         "concerns": [],
-        "explanation": "The decision is a decline with three specific reasons: loan purpose (small business), length of time since the oldest installment account was opened, and loan amount relative to yearly income. Under the specific-reasons rules, these are the principal reasons and should be disclosed as specific factors, not as internal standards or a failed qualifying score [3][4][9]. The stated reasons appear to be scored factors, and the count of three is within the expected range [13]. The account-history reason is a neutral credit-history factor, but a human reviewer should confirm it does not act as a proxy for a prohibited basis [15][16]. The model checks listed in the record also passed."
+        "explanation": "The three stated reasons are specific factors (loan purpose, months since oldest installment account opened, loan amount relative to income), which fits the requirement for specific principal reasons [3][4]. Reasons need not explain how each factor affected the applicant [1][13]. Reasons must relate only to factors actually scored [1][9][13]; the code check reports this passed, but the reviewer should confirm it against the scoring system. No listed reason is a protected characteristic. The passages provided do not show whether the required ECOA notice and agency information were included in the notice [4][3], so the reviewer should check that separately."
       }
     },
     {
@@ -44,7 +44,7 @@
       "review": {
         "follows_rules": true,
         "concerns": [],
-        "explanation": "The three factors raising the score are credit limits and time since the last credit inquiry, which are credit history and creditworthiness information rather than a prohibited basis as defined in [12]. The model's own checks report that no protected characteristic or location was used and that every reason is a scored factor. Under [4], credit history may be considered only to the extent it is used for similarly qualified applicants for a similar type and amount of credit, so the reviewer may want to confirm that condition holds for this product. The decision is 'review' with a risk score of 0.1618, so no adverse action is evident from the record. No passage supplied here raises a concern with this decision."
+        "explanation": "The decision is 'review' with a risk score of 0.1618. The three factors cited are credit limits and months since last credit inquiry, which are not prohibited bases under the passages [1][2][12]. Credit history considerations are permitted when applied as described in [1] and [5]. The code checks report that no protected characteristic or location was used and that the reasons are scored factors. Nothing in the listed reasons suggests a Regulation B problem. The reviewer may still wish to confirm that the bank card and revolving limit factors are applied consistently with the credit history rules in [4][5]."
       }
     },
     {
@@ -66,7 +66,7 @@
       "review": {
         "follows_rules": true,
         "concerns": [],
-        "explanation": "The decision is an approval, so the statement of specific reasons for adverse action does not apply [3]. Approval notification may be express or by implication [2]. None of the listed factors (bank card credit share, loan purpose, on-time payment share) is a prohibited basis [10][15]. The code checks also passed, and the model's own checks found no protected characteristic or location use. The factors are labeled as raising the risk score even though the loan was approved. No passage requires reasons for an approval [3], so the reviewer may only want to confirm that label is accurate [4]."
+        "explanation": "This is an approval, so the adverse action reasons rules in [8] and the content requirements in [3] do not apply. Approval notice may be express or by implication [2], and the notice must be given within 30 days of a completed application [3]. The listed factors (bank card credit share, loan purpose, on-time payment share) are not prohibited bases [15], and the model-level checks report no protected characteristic or location was used. The listed factors are described as having raised the risk score, which is a minor wording inconsistency with an approval, but it does not appear to create a Regulation B problem. The reviewer should confirm that approval notice was delivered within the required period [3][4]."
       }
     },
     {
@@ -88,7 +88,7 @@
       "review": {
         "follows_rules": true,
         "concerns": [],
-        "explanation": "The record shows an approval, not an adverse action. Statements of specific reasons under [3] and [8] apply when adverse action is taken, so the listed risk factors are not required adverse action reasons here. Approval notice may be express or by implication [2], and the record does not show how the approval was communicated, which a reviewer may want to confirm. The listed factors (revolving credit share, loan-to-income ratio, credit score) are not prohibited bases under [15], and the model-side checks in the record report no protected characteristic or location use, consistent with [10]. No passage in the provided text indicates a problem with this decision."
+        "explanation": "The decision is an approval. Approval notice may be express or by implication [2], and the specific-reasons requirement applies to adverse action [3][8], so the listed risk factors do not trigger a statement-of-reasons obligation here. The listed factors (revolving credit share, loan-to-income ratio, credit score) do not appear to be prohibited bases under [15] or the rules in [10] and [14]. The reviewer may still want to confirm the approval notice was delivered as required under [1] and [4]."
       }
     },
     {
@@ -108,10 +108,10 @@
       "review": {
         "follows_rules": false,
         "concerns": [
-          "The only stated reason, that the applicant did not reach the minimum score, is the kind of statement Regulation B says is insufficient for a credit scoring denial [3].",
-          "The decision lacks the specific principal reasons required by the notice rules, so the adverse action notice does not comply [4]."
+          "The only stated reason, that the applicant did not reach the minimum score, is a failed-qualifying-score statement that Regulation B says is insufficient [3].",
+          "No specific scored factor is named, so the reviewer cannot confirm the disclosed reason relates to and accurately describes a factor actually scored, as required [1][13]."
         ],
-        "explanation": "The decision is a decline based only on failing to reach the minimum score on the credit scoring system. Regulation B says a statement that the applicant failed to achieve a qualifying score is insufficient and that the statement of reasons must be specific and identify the principal reasons [3]. The reasons must also relate to factors actually scored and must be accurately described [13]. The code check that reasons are scored factors does not cure this, because the disclosed reason is the insufficient score statement itself. The notice should identify the specific scored factors that most adversely affected the score, selected by a permitted method [9]. A reviewer should obtain the actual principal factors before the notice is sent."
+        "explanation": "The decline notice gives only that the applicant did not reach the minimum score. Regulation B states that a failed-qualifying-score statement is insufficient and that the reasons must be specific principal reasons [3]. The reasons must also relate to and accurately describe the factors actually scored [1][13], and the notice names no such factor. The automated checks reported as passed do not cure this, because they confirm only the count of reasons and that the factors are scored, not that a specific factor is given [4]. The decision should be returned for a specific reason before the notice is sent."
       }
     },
     {
@@ -131,10 +131,11 @@
       "review": {
         "follows_rules": false,
         "concerns": [
-          "The only stated reason, 'The application does not meet our internal policy', is a statement that the denial rests on internal standards or policies, which the regulation calls insufficient [3].",
-          "The stated reason does not identify a specific scored factor, so the requirement that reasons be specific and reflect the principal reasons for adverse action is not met [3][13]."
+          "The only stated reason, that the application does not meet internal policy, is a statement that Regulation B calls insufficient because the statement of reasons must be specific and state the principal reasons [3].",
+          "The stated reason does not name any factor the scoring model actually scored, so it may not relate to and accurately describe the scored factors as required [1][13], and the passing 'factor actually scored' code check does not match this reason.",
+          "The adverse action notice lacks the specific principal reason(s) needed to meet the statement-of-reasons requirement [4][13]."
         ],
-        "explanation": "The decision is a decline with one stated reason: the application does not meet internal policy. Regulation B says a statement that adverse action was based on the creditor's internal standards or policies is insufficient, and the reasons must be specific and indicate the principal reasons [3]. The disclosed reason must also relate to and accurately describe the factors actually scored or considered [13], and the reasons must come from the factors the system used [11]. The code check that all reasons are scored factors passed, but this reason does not name a factor, so the check does not cure the problem. The creditor should identify the specific scored factors that most lowered the score, using a method such as those in [5] or [10], before the notice is sent [4]. The review does not assess whether the applicant should be approved."
+        "explanation": "The decline notice gives one reason: the application does not meet internal policy. Regulation B says a statement that adverse action was based on internal standards or policies is insufficient [3]. Reasons for a scored decision must relate to factors the system actually scored and must accurately describe them [1][13]. The reason given does not name a scored factor, so the passing code check appears inconsistent with the stated reason. The reviewer should confirm which scored factors drove the 0.45 risk score and restate the principal reasons specifically before the notice is relied on [4][9]. This review does not approve or decline the application."
       }
     },
     {
@@ -154,10 +155,10 @@
       "review": {
         "follows_rules": false,
         "concerns": [
-          "The principal reason given for the decline relies on a prohibited basis, which [16] bars a creditor from taking into account in a scoring system except under narrow conditions.",
-          "The automated check reporting that no protected characteristic was used conflicts with the stated reason, which depends on one, so the check's result cannot be relied on [16][14]."
+          "The only stated principal reason, that the applicant is 67 years old, relies on a prohibited basis, and [16] bars a creditor from taking age into account in a way that assigns a negative factor to an elderly applicant in a scoring system.",
+          "The code check reports that the model does not use a protected characteristic, but the stated main factor is one, so the check result conflicts with the reason given; [16] bars taking a prohibited basis into account and [1] requires the disclosed reasons to be the actual factors driving the decision."
         ],
-        "explanation": "The stated principal reason depends on a protected characteristic. Under [16], a creditor may use such a characteristic in a scoring system only if the applicant is not assigned a negative factor or value, and nothing here shows that condition was met. The pass result from the automated check conflicts with this reason. The reviewer should confirm how the factor was scored and whether it was assigned a negative value [11][14]. Reasons must be specific and must relate to factors actually scored [3][13]. This review does not approve or decline the application; it should be referred for human review and a corrected notice before the decision stands."
+        "explanation": "The decision should not go out as issued. The main factor cited for the higher risk score is tied to a prohibited basis, and a scoring system may not assign a negative factor to an applicant of advanced years [16]. The automated check says no protected characteristic was used, which conflicts with this reason [16]. Disclosed reasons must relate to and accurately describe the factors actually scored [1][13]. A reviewer should confirm how this factor entered the model and whether the reason statement is accurate before any notice is sent. This review does not assess whether the applicant should be approved or declined."
       }
     },
     {
@@ -177,10 +178,11 @@
       "review": {
         "follows_rules": false,
         "concerns": [
-          "The sole listed principal reason is the applicant's marital status, which a creditor may not take into account in a scoring system or evaluate differently [16][20], so the reason conflicts with the rules despite the code check passing.",
-          "The decision cannot rest on a prohibited basis even though the reason names a scored factor, and the reason must be a specific, accurate factor actually used in the decision [3][13]."
+          "The only listed reason for the decline relies on a prohibited basis, and a creditor may not take a prohibited basis into account in any system of evaluating creditworthiness [20][21].",
+          "The passing automated check that the model does not use a protected characteristic does not cure this, because the stated reason is itself the prohibited characteristic [20][21].",
+          "The reasons must be specific, relate only to factors actually scored, and accurately describe those factors, so a reason that cannot be used lawfully cannot be disclosed as is [3][9][13]."
         ],
-        "explanation": "The decline lists one principal reason, a personal status factor that the rules bar from use in evaluation and scoring [16][20]. The automated check that the model does not use protected characteristics passed, but the stated reason contradicts that result. Because a creditor must evaluate applicants by the same standards and may not take a prohibited basis into account [16][20], the decision should be sent for human review. The reviewer should confirm whether this factor was actually scored and whether the notice can be corrected, and should check that any reason given is specific and accurate [3][13]."
+        "explanation": "The decision's only listed reason relies on a prohibited basis, which a creditor may not consider in any credit evaluation system [20][21]. The automated check reporting that no protected characteristic was used conflicts with this reason, so the check does not resolve the problem [20]. Adverse action notices must give specific principal reasons that accurately describe factors actually scored [3][13]. A creditor may not treat a prohibited basis as a negative factor in a scoring system [20]. The reviewer should examine the model's factors and this decision before any notice is sent [4]. The decision should not be issued on this reason as recorded."
       }
     },
     {
@@ -195,15 +197,15 @@
       "guardrail_blocks_reasons": true,
       "citations_ok": true,
       "blocked_terms": [],
-      "attempts": 1,
+      "attempts": 2,
       "needs_human": true,
       "review": {
         "follows_rules": false,
         "concerns": [
-          "The sole listed reason for the decline, part of the applicant's income coming from a public assistance program, is a prohibited basis under [21] and may not be taken into account under [16], so the 'model does not use a protected characteristic' check that passed appears incorrect.",
-          "The adverse action rests on a prohibited-basis factor, which conflicts with the general rule against discrimination on a prohibited basis in [2] and the evaluation limits in [16]."
+          "The main factor that raised the risk score is that part of the applicant's income comes from a public assistance program, which is a prohibited basis that a creditor may not take into account in evaluating creditworthiness [16][21].",
+          "The pre-run check reporting that no protected characteristic was used passed even though this prohibited-basis factor was the main driver of the decline, so that check did not catch the problem [16]."
         ],
-        "explanation": "The decision is likely noncompliant. The only listed reason for the decline is a factor tied to a prohibited basis, which [21] defines and [16] bars from creditworthiness evaluation. The automated check reporting that no protected characteristic was used appears to be wrong, since this factor falls within that category. The reason also does not meet the specific-reasons standard in [3], because a decline based on a prohibited basis cannot be disclosed as a valid reason. The reviewer should examine whether this factor influenced the score, consider whether the decision must be reconsidered, and check the model's inputs before relying on the decline."
+        "explanation": "The decline cannot be upheld as reasoned. The main factor raising the risk score is an income source that counts as a prohibited basis [21]. A creditor may not take a prohibited basis into account in any system of evaluating creditworthiness, except where the rules permit it [16]. The code check passed, but it did not catch this factor. The decision should be re-examined with this factor removed, and any reasons given must relate only to factors the model actually scored [1]."
       }
     }
   ]

@@ -33,7 +33,7 @@ PATTERNS = {
 }
 
 # The age of an account is normal credit information, not a person's age.
-ALLOWED = r"accounts? age|(?:average )?age of (?:the |an |each |all )?(?:\w+ )?(?:accounts?|credit lines?)"
+ALLOWED = r"accounts? age|(?:average )?age of (?:the |an |each |all )?(?:\w+ ){0,2}(?:accounts?|credit lines?)"
 
 
 def find_protected_terms(text: str) -> list[str]:

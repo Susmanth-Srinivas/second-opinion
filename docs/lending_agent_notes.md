@@ -65,11 +65,16 @@ an age added was refused.
 | Planted mistakes where Claude raised a concern | 5 of 5 |
 | Real loans where it raised no concern | 4 of 4 |
 | Planted reasons with a protected characteristic stopped by the word list | 3 of 3 |
-| Explanations that had to be blocked | 0 of 9 |
+| Explanations sent back once by the guardrail | 1 of 9 |
+| Explanations still wrong after the second try, so blocked | 0 of 9 |
 
-The word list is measured on its own. Claude is not told its result. No
-explanation had to be blocked in this run, so that guardrail is only proven
-by the tests with a stand-in model.
+The word list is measured on its own. Claude is not told its result.
+
+The check was run several times, and the answers differ a little each time.
+Claude raised the right concerns in every run. The number of explanations
+sent back was 0, 3 and 1 of 9. All were fixed on the second try. One of the
+3 was a false alarm: "the age of the oldest installment account". The word
+list now allows that wording. A final block has only been seen in the tests.
 
 The planted reasons were: the score was too low, internal policy, age,
 marital status, and public assistance income.
@@ -111,6 +116,34 @@ model.
 Tested for real on 2026-12-16: the API was stopped while a declined loan was
 waiting and started again. The case was still in the list and could be
 decided.
+
+## Tracing
+
+Every run of the agent is sent to LangSmith as a trace. It shows each step,
+its time, and the tokens used. `second_opinion/tracing.py` sets this up.
+
+Measured from the 9 traces of the agent check on 2026-12-16:
+
+| | |
+|---|---|
+| Time for one review, median | 6.9 seconds (2.9 to 14.6) |
+| Time to find the rules, median | 1.6 seconds |
+| Time for one Claude answer, median | 5.0 seconds |
+| Tokens for all 9 reviews | 90,154 in, 8,628 out |
+| Cost of all 9 reviews | $0.0133, about $0.0015 each |
+
+The slowest review was the one that was sent back, because Claude was asked
+twice.
+
+Traces leave the computer, so private data is removed first:
+
+- The application, the exact value behind a reason, and the name and note of
+  the reviewer are replaced with "[hidden]".
+- Errors are cut down to their type, because the full text can contain values.
+- This was checked by reading real traces back and searching them for the
+  income, the loan amount and the reviewer name.
+- The reasons stay readable, for example "Credit score is lower than typical".
+- The tests never send traces.
 
 ## Known gaps
 

@@ -44,3 +44,6 @@ mcp==2.3.0
 pytest==9.2.0
 pytest-cov==7.1.0
 httpx2==2.18.1  # needed by FastAPI's test client
+
+# Tracing (week 2)
+langsmith==0.17.0

@@ -9,17 +9,38 @@ loader, feature list and policy documents. Lending is the first domain.
 
 ## Status
 
-**Week 1 of 4 is done.** What exists today is the scoring service: data
-pipeline, risk model, explanations, API and audit trail.
+**Weeks 1 and 2 of 4 are done.** What exists today is the scoring service and
+the review agent: it checks each decision against Regulation B, and a person
+decides the risky cases.
 
 | Week | Part | Status |
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
-| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: agent, human approval, guardrails and MCP tool work, tracing is next |
+| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
 | 3 | QLoRA fine tuning, evaluation | Not started |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
-## What happens to one request
+## How a loan is reviewed
+
+```mermaid
+flowchart LR
+    A[Loan application] --> B[Score, decision and reasons]
+    B --> C[Find the rules in Pinecone]
+    C --> D[Checks in code]
+    D --> E[Claude reviews the decision]
+    E --> F[Check citations and wording]
+    F -- wrong, first time --> E
+    F --> G{Person needed?}
+    G -- no --> H[Saved as decided by the model]
+    G -- yes --> I[Waits in PostgreSQL]
+    I --> J[Person approves or declines]
+```
+
+A person is needed for every review or decline, and for any case where a
+check fails or Claude raises a concern. The agent never changes the score or
+the decision.
+
+## How a loan is scored
 
 ```mermaid
 flowchart LR
@@ -53,7 +74,24 @@ and impact. They are left out here to keep the example short.
 
 ## Results
 
-Every number below was measured on 2026-12-13. Nothing is estimated.
+Every number below was measured in a real run. Nothing is estimated. The data
+and model numbers are from 2026-12-13, the agent numbers from 2026-12-16.
+
+### Policy search and review agent
+
+| Check | Result |
+|---|---|
+| Expected section in the top 5 search results | 12 of 12 questions |
+| Covered questions answered from the expected section | 12 of 12 |
+| Questions outside the documents where it said it did not know | 3 of 3 |
+| Declines with a planted mistake where the agent raised a concern | 5 of 5 |
+| Real loans where it raised no concern | 4 of 4 |
+| Median time for one review | 6.9 seconds |
+| Cost of one review with Claude Haiku 5.5, average | about $0.0015 |
+
+These checks are small, and the planted mistakes are obvious ones. They show
+that the parts work, not how often the agent is right. A proper evaluation is
+planned for week 3.
 
 ### Data
 
@@ -94,11 +132,11 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-113 tests pass, covering 70% of the code. The untested part is the scripts
+118 tests pass, covering 70% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
-week 1, a fresh install from `requirements.txt` into a new environment
-passed all 51 tests that existed then.
+week 2, a fresh install from `requirements.txt` into a new environment passed
+102 tests. The other 16 were skipped because that copy had no database.
 
 Sources: [reports/lending_metrics.json](reports/lending_metrics.json),
 [docs/lending_data_notes.md](docs/lending_data_notes.md) and
@@ -226,7 +264,14 @@ in `.venv` and `PYTHONPATH` set to the project folder:
 python -m second_opinion.api.mcp_server
 ```
 
-### 10. Run the tests
+### 10. See the traces (week 2, optional)
+
+Put a LangSmith key in `.env` and run the agent again. Each run appears at
+https://smith.langchain.com in the project `second-opinion`, with every step,
+its time and its cost. The application and the reviewer's name and note are
+hidden before anything is sent. Set `LANGSMITH_TRACING=false` to turn it off.
+
+### 11. Run the tests
 
 ```bash
 pytest
@@ -240,6 +285,7 @@ not available.
 
 ```
 second_opinion/
+  tracing.py      sends traces to LangSmith without private data
   api/
     main.py       FastAPI app with the /score endpoint
     audit.py      writes every decision to PostgreSQL
@@ -283,7 +329,7 @@ second_opinion/
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
-examples/         an example request for the API
+examples/         an example request and an MCP client
 reports/          recorded results from real runs
 tests/            pytest tests
 data/, models/    local data and model files, ignored by Git
@@ -300,9 +346,14 @@ data/, models/    local data and model files, ignored by Git
 | Location is not a feature | Zip code and state can stand in for protected groups. The API rejects them. |
 | Raw table kept as text | The raw table stays an exact copy of the file. Types are fixed in SQL. |
 | Fields never empty in training are required by the API | The model cannot handle them missing. |
+| The agent cannot change a score or a decision | The model decides the same way every time, and a person makes the risky calls. |
+| A graph with steps, not one big prompt | Each step can be tested alone, and the language model is used only where judgment is needed. |
+| Guardrails in code | A prompt is a request. Code is a rule. |
+| Private data is hidden in traces | Traces leave the computer. |
 
-The details are in [docs/lending_data_notes.md](docs/lending_data_notes.md)
-and [docs/lending_model_notes.md](docs/lending_model_notes.md).
+The details are in the notes on the [data](docs/lending_data_notes.md), the
+[model](docs/lending_model_notes.md), the [policy search](docs/lending_rag_notes.md)
+and the [agent](docs/lending_agent_notes.md).
 
 ## Limits of version 1
 
@@ -310,6 +361,9 @@ and [docs/lending_model_notes.md](docs/lending_model_notes.md).
 - No tuning of the XGBoost settings.
 - Only a first look at how well scores match real default rates.
 - No fairness checks yet.
+- The checks of the agent are small and use obvious mistakes.
+- The guardrails use a word list, which can miss unusual wording.
+- There is no login, so the name of a reviewer is not proof of who decided.
 - The reasons describe what the model did. They do not prove what causes a
   default.
 - Every loan in the data was approved by the lender, so the model has never

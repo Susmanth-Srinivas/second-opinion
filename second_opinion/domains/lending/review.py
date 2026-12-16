@@ -118,7 +118,7 @@ def build_lending_graph(scorer=None, **pause_options):
     """
     scorer = scorer or load_scorer()
     client = vector_store.get_client()
-    return build_graph(
+    graph = build_graph(
         model=get_model(),
         instructions=INSTRUCTIONS,
         score_case=lambda application: score_application(scorer, LoanApplication(**application)),
@@ -127,6 +127,7 @@ def build_lending_graph(scorer=None, **pause_options):
         find_protected_terms=find_protected_terms,
         **pause_options,
     )
+    return graph.with_config(run_name="lending review")  # the name shown in LangSmith
 
 
 def print_result(result: dict) -> None:

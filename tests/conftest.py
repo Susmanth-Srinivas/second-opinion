@@ -2,6 +2,9 @@
 
 import os
 
+# Tests must never send traces. load_dotenv does not replace a value that is set.
+os.environ["LANGSMITH_TRACING"] = "false"
+
 import psycopg
 import pytest
 from dotenv import load_dotenv

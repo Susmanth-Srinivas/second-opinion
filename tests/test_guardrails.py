@@ -33,6 +33,7 @@ def test_protected_terms_are_found(text, expected):
         "There is a single reason for the decision",
         "Account age and the average age of accounts are lower than typical",
         "The agent managed the mortgage account",
+        "The age of the oldest installment account is a scored factor",
     ],
 )
 def test_normal_credit_words_are_not_blocked(text):
