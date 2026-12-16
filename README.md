@@ -15,7 +15,7 @@ pipeline, risk model, explanations, API and audit trail.
 | Week | Part | Status |
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
-| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: the agent and human approval work, MCP tool and guardrails are next |
+| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: agent, human approval, guardrails and MCP tool work, tracing is next |
 | 3 | QLoRA fine tuning, evaluation | Not started |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
@@ -94,7 +94,7 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-92 tests pass, covering 68% of the code. The untested part is the scripts
+113 tests pass, covering 70% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
 week 1, a fresh install from `requirements.txt` into a new environment
@@ -211,7 +211,22 @@ Start the API as in step 4 and open http://127.0.0.1:8000/docs.
 The case stays saved if the API stops while it waits. Each case is a row in
 the `case_reviews` table, with the model's decision and the final decision.
 
-### 9. Run the tests
+### 9. Call the risk model as an MCP tool (week 2)
+
+```bash
+python examples/call_mcp_tool.py
+```
+
+This starts the MCP server, lists its tools, scores the example loan, and
+shows that the same loan with an age added is refused. To use the tool from
+an AI app, let the app start this command, with the full path to the Python
+in `.venv` and `PYTHONPATH` set to the project folder:
+
+```bash
+python -m second_opinion.api.mcp_server
+```
+
+### 10. Run the tests
 
 ```bash
 pytest
@@ -229,6 +244,7 @@ second_opinion/
     main.py       FastAPI app with the /score endpoint
     audit.py      writes every decision to PostgreSQL
     reviews.py    endpoints to review a case and to decide it
+    mcp_server.py offers the risk model as a tool for AI apps
   model/          shared by every domain
     train.py      builds the baseline and the XGBoost model
     explain.py    SHAP contributions and top risk factors
@@ -263,6 +279,7 @@ second_opinion/
       answer_check.py      runs real questions and records the results
       review.py            runs the agent on one loan application
       agent_check.py       tests the agent on real loans and planted mistakes
+      protected_terms.py   word list for the guardrails
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions

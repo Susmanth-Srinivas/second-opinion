@@ -1,8 +1,8 @@
 """The review agent: a LangGraph graph that checks one decision.
 
-    score_case -> find_rules -> run_checks -> write_review -> check_citations -> finish
-                                                   ^                 |
-                                                   +-- try again ----+
+    score_case -> find_rules -> run_checks -> write_review -> check_review -> finish
+                                                   ^               |
+                                                   +-- try again --+
 
 With a checkpointer, the graph also saves the case and can wait for a person:
 
@@ -23,6 +23,11 @@ from pydantic import BaseModel, Field
 from second_opinion.rag.answer import format_passages, get_cited_numbers
 
 MAX_REVIEW_ATTEMPTS = 2
+
+BLOCKED_EXPLANATION = (
+    "The explanation was blocked because it mentioned a protected characteristic. "
+    "Please review this case without it."
+)
 
 
 class Review(BaseModel):
@@ -52,6 +57,7 @@ class ReviewState(TypedDict, total=False):
     review: dict             # what the language model wrote
     attempts: int            # how many times the model was asked
     citations_ok: bool
+    blocked_terms: list[str]  # protected characteristics named in the explanation
     needs_human: bool
     human_reasons: list[str]  # why a person has to look at it
     outcome: dict            # the person's choice, name and note
@@ -78,6 +84,7 @@ def build_graph(
     score_case,
     find_rules,
     run_checks,
+    find_protected_terms,
     checkpointer=None,
     save_case=None,
     save_outcome=None,
@@ -87,6 +94,7 @@ def build_graph(
     score_case(application) -> dict with score, decision and reasons
     find_rules(decision, reasons) -> list of passages
     run_checks(decision, reasons) -> list of {name, passed, detail}
+    find_protected_terms(text) -> list of protected characteristics it mentions
 
     These three are only needed when a case should wait for a person:
     checkpointer keeps the state of a paused case
@@ -108,14 +116,21 @@ def build_graph(
     def review_step(state: ReviewState) -> dict:
         message = f"Passages:\n\n{format_passages(state['passages'])}\n\n{format_case(state)}"
         if state.get("attempts", 0) > 0:
-            message += (
-                "\n\nYour last review had a missing or wrong citation. "
-                f"Cite only passages 1 to {len(state['passages'])}."
-            )
+            message += "\n\nYour last review was sent back."
+            if not state["citations_ok"]:
+                message += (
+                    " It had a missing or wrong citation. "
+                    f"Cite only passages 1 to {len(state['passages'])}."
+                )
+            if state["blocked_terms"]:
+                message += (
+                    f" The explanation mentioned {', '.join(state['blocked_terms'])}. "
+                    "Leave that out of the explanation."
+                )
         review = reviewer.invoke([("system", instructions), ("human", message)])
         return {"review": review.model_dump(), "attempts": state.get("attempts", 0) + 1}
 
-    def citations_step(state: ReviewState) -> dict:
+    def check_review_step(state: ReviewState) -> dict:
         review = state["review"]
         # The explanation and every concern must each cite a real passage.
         texts = [review["explanation"], *review["concerns"]]
@@ -124,10 +139,16 @@ def build_graph(
             cited = get_cited_numbers(text)
             if not cited or any(n < 1 or n > len(state["passages"]) for n in cited):
                 ok = False
-        return {"citations_ok": ok}
+        # Guardrail: the explanation may not name a protected characteristic. A
+        # concern may, because its job is to report that one was used.
+        return {
+            "citations_ok": ok,
+            "blocked_terms": find_protected_terms(review["explanation"]),
+        }
 
     def choose_next(state: ReviewState) -> str:
-        if state["citations_ok"] or state["attempts"] >= MAX_REVIEW_ATTEMPTS:
+        passed = state["citations_ok"] and not state["blocked_terms"]
+        if passed or state["attempts"] >= MAX_REVIEW_ATTEMPTS:
             return "finish"
         return "write_review"
 
@@ -140,7 +161,11 @@ def build_graph(
             why.append("The review raised a concern")
         if not state["citations_ok"]:
             why.append("The review could not be backed by citations")
-        return {"needs_human": bool(why), "human_reasons": why}
+        review = state["review"]
+        if state["blocked_terms"]:
+            why.append(f"Blocked explanation, it mentioned: {', '.join(state['blocked_terms'])}")
+            review = {**review, "explanation": BLOCKED_EXPLANATION}
+        return {"review": review, "needs_human": bool(why), "human_reasons": why}
 
     def save_case_step(state: ReviewState) -> dict:
         save_case(state)
@@ -162,15 +187,15 @@ def build_graph(
     graph.add_node("find_rules", rules_step)
     graph.add_node("run_checks", checks_step)
     graph.add_node("write_review", review_step)
-    graph.add_node("check_citations", citations_step)
+    graph.add_node("check_review", check_review_step)
     graph.add_node("finish", finish_step)
 
     graph.add_edge(START, "score_case")
     graph.add_edge("score_case", "find_rules")
     graph.add_edge("find_rules", "run_checks")
     graph.add_edge("run_checks", "write_review")
-    graph.add_edge("write_review", "check_citations")
-    graph.add_conditional_edges("check_citations", choose_next, ["write_review", "finish"])
+    graph.add_edge("write_review", "check_review")
+    graph.add_conditional_edges("check_review", choose_next, ["write_review", "finish"])
 
     if checkpointer is None:
         graph.add_edge("finish", END)

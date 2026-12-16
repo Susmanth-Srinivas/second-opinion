@@ -37,6 +37,9 @@ langgraph==1.3.3
 langgraph-checkpoint-postgres==3.3.0
 psycopg-pool==3.3.4
 
+# MCP tool (week 2)
+mcp==2.3.0
+
 # Testing
 pytest==9.2.0
 pytest-cov==7.1.0

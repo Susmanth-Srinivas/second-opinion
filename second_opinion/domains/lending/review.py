@@ -11,6 +11,7 @@ from pathlib import Path
 from second_opinion.agent.graph import build_graph
 from second_opinion.domains.lending.features import PROXY_COLUMNS, get_model_features
 from second_opinion.domains.lending.index_policies import NAMESPACE
+from second_opinion.domains.lending.protected_terms import find_protected_terms
 from second_opinion.domains.lending.schema import LoanApplication
 from second_opinion.domains.lending.scorer import load_scorer, score_application
 from second_opinion.rag import vector_store
@@ -21,7 +22,10 @@ INSTRUCTIONS = (
     "Check whether the decision and its reasons follow the numbered Regulation B passages.\n"
     "Use only the passages. Cite them like [1] after each statement about a rule.\n"
     "Do not approve or decline the loan yourself, and do not guess facts about the applicant.\n"
-    "Raise a concern only if a passage supports it and it applies to this decision."
+    "Raise a concern only if a passage supports it and it applies to this decision.\n"
+    "Never name a protected characteristic, such as age or marital status, in the\n"
+    "explanation, not even to say that it was not used. If a reason relies on one,\n"
+    "report that in the concerns."
 )
 
 # What to look up for each decision. Each question is one search.
@@ -64,7 +68,22 @@ def find_rules(client, decision: str) -> list[dict]:
 
 
 def run_checks(decision: str, reasons: list[dict]) -> list[dict]:
-    """Checks that code can do with certainty, without a language model."""
+    """All checks that are done in code, without a language model."""
+    return check_features(decision, reasons) + [check_wording(reasons)]
+
+
+def check_wording(reasons: list[dict]) -> dict:
+    """Guardrail: no reason may name a protected characteristic."""
+    found = find_protected_terms(". ".join(reason["reason"] for reason in reasons))
+    return {
+        "name": "No reason names a protected characteristic",
+        "passed": not found,
+        "detail": ", ".join(found),
+    }
+
+
+def check_features(decision: str, reasons: list[dict]) -> list[dict]:
+    """Check which features the model uses and which ones the reasons come from."""
     numeric, categorical = get_model_features()
     model_features = set(numeric + categorical)
 
@@ -105,6 +124,7 @@ def build_lending_graph(scorer=None, **pause_options):
         score_case=lambda application: score_application(scorer, LoanApplication(**application)),
         find_rules=lambda decision, reasons: find_rules(client, decision),
         run_checks=run_checks,
+        find_protected_terms=find_protected_terms,
         **pause_options,
     )
 

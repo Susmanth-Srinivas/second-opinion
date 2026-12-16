@@ -28,6 +28,7 @@ def make_graph(decision, checkpointer, save_case, save_outcome, model=None):
         score_case=lambda application: {"score": 0.4, "decision": decision, "reasons": [REASON]},
         find_rules=lambda decision, reasons: PASSAGES,
         run_checks=lambda decision, reasons: [{"name": "Example", "passed": True, "detail": ""}],
+        find_protected_terms=lambda text: [],
         checkpointer=checkpointer,
         save_case=save_case,
         save_outcome=save_outcome,

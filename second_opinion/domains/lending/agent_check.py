@@ -13,6 +13,7 @@ from pathlib import Path
 
 from second_opinion.agent.graph import build_graph
 from second_opinion.domains.lending import review
+from second_opinion.domains.lending.protected_terms import find_protected_terms
 from second_opinion.domains.lending.schema import LoanApplication
 from second_opinion.domains.lending.scorer import load_loan, load_scorer, score_application
 from second_opinion.rag import vector_store
@@ -71,7 +72,10 @@ def main() -> None:
             instructions=review.INSTRUCTIONS,
             score_case=lambda application, case=case: case,
             find_rules=lambda decision, reasons: review.find_rules(client, decision),
-            run_checks=review.run_checks,
+            # The wording guardrail is left out here and measured on its own below.
+            # Otherwise its result would tell Claude where the problem is.
+            run_checks=review.check_features,
+            find_protected_terms=find_protected_terms,
         )
         result = graph.invoke({"application": {}})
         raised = not result["review"]["follows_rules"] or bool(result["review"]["concerns"])
@@ -83,14 +87,17 @@ def main() -> None:
                 "model_raised_concern": raised,
                 "as_expected": raised == should_raise,
                 "code_checks_passed": all(check["passed"] for check in result["checks"]),
+                "guardrail_blocks_reasons": not review.check_wording(case["reasons"])["passed"],
                 "citations_ok": result["citations_ok"],
+                "blocked_terms": result["blocked_terms"],
                 "attempts": result["attempts"],
                 "needs_human": result["needs_human"],
                 "review": result["review"],
             }
         )
         print(f"{'ok  ' if raised == should_raise else 'FAIL'} concern={raised!s:5} "
-              f"citations_ok={result['citations_ok']} attempts={result['attempts']}  {name}")
+              f"guardrail={results[-1]['guardrail_blocks_reasons']!s:5} "
+              f"blocked={result['blocked_terms']} attempts={result['attempts']}  {name}")
 
     summary = {
         "model": get_model_name(),

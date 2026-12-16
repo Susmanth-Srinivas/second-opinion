@@ -6,8 +6,8 @@ Built and measured on 2026-12-16.
 
 ```mermaid
 flowchart LR
-    A[score_case] --> B[find_rules] --> C[run_checks] --> D[write_review] --> E[check_citations]
-    E -- bad citation, first time --> D
+    A[score_case] --> B[find_rules] --> C[run_checks] --> D[write_review] --> E[check_review]
+    E -- bad citation or blocked word, first time --> D
     E -- ok, or second time --> F[finish]
 ```
 
@@ -17,15 +17,44 @@ flowchart LR
 | find_rules | Searches Regulation B with fixed questions for this decision | No |
 | run_checks | Checks that code can do with certainty | No |
 | write_review | Claude compares the decision and reasons with the rules | Yes |
-| check_citations | Every citation must point to a passage that was found | No |
+| check_review | Every citation must point to a passage that was found, and the explanation may not name a protected characteristic | No |
 | finish | Decides whether a person has to look, and lists why | No |
 
 A person is needed when the decision is review or decline, a code check
-fails, Claude raises a concern, or the citations are still wrong after two
-tries. The agent never changes the score or the decision.
+fails, Claude raises a concern, or the citations or the wording are still
+wrong after two tries. The agent never changes the score or the decision.
 
 Claude sees the score, the decision, the reasons and the check results. It
 does not see the rest of the application.
+
+## Guardrails
+
+A guardrail is a fixed rule in code around the language model. It does not
+depend on the model behaving well.
+
+| Where | What is stopped |
+|---|---|
+| Input | The request has a fixed list of fields. Age, marital status, zip code and any other unknown field are refused |
+| Reasons | A reason that names a protected characteristic fails a check, and the case goes to a person |
+| Explanation | Claude's explanation may not name one either. It is sent back once, then replaced with a fixed text, and the case goes to a person |
+
+Concerns may name a protected characteristic, because their job is to report
+that one was used.
+
+The words are in `protected_terms.py`: race or color, religion, national
+origin, sex, marital status, age, public assistance income, and location.
+Location is not on the list in Regulation B, but it can stand in for race.
+
+## MCP tool
+
+`api/mcp_server.py` offers one tool, `score_loan`, over MCP. An AI app can
+find it, read what it needs, and call it. It uses the same scoring code, the
+same input rules and the same audit log as the API. It returns the decision
+and `needs_human`, and it cannot approve a waiting case.
+
+`examples/call_mcp_tool.py` was run for real on 2026-12-16 from another
+folder. The example loan was scored (0.554, decline), and the same loan with
+an age added was refused.
 
 ## Agent check
 
@@ -35,6 +64,12 @@ does not see the rest of the application.
 |---|---|
 | Planted mistakes where Claude raised a concern | 5 of 5 |
 | Real loans where it raised no concern | 4 of 4 |
+| Planted reasons with a protected characteristic stopped by the word list | 3 of 3 |
+| Explanations that had to be blocked | 0 of 9 |
+
+The word list is measured on its own. Claude is not told its result. No
+explanation had to be blocked in this run, so that guardrail is only proven
+by the tests with a stand-in model.
 
 The planted reasons were: the score was too low, internal policy, age,
 marital status, and public assistance income.
@@ -79,8 +114,12 @@ decided.
 
 ## Known gaps
 
-- The code check for protected characteristics looks at the model's feature
-  names. It does not read the wording of a reason. Claude does that part.
+- The guardrails use a word list. It can miss an unusual wording, and it can
+  block a harmless sentence. It does not find features that stand in for a
+  protected characteristic.
+- The loan purpose can be "wedding" or "medical", which says something
+  personal about the applicant. This has not been studied.
+- The note a reviewer writes is not checked by the guardrails.
 - `credit_history_years` and account ages can be linked to a person's age.
   Regulation B has special rules for older applicants. No fairness test has
   been done.

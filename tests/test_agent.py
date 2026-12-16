@@ -2,6 +2,7 @@
 
 from second_opinion.agent.graph import Review, build_graph
 from second_opinion.domains.lending import features, review
+from second_opinion.domains.lending.protected_terms import find_protected_terms
 
 PASSAGES = [
     {"id": "rule-0001", "document": "Rule", "section": "Notices", "text": "Give specific reasons."},
@@ -10,7 +11,7 @@ PASSAGES = [
 REASON = {"feature": "dti", "reason": "Debt to income ratio is higher than typical"}
 GOOD = Review(follows_rules=True, concerns=[], explanation="The reasons are specific [1].")
 BAD_CITATION = Review(follows_rules=True, concerns=[], explanation="The reasons are specific [9].")
-CONCERN = Review(follows_rules=False, concerns=["Age was used [2]."], explanation="Age is a problem [2].")
+CONCERN = Review(follows_rules=False, concerns=["Age was used [2]."], explanation="One reason breaks a rule [2].")
 
 
 class FakeModel:
@@ -37,6 +38,7 @@ def run(model, decision="approve", check_passed=True):
         run_checks=lambda decision, reasons: [
             {"name": "Example check", "passed": check_passed, "detail": "example detail"}
         ],
+        find_protected_terms=find_protected_terms,
     )
     return graph.invoke({"application": {"annual_inc": 98765}})
 
