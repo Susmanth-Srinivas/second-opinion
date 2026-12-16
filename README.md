@@ -15,7 +15,7 @@ pipeline, risk model, explanations, API and audit trail.
 | Week | Part | Status |
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
-| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: the agent reviews decisions, human approval is next |
+| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: the agent and human approval work, MCP tool and guardrails are next |
 | 3 | QLoRA fine tuning, evaluation | Not started |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
@@ -94,7 +94,7 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-81 tests pass, covering 64% of the code. The untested part is the scripts
+92 tests pass, covering 68% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
 week 1, a fresh install from `requirements.txt` into a new environment
@@ -199,7 +199,19 @@ small check, it raised a concern on all 5 declines with a planted mistake and
 on none of the 4 real loans. The steps and limits are in
 [docs/lending_agent_notes.md](docs/lending_agent_notes.md).
 
-### 8. Run the tests
+### 8. Decide a waiting case (week 2)
+
+Start the API as in step 4 and open http://127.0.0.1:8000/docs.
+
+1. `POST /reviews` with the content of `examples/lending_application.json`.
+   The model declines this loan, so the answer has `"status": "waiting"`.
+2. `GET /reviews/waiting` lists the cases that need a person.
+3. `POST /reviews/{case_id}/decision` with a choice, your name and a note.
+
+The case stays saved if the API stops while it waits. Each case is a row in
+the `case_reviews` table, with the model's decision and the final decision.
+
+### 9. Run the tests
 
 ```bash
 pytest
@@ -216,6 +228,7 @@ second_opinion/
   api/
     main.py       FastAPI app with the /score endpoint
     audit.py      writes every decision to PostgreSQL
+    reviews.py    endpoints to review a case and to decide it
   model/          shared by every domain
     train.py      builds the baseline and the XGBoost model
     explain.py    SHAP contributions and top risk factors
@@ -224,6 +237,7 @@ second_opinion/
     split.py      time based split
   agent/
     graph.py         the review agent, a LangGraph graph
+    cases.py         stores cases and the person's choice
   rag/
     chunking.py      splits policy documents into chunks
     vector_store.py  stores and searches chunks in Pinecone

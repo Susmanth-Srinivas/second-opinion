@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from second_opinion.api import audit
+from second_opinion.api import audit, reviews
 from second_opinion.data_loading import storage
 from second_opinion.domains.lending.schema import LoanApplication
 from second_opinion.domains.lending.scorer import (
@@ -55,10 +55,14 @@ async def lifespan(app: FastAPI):
     app.state.scorer = load_scorer(MODEL_PATH)
 
     audit.create_decisions_table(app.state.database_url)
-    yield
+
+    with reviews.open_review_graph(app.state.database_url, app.state.scorer) as review_graph:
+        app.state.review_graph = review_graph
+        yield
 
 
 app = FastAPI(title="Second Opinion", lifespan=lifespan)
+app.include_router(reviews.router)
 
 
 @app.get("/health")

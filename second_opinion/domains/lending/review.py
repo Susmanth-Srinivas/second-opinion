@@ -91,9 +91,13 @@ def run_checks(decision: str, reasons: list[dict]) -> list[dict]:
     ]
 
 
-def build_lending_graph():
-    """Connect the graph to the real model, Pinecone and Claude."""
-    scorer = load_scorer()
+def build_lending_graph(scorer=None, **pause_options):
+    """Connect the graph to the real model, Pinecone and Claude.
+
+    pause_options are checkpointer, save_case and save_outcome. Without them
+    the graph runs from start to end and saves nothing.
+    """
+    scorer = scorer or load_scorer()
     client = vector_store.get_client()
     return build_graph(
         model=get_model(),
@@ -101,6 +105,7 @@ def build_lending_graph():
         score_case=lambda application: score_application(scorer, LoanApplication(**application)),
         find_rules=lambda decision, reasons: find_rules(client, decision),
         run_checks=run_checks,
+        **pause_options,
     )
 
 

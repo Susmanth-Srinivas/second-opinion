@@ -48,6 +48,35 @@ Limits: 9 cases, one run, and the planted mistakes are obvious ones. This
 shows the agent is not a rubber stamp. It does not measure how well it finds
 subtle problems.
 
+## Waiting for a person
+
+When a person is needed, the graph stops at `ask_person` and LangGraph saves
+its state in PostgreSQL. The case can wait for minutes or days. When the
+person answers, the graph continues from the saved state. The score, the
+search and the Claude review are not run again.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /reviews` | Reviews an application. A risky case is saved and waits |
+| `GET /reviews/waiting` | Lists the cases that wait for a person |
+| `GET /reviews/{case_id}` | Shows one case |
+| `POST /reviews/{case_id}/decision` | Records approve or decline, a name and a note |
+
+Every case is one row in the `case_reviews` table. It keeps the decision of
+the model and the final decision side by side, so it is always visible when a
+person overruled the model. A clean approval is stored as decided by the
+model.
+
+- A name and a note of at least 10 characters are required.
+- A decided case cannot be changed. The API answers 409, and the database
+  update only matches cases that are still waiting.
+- A step that pauses runs again from its first line when it continues. So the
+  case is saved in its own step before the pause, or it would be saved twice.
+
+Tested for real on 2026-12-16: the API was stopped while a declined loan was
+waiting and started again. The case was still in the list and could be
+decided.
+
 ## Known gaps
 
 - The code check for protected characteristics looks at the model's feature
@@ -57,6 +86,9 @@ subtle problems.
   been done.
 - Some loans are for a small business. Regulation B has other notice rules
   for business credit, which the agent mentions but does not apply.
-- Nothing pauses for a person yet. That is the next step.
+- The reviewer types their own name. There is no login, so the name is not
+  proof of who decided.
+- If two people answer the same case at the same moment, the database keeps
+  only the first answer. Nobody is told that someone else has the case open.
 
 This is a portfolio project, not legal advice or a compliance tool.

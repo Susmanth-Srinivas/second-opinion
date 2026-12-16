@@ -4,6 +4,11 @@
                                                    ^                 |
                                                    +-- try again ----+
 
+With a checkpointer, the graph also saves the case and can wait for a person:
+
+    finish -> save_case -> end                                        (nobody needed)
+    finish -> save_case -> ask_person (pauses) -> save_outcome -> end  (person needed)
+
 Each step reads the shared state and returns the parts it changed. The steps
 are the same for every domain. A domain supplies the functions that do the
 scoring, the search and the code checks.
@@ -12,6 +17,7 @@ scoring, the search and the code checks.
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import interrupt
 from pydantic import BaseModel, Field
 
 from second_opinion.rag.answer import format_passages, get_cited_numbers
@@ -36,6 +42,7 @@ class Review(BaseModel):
 class ReviewState(TypedDict, total=False):
     """The data that moves through the graph."""
 
+    case_id: str             # also the name of the saved state
     application: dict        # the validated request
     score: float
     decision: str            # approve, review or decline
@@ -47,6 +54,7 @@ class ReviewState(TypedDict, total=False):
     citations_ok: bool
     needs_human: bool
     human_reasons: list[str]  # why a person has to look at it
+    outcome: dict            # the person's choice, name and note
 
 
 def format_case(state: ReviewState) -> str:
@@ -64,12 +72,26 @@ def format_case(state: ReviewState) -> str:
     )
 
 
-def build_graph(model, instructions: str, score_case, find_rules, run_checks):
+def build_graph(
+    model,
+    instructions: str,
+    score_case,
+    find_rules,
+    run_checks,
+    checkpointer=None,
+    save_case=None,
+    save_outcome=None,
+):
     """Connect the steps and return a graph that is ready to run.
 
     score_case(application) -> dict with score, decision and reasons
     find_rules(decision, reasons) -> list of passages
     run_checks(decision, reasons) -> list of {name, passed, detail}
+
+    These three are only needed when a case should wait for a person:
+    checkpointer keeps the state of a paused case
+    save_case(state) stores the reviewed case
+    save_outcome(case_id, outcome) stores the person's choice
     """
     reviewer = model.with_structured_output(Review, method="json_schema")
 
@@ -120,6 +142,21 @@ def build_graph(model, instructions: str, score_case, find_rules, run_checks):
             why.append("The review could not be backed by citations")
         return {"needs_human": bool(why), "human_reasons": why}
 
+    def save_case_step(state: ReviewState) -> dict:
+        save_case(state)
+        return {}
+
+    def ask_person_step(state: ReviewState) -> dict:
+        # The graph stops here and its state is saved. When a person answers,
+        # this step runs again from its first line and interrupt() returns the
+        # answer. So nothing with a side effect may stand above it.
+        outcome = interrupt({"case_id": state["case_id"], "why": state["human_reasons"]})
+        return {"outcome": outcome}
+
+    def save_outcome_step(state: ReviewState) -> dict:
+        save_outcome(state["case_id"], state["outcome"])
+        return {}
+
     graph = StateGraph(ReviewState)
     graph.add_node("score_case", score_step)
     graph.add_node("find_rules", rules_step)
@@ -134,5 +171,18 @@ def build_graph(model, instructions: str, score_case, find_rules, run_checks):
     graph.add_edge("run_checks", "write_review")
     graph.add_edge("write_review", "check_citations")
     graph.add_conditional_edges("check_citations", choose_next, ["write_review", "finish"])
-    graph.add_edge("finish", END)
-    return graph.compile()
+
+    if checkpointer is None:
+        graph.add_edge("finish", END)
+        return graph.compile()
+
+    graph.add_node("save_case", save_case_step)
+    graph.add_node("ask_person", ask_person_step)
+    graph.add_node("save_outcome", save_outcome_step)
+    graph.add_edge("finish", "save_case")
+    graph.add_conditional_edges(
+        "save_case", lambda state: "ask_person" if state["needs_human"] else END, ["ask_person", END]
+    )
+    graph.add_edge("ask_person", "save_outcome")
+    graph.add_edge("save_outcome", END)
+    return graph.compile(checkpointer=checkpointer)
