@@ -28,6 +28,10 @@ requests==2.34.2
 # Vector database (week 2)
 pinecone==11.0.0
 
+# Language model and RAG (week 2)
+langchain==1.7.0
+langchain-anthropic==1.9.1
+
 # Testing
 pytest==9.2.0
 pytest-cov==7.1.0

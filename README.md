@@ -15,7 +15,7 @@ pipeline, risk model, explanations, API and audit trail.
 | Week | Part | Status |
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
-| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: policy search works |
+| 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails | In progress: policy answers with citations work |
 | 3 | QLoRA fine tuning, evaluation | Not started |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
@@ -94,7 +94,7 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-62 tests pass, covering 63% of the code. The untested part is the scripts
+70 tests pass, covering 61% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
 week 1, a fresh install from `requirements.txt` into a new environment
@@ -173,7 +173,21 @@ as 222 chunks, and the third searches it. In a check of 12 questions, the
 expected section was in the top 5 results for all 12 and was the first
 result for 9. See [docs/lending_rag_notes.md](docs/lending_rag_notes.md).
 
-### 6. Run the tests
+### 6. Ask about the rules (week 2)
+
+This needs a Claude API key in `.env`.
+
+```bash
+python -m second_opinion.domains.lending.ask_policy "Can a lender consider the age of an applicant?"
+```
+
+Claude answers only from the passages that were found and cites each one.
+Code flags answers whose citations point to nothing. In a check of 15 questions, all
+12 that Regulation B covers were answered from the expected section, and the
+model said it did not know for the 3 it does not cover. This is a small
+check. Its limits are in [docs/lending_rag_notes.md](docs/lending_rag_notes.md).
+
+### 7. Run the tests
 
 ```bash
 pytest
@@ -199,6 +213,8 @@ second_opinion/
   rag/
     chunking.py      splits policy documents into chunks
     vector_store.py  stores and searches chunks in Pinecone
+    llm.py           creates the language model from one setting
+    answer.py        answers from passages and checks the citations
   data_loading/
     storage.py    upload to and download from S3
   domains/
@@ -215,6 +231,8 @@ second_opinion/
       fetch_policies.py    downloads Regulation B
       index_policies.py    loads the policy chunks into Pinecone
       retrieval_check.py   checks that searches find the right section
+      ask_policy.py        answers a question about the rules, with citations
+      answer_check.py      runs real questions and records the results
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions

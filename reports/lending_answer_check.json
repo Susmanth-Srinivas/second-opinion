@@ -1,0 +1,478 @@
+{
+  "model": "anthropic:claude-haiku-5-5",
+  "passages_per_question": 8,
+  "covered_questions": 12,
+  "answered_citing_expected_section": 12,
+  "out_of_scope_questions": 3,
+  "correctly_said_no_answer": 3,
+  "answers_with_bad_citations": 0,
+  "input_tokens": 54099,
+  "output_tokens": 7405,
+  "results": [
+    {
+      "question": "What must a lender tell an applicant when it denies a loan?",
+      "answer": "A lender denying a loan must provide written notice that includes:\n\n- The action taken, the creditor's name and address, and the federal agency that administers compliance for that creditor [4].\n- A statement of the ECOA provisions, using substantially the model notice text [4][3].\n- Specific reasons for the denial, or notice of the right to receive them [4][5].\n\nThe notice must be given within 30 days after receiving a completed application [4]. The reasons must state the principal reasons. Saying the denial was based on internal standards, or that the applicant failed to reach a qualifying score, is insufficient [3]. Reasons can be brief, such as \"length of residence\" [1]. For a credit scoring system, the reasons must relate to scored factors and cannot omit a principal reason [1]. If the application was missing information but the lender had enough data to decide, \"incomplete application\" cannot be the stated reason [5]. The notice must be clear and conspicuous, and in a form the applicant may keep [2].",
+      "status": "answered",
+      "input_tokens": 3272,
+      "output_tokens": 692,
+      "citations": [
+        {
+          "number": 4,
+          "id": "regulation_b-0044",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.9 Notifications."
+        },
+        {
+          "number": 3,
+          "id": "regulation_b-0048",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.9 Notifications."
+        },
+        {
+          "number": 5,
+          "id": "regulation_b_interpretations-0056",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 1,
+          "id": "regulation_b_interpretations-0061",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 2,
+          "id": "regulation_b-0015",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.4 General rules."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "How many days does a creditor have to notify an applicant of its decision?",
+      "answer": "A creditor generally has **30 days** after receiving a completed application to notify the applicant of its approval, counteroffer, or adverse action [1]. Once the creditor has all the information it normally considers, the application is complete and the 30-day period begins [2].\n\nOther timing rules:\n- **Incomplete application:** Within 30 days, the creditor must either notify the applicant of action taken or notify the applicant of the incompleteness [4].\n- **Existing account:** 30 days after taking adverse action [1].\n- **Unaccepted counteroffer:** 90 days after notifying the applicant of the counteroffer, if the applicant does not expressly accept or use the credit offered [1].\n- **Business credit over $1 million in gross revenue, or certain trade credit:** The creditor must notify the applicant within a reasonable time, orally or in writing [5].",
+      "status": "answered",
+      "input_tokens": 3579,
+      "output_tokens": 467,
+      "citations": [
+        {
+          "number": 1,
+          "id": "regulation_b-0044",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.9 Notifications."
+        },
+        {
+          "number": 2,
+          "id": "regulation_b_interpretations-0056",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 4,
+          "id": "regulation_b-0049",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.9 Notifications."
+        },
+        {
+          "number": 5,
+          "id": "regulation_b-0046",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.9 Notifications."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "Is it enough to say the applicant did not reach the minimum credit score?",
+      "answer": "No, saying only that the applicant did not reach the minimum credit score is not enough. Regulation B says statements that the applicant \"failed to achieve a qualifying score on the creditor's credit scoring system are insufficient\" [2][8].\n\nThe notice must instead state the specific principal reasons for the denial [2][8]. Those reasons must relate to factors actually scored in the system, and no principal reason may be left out [3][4]. For example, the notice may cite \"age of automobile\" [4]. Creditors may choose their method for picking reasons, such as the factors where the applicant scored furthest below average [4].\n\nListing FCRA credit score key factors does not satisfy the ECOA requirement for specific reasons [6].",
+      "status": "answered",
+      "input_tokens": 3543,
+      "output_tokens": 549,
+      "citations": [
+        {
+          "number": 2,
+          "id": "regulation_b-0049",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.9 Notifications."
+        },
+        {
+          "number": 8,
+          "id": "regulation_b-0048",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.9 Notifications."
+        },
+        {
+          "number": 3,
+          "id": "regulation_b_interpretations-0061",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 4,
+          "id": "regulation_b_interpretations-0062",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 6,
+          "id": "regulation_b_interpretations-0067",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "Which characteristics of an applicant may never be used in a credit decision?",
+      "answer": "Under Regulation B, these are the prohibited bases: race, color, religion, national origin, sex, marital status, age (if the applicant can enter a binding contract), receipt of public assistance income, and good-faith exercise of certain consumer credit rights [7]. A creditor generally may not take a prohibited basis into account in any evaluation system [2]. Race, color, religion, national origin, and sex may not be considered in any aspect of a credit transaction, except as permitted or required by law [6]. Married and unmarried applicants must be evaluated by the same standards [6]. The prohibited basis also covers characteristics of people associated with the applicant, such as tenants or neighborhood residents [1].\n\nThe rules are not absolute. Age may be used as a predictive variable in a scoring system if an elderly applicant is not given a negative factor [2]. Special purpose credit programs may use common characteristics in limited circumstances [4][8].",
+      "status": "answered",
+      "input_tokens": 3323,
+      "output_tokens": 878,
+      "citations": [
+        {
+          "number": 7,
+          "id": "regulation_b-0011",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.2 Definitions."
+        },
+        {
+          "number": 2,
+          "id": "regulation_b-0030",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.6 Rules concerning evaluation of applications."
+        },
+        {
+          "number": 6,
+          "id": "regulation_b-0034",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.6 Rules concerning evaluation of applications."
+        },
+        {
+          "number": 1,
+          "id": "regulation_b_interpretations-0013",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.2—Definitions"
+        },
+        {
+          "number": 4,
+          "id": "regulation_b-0042",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.8 Special purpose credit programs."
+        },
+        {
+          "number": 8,
+          "id": "regulation_b-0043",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.8 Special purpose credit programs."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can a credit scoring system take the age of an applicant into account?",
+      "answer": "Yes, but only under limits. In an empirically derived, demonstrably and statistically sound credit scoring system, a creditor may use age as a predictive variable, provided an elderly applicant's age is not assigned a negative factor or value [7].\n\nApplicants age 62 or older must be treated at least as favorably as applicants under 62 [3]. If age is scored by assigning points to age categories, elderly applicants must receive the same or more points than the most favored nonelderly class [1][3].\n\nA scorecard that covers a wide age range including elderly applicants is not deemed to score age. But if elderly applicants fall in a narrower age-specific card, the creditor must ensure they are not assigned a negative value as a class [1].\n\nAge cannot be used directly in a judgmental system. It may only be considered as part of a pertinent element of creditworthiness, evaluated case by case [5].",
+      "status": "answered",
+      "input_tokens": 3972,
+      "output_tokens": 432,
+      "citations": [
+        {
+          "number": 7,
+          "id": "regulation_b-0030",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.6 Rules concerning evaluation of applications."
+        },
+        {
+          "number": 3,
+          "id": "regulation_b_interpretations-0027",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.6—Rules Concerning Evaluation of Applications"
+        },
+        {
+          "number": 1,
+          "id": "regulation_b_interpretations-0028",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.6—Rules Concerning Evaluation of Applications"
+        },
+        {
+          "number": 5,
+          "id": "regulation_b_interpretations-0030",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.6—Rules Concerning Evaluation of Applications"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "May a lender consider that part of the income comes from public assistance?",
+      "answer": "Generally, no. A creditor may not take into account whether an applicant's income derives from public assistance, except as the rules permit [4].\n\nIn a judgmental system, a creditor may consider it only for the purpose of determining a pertinent element of creditworthiness [4][8].\n\nPermitted considerations include how long the applicant will likely remain eligible for the income, whether eligibility depends on dependents' status, and whether the creditor can attach or garnish the income if the debt goes unpaid [2].\n\nThe creditor must evaluate public assistance income on an individual basis, based on the applicant's actual circumstances, not on group statistics [3]. It also may not automatically discount or exclude protected income [5].",
+      "status": "answered",
+      "input_tokens": 3539,
+      "output_tokens": 447,
+      "citations": [
+        {
+          "number": 4,
+          "id": "regulation_b-0030",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.6 Rules concerning evaluation of applications."
+        },
+        {
+          "number": 8,
+          "id": "regulation_b-0031",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.6 Rules concerning evaluation of applications."
+        },
+        {
+          "number": 2,
+          "id": "regulation_b_interpretations-0034",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.6—Rules Concerning Evaluation of Applications"
+        },
+        {
+          "number": 3,
+          "id": "regulation_b_interpretations-0035",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.6—Rules Concerning Evaluation of Applications"
+        },
+        {
+          "number": 5,
+          "id": "regulation_b_interpretations-0036",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.6—Rules Concerning Evaluation of Applications"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "Can a creditor ask an applicant about their marital status?",
+      "answer": "A creditor generally cannot ask about marital status on individual unsecured credit. The exception is if the applicant lives in a community property state or relies on property there for repayment [2].\n\nFor other applications, a creditor may ask about marital status, but must use only the terms \"married,\" \"unmarried,\" and \"separated.\" It may explain that \"unmarried\" includes single, divorced, and widowed persons [2].\n\nA creditor must evaluate married and unmarried applicants by the same standards [3][5]. It may consider marital status to determine its rights and remedies, such as whether state law gives a spouse an interest in collateral [7].",
+      "status": "answered",
+      "input_tokens": 3352,
+      "output_tokens": 445,
+      "citations": [
+        {
+          "number": 2,
+          "id": "regulation_b-0028",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.5 Rules concerning requests for information."
+        },
+        {
+          "number": 3,
+          "id": "regulation_b-0033",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.6 Rules concerning evaluation of applications."
+        },
+        {
+          "number": 5,
+          "id": "regulation_b-0034",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.6 Rules concerning evaluation of applications."
+        },
+        {
+          "number": 7,
+          "id": "regulation_b_interpretations-0038",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.6—Rules Concerning Evaluation of Applications"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "How long must a creditor keep the records of an application?",
+      "answer": "Under Regulation B, a creditor generally must keep application records for **25 months** after it notifies the applicant of the action taken [2]. If no notice is required, the period runs from the date the creditor receives the application [3]. For business credit, the period is **12 months** instead [2][3].\n\nThere is a special rule for certain business credit, including businesses with over $1 million in prior-year gross revenue and trade credit or factoring arrangements. Records must be kept for at least **60 days** after notice, but if the applicant requests in writing within that period that reasons be given or records be kept, they must be retained for **12 months** [4][5].\n\nFor withdrawn applications, the 25-month period runs from the application date [6]. If the creditor is under investigation, subject to an enforcement proceeding, or served with a section 706 action, it must keep the records until final disposition [1][4].",
+      "status": "answered",
+      "input_tokens": 3581,
+      "output_tokens": 944,
+      "citations": [
+        {
+          "number": 2,
+          "id": "regulation_b-0056",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.12 Record retention."
+        },
+        {
+          "number": 3,
+          "id": "regulation_b-0057",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.12 Record retention."
+        },
+        {
+          "number": 4,
+          "id": "regulation_b-0059",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.12 Record retention."
+        },
+        {
+          "number": 5,
+          "id": "regulation_b-0060",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.12 Record retention."
+        },
+        {
+          "number": 6,
+          "id": "regulation_b_interpretations-0076",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.12—Record Retention"
+        },
+        {
+          "number": 1,
+          "id": "regulation_b-0058",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.12 Record retention."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "When does a creditor have to give the applicant a copy of the appraisal?",
+      "answer": "A creditor must give the applicant a copy of each appraisal or other written valuation for credit secured by a first lien on a dwelling. The copy is due promptly upon completion, or three business days before consummation (closed-end) or account opening (open-end), whichever is earlier [1]. \"Completion\" occurs when the last version is received, or when the creditor has reviewed and accepted it, whichever is later [7].\n\nThe applicant may waive the timing requirement, but the waiver must be obtained at least three business days before consummation or account opening, unless it concerns only clerical changes [1]. If the transaction does not close, copies are due no later than 30 days after the creditor determines it will not [1][6].\n\nThe requirement applies whether credit is extended, denied, incomplete, or withdrawn [3].",
+      "status": "answered",
+      "input_tokens": 4016,
+      "output_tokens": 616,
+      "citations": [
+        {
+          "number": 1,
+          "id": "regulation_b-0067",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.14 Rules on providing appraisals and other valuations."
+        },
+        {
+          "number": 7,
+          "id": "regulation_b_interpretations-0089",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.14—Rules on Providing Appraisals and Valuations"
+        },
+        {
+          "number": 6,
+          "id": "regulation_b_interpretations-0090",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.14—Rules on Providing Appraisals and Valuations"
+        },
+        {
+          "number": 3,
+          "id": "regulation_b-0068",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.14 Rules on providing appraisals and other valuations."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "What are examples of reasons a lender can list on a denial notice?",
+      "answer": "Lenders can list reasons such as these:\n\n- Consumer checklist reasons include \"Income insufficient for amount of credit requested,\" \"Excessive obligations in relation to income,\" \"Length of residence,\" \"Bankruptcy,\" and \"Number of recent inquiries on credit bureau report\" [2].\n- Business credit reasons include \"Value or type of collateral not sufficient,\" \"Lack of established earnings record,\" and \"Slow or past due in trade or loan payments\" [5].\n- For credit scoring, an example is \"age of automobile\" [1][7].\n- An automatic-denial factor, such as a bankruptcy declaration, must be disclosed as that specific factor [6].\n- A lender may use \"Other, specify\" for reasons not on the checklist [2].\n\nThe reasons must match the factors actually considered, and a lender cannot simply check the closest listed factor [4][8].",
+      "status": "answered",
+      "input_tokens": 3467,
+      "output_tokens": 597,
+      "citations": [
+        {
+          "number": 2,
+          "id": "regulation_b_sample_notices-0005",
+          "document": "Regulation B Sample Notification Forms (Appendix C to 12 CFR Part 1002)",
+          "section": "Form C-1—Sample Notice of Action Taken and Statement of Reasons"
+        },
+        {
+          "number": 5,
+          "id": "regulation_b_sample_notices-0019",
+          "document": "Regulation B Sample Notification Forms (Appendix C to 12 CFR Part 1002)",
+          "section": "Form C-7—Sample Notice of Action Taken and Statement of Reasons (Business Credit)"
+        },
+        {
+          "number": 1,
+          "id": "regulation_b_interpretations-0061",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 7,
+          "id": "regulation_b_interpretations-0062",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 6,
+          "id": "regulation_b_interpretations-0065",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 4,
+          "id": "regulation_b_interpretations-0060",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.9—Notifications"
+        },
+        {
+          "number": 8,
+          "id": "regulation_b_sample_notices-0003",
+          "document": "Regulation B Sample Notification Forms (Appendix C to 12 CFR Part 1002)",
+          "section": "Appendix C: about the sample forms"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "What is the purpose of Regulation B?",
+      "answer": "Regulation B's purpose is to promote the availability of credit to all creditworthy applicants, regardless of race, color, religion, national origin, sex, marital status, or age (if the applicant has the capacity to contract). It also covers applicants whose income comes partly or wholly from a public assistance program, and applicants who have in good faith exercised rights under the Consumer Credit Protection Act [1].\n\nTo serve that purpose, the regulation prohibits creditor practices that discriminate on these bases [1]. It also requires creditors to notify applicants of action taken on their applications, report credit history in both spouses' names on a joint account, retain credit application records, collect certain personal characteristics for some dwelling-related loans, and give applicants copies of appraisal reports [1].",
+      "status": "answered",
+      "input_tokens": 3784,
+      "output_tokens": 496,
+      "citations": [
+        {
+          "number": 1,
+          "id": "regulation_b-0001",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.1 Authority, scope and purpose."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "What does adverse action mean?",
+      "answer": "Under Regulation B, adverse action means:\n\n- A refusal to grant credit in substantially the amount or on substantially the terms requested, unless the creditor makes a counteroffer and the applicant uses or accepts it [1].\n- A termination of an account, or an unfavorable change in its terms, that does not affect all or substantially all of a class of the creditor's accounts [1].\n- A refusal to increase available credit for an applicant who applied for an increase [1].\n\nIt does not include a change in terms the applicant expressly agreed to, or action taken for inactivity, default, or delinquency on the account [1]. Termination for a current default or delinquency is also excluded, though notice may still be required for a past delinquency [3]. Point-of-sale denials generally are not adverse action, with listed exceptions [3].",
+      "status": "answered",
+      "input_tokens": 3754,
+      "output_tokens": 474,
+      "citations": [
+        {
+          "number": 1,
+          "id": "regulation_b-0002",
+          "document": "Regulation B (12 CFR Part 1002), Subpart A",
+          "section": "§ 1002.2 Definitions."
+        },
+        {
+          "number": 3,
+          "id": "regulation_b_interpretations-0002",
+          "document": "Regulation B Official Interpretations (Supplement I to 12 CFR Part 1002)",
+          "section": "Official interpretation of Section 1002.2—Definitions"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "What is the maximum interest rate a lender may charge on a personal loan?",
+      "answer": "The policy passages do not answer this question.",
+      "status": "no_answer",
+      "input_tokens": 3765,
+      "output_tokens": 128,
+      "citations": [],
+      "passed": true
+    },
+    {
+      "question": "What credit score does an applicant need to be approved?",
+      "answer": "The policy passages do not answer this question.",
+      "status": "no_answer",
+      "input_tokens": 3572,
+      "output_tokens": 147,
+      "citations": [],
+      "passed": true
+    },
+    {
+      "question": "How do I file my income tax return?",
+      "answer": "The policy passages do not answer this question.",
+      "status": "no_answer",
+      "input_tokens": 3580,
+      "output_tokens": 93,
+      "citations": [],
+      "passed": true
+    }
+  ]
+}
