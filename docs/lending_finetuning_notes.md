@@ -169,6 +169,48 @@ On 24 validation reasons the model went from 16 right to 23 right. That is a
 check that training works, not a result: it is 24 reasons and one short run.
 The full run is next.
 
+## The full training run
+
+Run on 2026-12-21 on a free Kaggle GPU (Tesla T4)
+(`reports/lending_reason_small_model_finetuned.json`).
+
+Settings: SmolLM3-3B in 4 bits, LoRA rank 16, alpha 32, dropout 0.05, on the
+attention layers (q, k, v and o), learning rate 0.0002, batch size 8,
+3 epochs, seed 7. Training took 14.6 minutes. Libraries: torch 2.11.0,
+transformers 5.27.1, peft 0.22.0, bitsandbytes 0.51.0.
+
+| Epoch | Training loss | Validation right (of 90) |
+|---|---|---|
+| 1 | 0.1221 | 97.8% |
+| 2 | 0.0227 | 94.4% |
+| 3 | 0.0375 | 96.7% |
+
+Test set, scored once after training:
+
+| | Right | Tricky reasons right |
+|---|---|---|
+| SmolLM3-3B before training | 56 of 91 (61.5%) | 12 of 23 |
+| SmolLM3-3B after QLoRA | 86 of 91 (94.5%) | 19 of 23 |
+
+After training it finds all 30 protected reasons (recall 1.00, precision
+0.88). Its 5 mistakes:
+
+- "Temporary residence", "The age of the oldest credit account is too low"
+  and "A senior loan already uses the property as collateral" are specific,
+  and it said protected. It still reacts to words like "age" and "senior".
+- "Loan purpose: small_business" is specific, and it said vague.
+- "See your credit report for details" is vague, and it said protected.
+
+Things to know about this result:
+
+- Validation was best after epoch 1, and the saved model is from epoch 3.
+  The difference is 1 to 3 reasons out of 90, which is too small to tell
+  them apart. The loss fell much faster than validation improved, which is
+  a sign that more epochs would not help.
+- It is one run with one seed. No settings were tuned.
+- The trained adapters are a 29 MB file. They are kept outside Git, in
+  `models/lending_reason_adapter/` and in the Kaggle notebook's output.
+
 ## Limits
 
 - The training data has the same weakness as the test set: Claude wrote both.

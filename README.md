@@ -17,7 +17,7 @@ decides the risky cases.
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
-| 3 | QLoRA fine tuning, evaluation | In progress: test set, first scores and training data are done |
+| 3 | QLoRA fine tuning, evaluation | In progress: the small model is fine tuned, the comparison is next |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
 ## How a loan is reviewed

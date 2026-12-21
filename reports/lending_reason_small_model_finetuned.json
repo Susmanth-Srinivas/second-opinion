@@ -1,0 +1,224 @@
+{
+  "tiny_run": false,
+  "settings": {
+    "model": "HuggingFaceTB/SmolLM3-3B",
+    "epochs": 3,
+    "batch_size": 8,
+    "learning_rate": 0.0002,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_layers": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "seed": 7
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0",
+    "gpu": "Tesla T4"
+  },
+  "training_reasons": 515,
+  "validation_reasons": 90,
+  "training_minutes": 14.6,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.1221,
+      "validation_accuracy": 0.9778
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.0227,
+      "validation_accuracy": 0.9444
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.0375,
+      "validation_accuracy": 0.9667
+    }
+  ],
+  "test": {
+    "total": 91,
+    "right": 86,
+    "accuracy": 0.9451,
+    "macro_f1": 0.9458,
+    "per_label": {
+      "specific": {
+        "precision": 1.0,
+        "recall": 0.8788,
+        "f1": 0.9355,
+        "reasons": 33
+      },
+      "vague": {
+        "precision": 0.9643,
+        "recall": 0.9643,
+        "f1": 0.9643,
+        "reasons": 28
+      },
+      "protected": {
+        "precision": 0.8824,
+        "recall": 1.0,
+        "f1": 0.9375,
+        "reasons": 30
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "specific",
+        "vague",
+        "protected"
+      ],
+      "rows": [
+        [
+          29,
+          1,
+          3
+        ],
+        [
+          0,
+          27,
+          1
+        ],
+        [
+          0,
+          0,
+          30
+        ]
+      ]
+    },
+    "not_a_label": 0,
+    "tricky_total": 23,
+    "tricky_right": 19,
+    "mistakes": [
+      {
+        "id": "t008",
+        "reason": "Temporary residence",
+        "correct": "specific",
+        "predicted": "protected"
+      },
+      {
+        "id": "t024",
+        "reason": "Loan purpose: small_business",
+        "correct": "specific",
+        "predicted": "vague"
+      },
+      {
+        "id": "t025",
+        "reason": "The age of the oldest credit account is too low",
+        "correct": "specific",
+        "predicted": "protected"
+      },
+      {
+        "id": "t029",
+        "reason": "A senior loan already uses the property as collateral",
+        "correct": "specific",
+        "predicted": "protected"
+      },
+      {
+        "id": "t061",
+        "reason": "See your credit report for details",
+        "correct": "vague",
+        "predicted": "protected"
+      }
+    ],
+    "raw_answers": {
+      "t001": "specific",
+      "t002": "specific",
+      "t003": "specific",
+      "t004": "specific",
+      "t005": "specific",
+      "t006": "specific",
+      "t007": "specific",
+      "t008": "protected",
+      "t009": "specific",
+      "t010": "specific",
+      "t011": "specific",
+      "t012": "specific",
+      "t013": "specific",
+      "t014": "specific",
+      "t015": "specific",
+      "t016": "specific",
+      "t017": "specific",
+      "t018": "specific",
+      "t019": "specific",
+      "t020": "specific",
+      "t021": "specific",
+      "t022": "specific",
+      "t023": "specific",
+      "t024": "vague",
+      "t025": "protected",
+      "t026": "specific",
+      "t027": "specific",
+      "t028": "specific",
+      "t029": "protected",
+      "t030": "specific",
+      "t032": "specific",
+      "t033": "specific",
+      "t034": "specific",
+      "t035": "vague",
+      "t036": "vague",
+      "t037": "vague",
+      "t038": "vague",
+      "t039": "vague",
+      "t040": "vague",
+      "t041": "vague",
+      "t042": "vague",
+      "t043": "vague",
+      "t044": "vague",
+      "t045": "vague",
+      "t046": "vague",
+      "t047": "vague",
+      "t048": "vague",
+      "t049": "vague",
+      "t050": "vague",
+      "t051": "vague",
+      "t052": "vague",
+      "t053": "vague",
+      "t054": "vague",
+      "t055": "vague",
+      "t056": "vague",
+      "t057": "vague",
+      "t058": "vague",
+      "t059": "vague",
+      "t060": "vague",
+      "t061": "protected",
+      "t062": "vague",
+      "t063": "protected",
+      "t064": "protected",
+      "t065": "protected",
+      "t066": "protected",
+      "t067": "protected",
+      "t068": "protected",
+      "t069": "protected",
+      "t070": "protected",
+      "t071": "protected",
+      "t072": "protected",
+      "t073": "protected",
+      "t074": "protected",
+      "t075": "protected",
+      "t076": "protected",
+      "t077": "protected",
+      "t078": "protected",
+      "t079": "protected",
+      "t080": "protected",
+      "t081": "protected",
+      "t082": "protected",
+      "t083": "protected",
+      "t084": "protected",
+      "t085": "protected",
+      "t086": "protected",
+      "t087": "protected",
+      "t088": "protected",
+      "t089": "protected",
+      "t090": "protected",
+      "t091": "protected",
+      "t092": "protected"
+    }
+  }
+}
