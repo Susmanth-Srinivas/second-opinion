@@ -8,3 +8,6 @@ httpx2==2.18.1  # needed by FastAPI's test client
 
 # Sends the GPU notebooks to Kaggle (week 3)
 kaggle==2.2.5
+
+# Code style check (week 4)
+ruff==0.17.8

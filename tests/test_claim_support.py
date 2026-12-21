@@ -71,7 +71,10 @@ def test_items_use_the_text_of_the_cited_passages():
         {
             "case": "one",
             "case_text": "Decision: decline",
-            "review": {"explanation": "Rule A applies [2]. No citation here.", "concerns": ["Rule B is broken [1][9]."]},
+            "review": {
+                "explanation": "Rule A applies [2]. No citation here.",
+                "concerns": ["Rule B is broken [1][9]."],
+            },
             "passages": [{"text": "text one"}, {"text": "text two"}],
         }
     ]

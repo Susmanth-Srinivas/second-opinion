@@ -41,7 +41,14 @@ def main() -> None:
         sections = [match["section"] for match in matches]
         # Position of the first result from the expected section, or None.
         position = next((i + 1 for i, s in enumerate(sections) if expected in s), None)
-        results.append({"question": question, "expected": expected.strip(), "found_at": position, "top_section": sections[0]})
+        results.append(
+            {
+                "question": question,
+                "expected": expected.strip(),
+                "found_at": position,
+                "top_section": sections[0],
+            }
+        )
         print(f"{'ok  ' if position else 'MISS'} {position or '-'}  {question}")
 
     found = sum(1 for r in results if r["found_at"])

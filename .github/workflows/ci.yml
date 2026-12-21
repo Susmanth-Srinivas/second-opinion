@@ -1,0 +1,71 @@
+# Continuous integration: GitHub runs these checks on every push and pull request.
+# A red cross on a commit means that commit broke something.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The workflow may read the code and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Style and tests
+    runs-on: ubuntu-latest
+
+    # A PostgreSQL that exists only for this run, so the database tests run too.
+    # It holds no real data and is deleted when the run ends, so its password
+    # is not a secret.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: second_opinion
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: only-for-this-ci-run
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d second_opinion"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://ci:only-for-this-ci-run@localhost:5432/second_opinion
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install the libraries
+        run: pip install -r requirements-dev.txt
+
+      - name: Check the code style
+        run: ruff check .
+
+      # No API keys are given to this job. Tests that need the trained model
+      # or the loan data are skipped, because neither is in Git.
+      - name: Run the tests
+        run: pytest --cov=second_opinion
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t second-opinion .
+
+      - name: Check that the code in the image can be imported
+        run: docker run --rm second-opinion python -c "import second_opinion.api.main"

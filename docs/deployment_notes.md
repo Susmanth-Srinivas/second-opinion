@@ -65,3 +65,33 @@ The test rows were deleted with the test database afterwards.
   another build.
 - In the cloud the model cannot come from a folder on the Mac. That is
   solved on day 3.
+
+## CI with GitHub Actions (week 4, day 2)
+
+CI means continuous integration: on every push, a fresh machine at GitHub
+checks the code. A mistake shows up as a red cross on the commit within
+minutes, and not weeks later on someone else's machine.
+
+`.github/workflows/ci.yml` has two jobs that run side by side:
+
+| Job | What it does |
+|---|---|
+| Style and tests | Installs the libraries, runs `ruff check .`, then `pytest` against a PostgreSQL that exists only for that run |
+| Docker image builds | Builds the image and checks that the code in it can be imported |
+
+Choices:
+
+- The workflow gets no API keys. Tests use stand-ins for Claude and
+  Pinecone, so CI costs nothing and cannot leak a key.
+- The workflow may only read the code (`permissions: contents: read`).
+- The CI database password is written in the file. That database is empty
+  and is deleted after each run, so it is not a secret.
+- The trained model and the loan data are not in Git, so the tests that
+  need them are skipped in CI.
+
+A rehearsal on the Mac on 2026-12-21, with a copy of the code without keys,
+model or data and a throwaway PostgreSQL: 153 tests passed, 7 were skipped,
+and 68% of the code was covered.
+
+Known gaps: CI does not start the API or run a review, because that needs
+the model and the keys. It does not deploy anything yet. That is day 4.

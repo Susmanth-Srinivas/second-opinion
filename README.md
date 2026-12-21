@@ -1,5 +1,7 @@
 # Second Opinion
 
+[![CI](https://github.com/Susmanth-Srinivas/second-opinion/actions/workflows/ci.yml/badge.svg)](https://github.com/Susmanth-Srinivas/second-opinion/actions/workflows/ci.yml)
+
 A decision review system. A model scores a case and explains the score, an
 agent checks the decision against policy documents, and a person approves the
 risky ones.
@@ -18,7 +20,7 @@ decides the risky cases.
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
 | 3 | QLoRA fine tuning, evaluation | Done |
-| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker |
+| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI on every push |
 
 ## How a loan is reviewed
 
@@ -341,6 +343,7 @@ keeps the data. `docker compose down -v` also deletes the data.
 ### 13. Run the tests
 
 ```bash
+ruff check .                   # code style
 pytest
 pytest --cov=second_opinion   # with coverage
 ```
@@ -413,6 +416,8 @@ training/         training and validation data for fine tuning
 notebooks/        notebooks that need a GPU, run on Kaggle
 reports/          recorded results from real runs
 tests/            pytest tests
+.github/workflows/ci.yml  the checks GitHub runs on every push
+ruff.toml         settings of the code style check
 Dockerfile        builds the image that runs the API
 docker-compose.yml  starts the API and a database together
 .dockerignore     keeps secrets, data and models out of the image
