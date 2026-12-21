@@ -1,0 +1,23 @@
+# Files that must not go into the image.
+
+# Secrets
+.env
+.env.*
+
+# Data and saved models. The model is given to the container when it starts.
+data/
+models/
+
+# Not needed to run the API
+.git/
+.venv/
+docs/
+evals/
+examples/
+notebooks/
+reports/
+tests/
+training/
+**/__pycache__/
+.pytest_cache/
+.coverage

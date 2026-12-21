@@ -18,7 +18,7 @@ decides the risky cases.
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
 | 3 | QLoRA fine tuning, evaluation | Done |
-| 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
+| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker |
 
 ## How a loan is reviewed
 
@@ -194,7 +194,7 @@ You need Python 3.12, PostgreSQL, and a free Kaggle account.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 cp .env.example .env   # then fill in your values
 ```
 
@@ -325,7 +325,20 @@ python -m second_opinion.domains.lending.citation_check my_run
 The two notebooks in `notebooks/` need a GPU. They ran on Kaggle with the
 GPU T4 accelerator and internet turned on.
 
-### 12. Run the tests
+### 12. Run it in Docker (week 4)
+
+With Docker Desktop running, one command starts the API and its own
+PostgreSQL. It needs the trained model in `models/` and a `.env` file with
+`POSTGRES_PASSWORD` set.
+
+```bash
+docker compose up --build
+```
+
+Then open http://127.0.0.1:8000/docs. `docker compose down` stops it and
+keeps the data. `docker compose down -v` also deletes the data.
+
+### 13. Run the tests
 
 ```bash
 pytest
@@ -400,6 +413,11 @@ training/         training and validation data for fine tuning
 notebooks/        notebooks that need a GPU, run on Kaggle
 reports/          recorded results from real runs
 tests/            pytest tests
+Dockerfile        builds the image that runs the API
+docker-compose.yml  starts the API and a database together
+.dockerignore     keeps secrets, data and models out of the image
+requirements.txt      what the programs need to run
+requirements-dev.txt  adds the tools for testing
 data/, models/    local data and model files, ignored by Git
 ```
 
