@@ -5,17 +5,22 @@
 # the signature and hands out rights that last one hour. There is no long
 # lived key that could leak.
 #
+# GitHub names a repository in that note with its name and its id numbers,
+# so a new repository that takes over an old name cannot pass for it. Ask
+# GitHub for the exact text, then create the role:
+#
+#   gh api repos/OWNER/NAME/actions/oidc/customization/sub --jq .sub_claim_prefix
 #   aws cloudformation deploy --stack-name second-opinion-github \
 #       --template-file deploy/aws/github_role.yml --capabilities CAPABILITY_IAM \
-#       --parameter-overrides Repository=OWNER/NAME
+#       --parameter-overrides RepositorySubject=THE-TEXT-FROM-GITHUB
 
 AWSTemplateFormatVersion: "2010-09-09"
 Description: A role that GitHub Actions of one repository may use to deploy Second Opinion
 
 Parameters:
-  Repository:
+  RepositorySubject:
     Type: String
-    Description: The GitHub repository, written as owner/name.
+    Description: How GitHub names the repository, for example repo:owner@123/name@456.
 
 Resources:
   GitHub:
@@ -40,7 +45,7 @@ Resources:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
                 # Only the main branch of this one repository.
-                token.actions.githubusercontent.com:sub: !Sub repo:${Repository}:ref:refs/heads/main
+                token.actions.githubusercontent.com:sub: !Sub ${RepositorySubject}:ref:refs/heads/main
       Policies:
         - PolicyName: push-the-image-and-restart-the-api
           PolicyDocument:

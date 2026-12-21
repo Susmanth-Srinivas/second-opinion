@@ -251,5 +251,16 @@ image store and restart this one service.
 The job only runs while the repository variable `DEPLOY_ENABLED` is `true`,
 so pushes still pass when the AWS setup is deleted.
 
+The first automatic deploy failed at the sign-in. The role expected the
+repository to be named `repo:owner/name`, but GitHub now names it with its
+id numbers as well, like `repo:owner@123/name@456`. AWS refused, which is
+the check working as it should. The role now uses the exact text GitHub
+reports for this repository.
+
+After that fix the same run deployed commit 33a6b1e on 2026-12-21: the
+deploy job took 4 minutes 7 seconds, and the container on AWS was then
+running the image GitHub had built from that commit. The key check and the
+example score (0.554, decline) still worked on the live address.
+
 Gap: CD ships the code. A change to `stack.yml` itself is still applied by
 running `deploy/aws/deploy.sh` by hand.
