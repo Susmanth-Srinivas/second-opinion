@@ -162,6 +162,13 @@ The training loop is written by hand in about 20 lines, so every step can be
 explained. Settings: rank 16, alpha 32, learning rate 0.0002, batch size 8,
 3 epochs. They are common starting values and have not been tuned yet.
 
+A tiny run on 2026-12-21 checked that the notebook works on a free Kaggle
+GPU (Tesla T4): 96 training reasons, 12 steps, under 1 minute, 7.2 GB of GPU
+memory at the peak. The adapters are 7.7 million weights, 0.25% of the model.
+On 24 validation reasons the model went from 16 right to 23 right. That is a
+check that training works, not a result: it is 24 reasons and one short run.
+The full run is next.
+
 ## Limits
 
 - The training data has the same weakness as the test set: Claude wrote both.
