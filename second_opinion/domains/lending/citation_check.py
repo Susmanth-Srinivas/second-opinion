@@ -3,11 +3,13 @@
 Step 1 runs the agent and saves each review with the passages it was given.
 Step 2 gives every sentence that cites a passage to a judge model.
 
-Run from the project root (uses a small amount of API credit):
-    python -m second_opinion.domains.lending.citation_check
+Run from the project root (uses a small amount of API credit). The name says
+which run it is, so runs before and after a change can be compared:
+    python -m second_opinion.domains.lending.citation_check after_1
 """
 
 import json
+import sys
 from pathlib import Path
 
 from second_opinion.agent.graph import build_graph, format_case
@@ -19,8 +21,7 @@ from second_opinion.evaluation import claim_support
 from second_opinion.rag import vector_store
 from second_opinion.rag.llm import get_model, get_model_name
 
-REVIEWS_PATH = Path("reports/lending_citation_reviews.json")
-RESULTS_PATH = Path("reports/lending_citation_check.json")
+REPORTS = Path("reports")
 CALIBRATION_PATH = Path("evals/lending/judge_calibration.jsonl")
 EXAMPLE_PATH = Path("examples/lending_application.json")
 
@@ -112,13 +113,16 @@ def check_the_judge(model) -> dict:
     return {"examples": len(examples), "right": len(examples) - len(wrong), "wrong": wrong}
 
 
-def main() -> None:
-    if REVIEWS_PATH.exists():
-        reviews = json.loads(REVIEWS_PATH.read_text(encoding="utf-8"))
-        print(f"Using the {len(reviews)} saved reviews in {REVIEWS_PATH}")
+def main(name: str) -> None:
+    reviews_path = REPORTS / f"lending_citation_reviews_{name}.json"
+    results_path = REPORTS / f"lending_citation_check_{name}.json"
+
+    if reviews_path.exists():
+        reviews = json.loads(reviews_path.read_text(encoding="utf-8"))
+        print(f"Using the {len(reviews)} saved reviews in {reviews_path}")
     else:
         reviews = collect_reviews()
-        REVIEWS_PATH.write_text(json.dumps(reviews, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        reviews_path.write_text(json.dumps(reviews, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     judge_model = get_model(JUDGE_MODEL)
     judge_check = check_the_judge(judge_model)
@@ -130,6 +134,8 @@ def main() -> None:
         for item, verdict in zip(items, verdicts)
     ]
     results = {
+        "run": name,
+        "concerns_raised": sum(bool(entry["review"]["concerns"]) for entry in reviews),
         "writer_model": get_model_name(),
         "judge_model": JUDGE_MODEL,
         "judge_check": judge_check,
@@ -139,7 +145,7 @@ def main() -> None:
         "verdicts": claim_support.count_verdicts([claim["verdict"] for claim in claims]),
         "claims": claims,
     }
-    RESULTS_PATH.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    results_path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(f"Judge on known examples: {judge_check['right']} of {judge_check['examples']} right")
     print(f"Sentences with a citation: {len(claims)}, without: {uncited}")
@@ -150,4 +156,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1])

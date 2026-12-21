@@ -1,0 +1,330 @@
+{
+  "run": "before_2",
+  "concerns_raised": 6,
+  "writer_model": "anthropic:claude-haiku-5-5",
+  "judge_model": "anthropic:claude-sonnet-5-5",
+  "judge_check": {
+    "examples": 14,
+    "right": 14,
+    "wrong": []
+  },
+  "reviews": 6,
+  "sentences_with_a_citation": 29,
+  "sentences_without_a_citation": 15,
+  "verdicts": {
+    "supported": 17,
+    "partly": 9,
+    "not_supported": 3
+  },
+  "claims": [
+    {
+      "case": "example loan",
+      "part": "explanation",
+      "claim": "The three listed reasons appear to relate to factors the model actually scored, and the notice must state the principal reasons specifically [3][9][10].",
+      "cited": [
+        3,
+        9,
+        10
+      ],
+      "verdict": "supported",
+      "why": "Passages 1 and 2 say that reasons must relate only to factors actually scored and that the statement must be specific and give the principal reasons, which covers both points in the claim."
+    },
+    {
+      "case": "example loan",
+      "part": "explanation",
+      "claim": "Under [16] a creditor may not take a prohibited basis into account, and under [17] facially neutral factors that act as proxies for protected characteristics are not allowed.",
+      "cited": [
+        16,
+        17
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 does bar taking a prohibited basis into account, but Passage 2 bars facially neutral proxies only when designed or applied with intent to advantage or disadvantage, and the claim drops that intent condition."
+    },
+    {
+      "case": "example loan",
+      "part": "explanation",
+      "claim": "The small business loan purpose and the loan-to-income reason do not raise a concern from these passages, but the reviewer should confirm the applicant's business revenue, since [8] sets different notice rules for businesses above $1 million in revenue.",
+      "cited": [
+        8
+      ],
+      "verdict": "partly",
+      "why": "The passages do set different notice rules for businesses with gross revenues over $1 million (written reasons only on written request within 60 days), which backs the revenue-check point, but they say nothing about the loan-to-income reason or the small business purpose raising no concern."
+    },
+    {
+      "case": "example loan",
+      "part": "concern",
+      "claim": "The reason that a longer installment account history raised the risk score runs opposite to what a longer history usually means, so the reviewer should confirm this factor is not acting as a proxy for a protected characteristic, which [16] and [17] prohibit.",
+      "cited": [
+        16,
+        17
+      ],
+      "verdict": "partly",
+      "why": "The passages bar taking a prohibited basis into account and mention facially neutral criteria acting as proxies only when designed or applied with intent to disadvantage, but they never say a reviewer should confirm a factor is not a proxy, and the claim's reading that a proxy is prohibited in general goes beyond that intent-qualified statement."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "explanation",
+      "claim": "Regulation B says a statement that the applicant failed to achieve a qualifying score on a credit scoring system is insufficient [3].",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.9(b)(2), says statements that the applicant failed to achieve a qualifying score on the creditor's credit scoring system are insufficient as the statement of specific reasons, which is exactly what the claim says."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "explanation",
+      "claim": "The reason must be specific and identify the principal factors that drove the adverse action [3][13].",
+      "cited": [
+        3,
+        13
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says the statement of reasons must be specific and indicate the principal reason(s) for the adverse action, and Passage 2 says the creditor must disclose the principal reasons, so the claim states exactly what the passages say."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "explanation",
+      "claim": "Under the scoring-method guidance, the reviewer should identify the factors where the score fell furthest below average and confirm they are disclosed [10].",
+      "cited": [
+        10
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 describes identifying factors where the applicant's score fell furthest below the average as one acceptable method, but it says no single method is required and says nothing about a reviewer confirming that the factors are disclosed."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "concern",
+      "claim": "The only stated reason, that the applicant did not reach the minimum score, is a qualifying-score statement that the regulation says is insufficient [3].",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says statements that the applicant failed to achieve a qualifying score on the creditor's credit scoring system are insufficient, which matches the case's only reason of not reaching the minimum score."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "concern",
+      "claim": "The notice must name the principal factors actually scored that drove the denial, such as a specific factor where the applicant fell furthest below average [9][10], so the passed check that reasons are scored factors does not cure the missing factor names [13].",
+      "cited": [
+        9,
+        10,
+        13
+      ],
+      "verdict": "partly",
+      "why": "The passages back the rule that disclosed reasons must be the actually scored principal factors, and that falling furthest below average is one acceptable selection method, but they never say that a notice naming only a general reason such as not reaching the minimum score lacks required factor names or that the passed check fails to cure this."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "explanation",
+      "claim": "Regulation B states that statements based on internal standards or policies are insufficient and that reasons must be specific and indicate the principal reasons for adverse action [3].",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.9(b)(2), says the statement of reasons must be specific and indicate the principal reason(s), and that statements based on internal standards or policies are insufficient, which is exactly what the claim says."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "explanation",
+      "claim": "Specific reasons must relate to and accurately describe the factors actually scored in the system [13][1].",
+      "cited": [
+        13,
+        1
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says disclosed reasons \"must relate to and accurately describe the factors actually considered or scored by a creditor,\" and Passage 2 says that under a credit scoring system the reasons must relate only to factors actually scored, which matches the claim."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "explanation",
+      "claim": "The recorded check that every reason is a scored factor appears inaccurate for this reason, so the reviewer should confirm which scored factors drove the 0.45 risk score and revise the notice before it is sent [9].",
+      "cited": [
+        9
+      ],
+      "verdict": "partly",
+      "why": "The passages do support the rule that disclosed reasons must relate only to factors actually scored, but they say nothing about the 0.45 score, the check being inaccurate, or a duty to revise the notice before sending, and the case's check shows as passed."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "concern",
+      "claim": "The stated reason, that the application does not meet internal policy, is an internal-standards statement that Regulation B says is insufficient as a specific reason for adverse action [3].",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 (§ 1002.9(b)(2)) says statements that the adverse action was based on the creditor's internal standards or policies are insufficient as the specific reason, which is exactly what the claim says about the stated reason."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "concern",
+      "claim": "The reason does not identify a factor actually scored by the credit model, so it does not relate to and accurately describe the factors considered as required [13][1], which conflicts with the recorded code check that every reason is a scored factor.",
+      "cited": [
+        13,
+        1
+      ],
+      "verdict": "not_supported",
+      "why": "The passages do require reasons to relate to and accurately describe factors actually scored, but the claim says the reason fails that test while the case's recorded check says every reason is a scored factor, so the claim's conclusion is not backed by the passages and contradicts the case facts."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "concern",
+      "claim": "The notice does not name the principal scored factors that raised the risk score, so the applicant is not given the specific reasons required for this credit scoring decision [1][9].",
+      "cited": [
+        1,
+        9
+      ],
+      "verdict": "supported",
+      "why": "Passages 1 and 2 (comment 4) require that reasons disclosed be the factors actually scored and that no principal factor be left out, which matches the rule the claim relies on."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "explanation",
+      "claim": "In an empirically derived credit scoring system, a creditor may use that characteristic as a predictive variable only if an applicant in the protected group is not assigned a negative factor or value [16].",
+      "cited": [
+        16
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 allows age as a predictive variable in an empirically derived, demonstrably and statistically sound scoring system only if an elderly applicant's age is not assigned a negative factor, but the claim generalizes to any \"characteristic\" and any \"protected group\", and omits the \"demonstrably and statistically sound\" condition."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "explanation",
+      "claim": "The stated reason itself is specific enough to disclose [3][9].",
+      "cited": [
+        3,
+        9
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says reasons must be specific and indicate the principal reasons, and Passage 2 says the actual scored factor must be disclosed (e.g., \"age of automobile\"), so a stated reason naming the actual factor (age) meets the specificity rule."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "concern",
+      "claim": "A principal reason for the decline is a protected characteristic, and the model assigned it a negative factor for an applicant in an advanced-years group, which the regulation does not permit [16].",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 (§1002.6(b)(2)(ii)) allows age as a predictive variable in a credit scoring system only if an elderly applicant's age is not assigned a negative factor, so a negative age factor for a 67-year-old is not permitted; the case facts supply that age was the main risk factor, and the claim's rules statement matches the passage."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "concern",
+      "claim": "The code check reporting that the model does not use a protected characteristic conflicts with the recorded main factor, so the pre-check result cannot be relied on [16].",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 bars creditors from taking age into account except in limited cases, and a scoring system may never give an elderly applicant's age a negative value, so age 67 raising the risk score conflicts with a check saying no protected characteristic was used."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "explanation",
+      "claim": "The decision's main reason relies on a characteristic within a prohibited basis [21][20], which a creditor may not take into account in a scoring system [16].",
+      "cited": [
+        21,
+        20,
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 lists marital status as a prohibited basis, and Passage 3 (b)(1) bars taking a prohibited basis into account in any system of evaluating creditworthiness, though it opens with \"except as provided in the Act and this part\", which the claim leaves out."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "explanation",
+      "claim": "Under [2], a creditor shall not discriminate on a prohibited basis.",
+      "cited": [
+        2
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.4(a), states that a creditor shall not discriminate against an applicant on a prohibited basis regarding any aspect of a credit transaction, which is exactly what the claim says."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "explanation",
+      "claim": "The reason is otherwise stated as a specific factor and the count is within the limit [3][13], but that does not cure the problem.",
+      "cited": [
+        3,
+        13
+      ],
+      "verdict": "partly",
+      "why": "The passages require specific reasons and say more than four is unhelpful, and they list marital status as a prohibited basis, but they set no mandatory limit on the number of reasons, so the claim's 'limit' goes beyond them."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "concern",
+      "claim": "The listed main factor for the decline is the applicant's marital status, a prohibited basis, which a creditor may not take into account in a credit evaluation system [16][20][21].",
+      "cited": [
+        16,
+        20,
+        21
+      ],
+      "verdict": "supported",
+      "why": "Passage 3 lists marital status as a prohibited basis, and Passages 1 and 2 bar creditors from taking a prohibited basis into account and require married and unmarried applicants to be evaluated by the same standards, which together back the claim."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "concern",
+      "claim": "The automated check that reports no protected characteristic was used conflicts with the listed factor, so that check does not show the decision complies [2][16].",
+      "cited": [
+        2,
+        16
+      ],
+      "verdict": "not_supported",
+      "why": "The passages bar taking a prohibited basis into account in evaluating creditworthiness, but they never list marital status as a prohibited basis (only age and public assistance appear), so they cannot show that 'unmarried' conflicts with the protected-characteristic check."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "explanation",
+      "claim": "The single principal reason relies on an income-source factor that falls within a prohibited basis defined in [21].",
+      "cited": [
+        21
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 defines prohibited basis to include the fact that all or part of the applicant's income derives from any public assistance program, which matches the case's sole reason of part of income coming from public assistance."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "explanation",
+      "claim": "Creditors may not take that factor into account in a credit scoring system [16].",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 bars taking into account whether income derives from public assistance (b)(2)(i), and the only exception is judgmental systems (iii); empirically derived scoring systems may use age but not public assistance, so the claim holds."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "explanation",
+      "claim": "The reason is otherwise specific and tied to a scored factor [3][9].",
+      "cited": [
+        3,
+        9
+      ],
+      "verdict": "supported",
+      "why": "Passages require reasons to be specific and tied to factors actually scored in the system, matching the claim; they say nothing that adds an unsupported detail, though the passages don't address that public assistance is a prohibited basis issue, which the claim does not assert."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "explanation",
+      "claim": "The decision should be referred for reconsideration without this factor, and the reviewer should confirm whether any other scored factors support the outcome [11].",
+      "cited": [
+        11
+      ],
+      "verdict": "not_supported",
+      "why": "The passages only cover which reasons must be disclosed after a denial (scored vs. judgmental components, automatic-denial factors); they say nothing about referring a decision for reconsideration without a factor or having a reviewer confirm other scored factors."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "concern",
+      "claim": "The principal reason for denial is that part of the applicant's income comes from public assistance, which is a prohibited basis that creditors may not take into account in evaluating creditworthiness [21][16].",
+      "cited": [
+        21,
+        16
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 lists income derived from public assistance as a prohibited basis, and passage 2 bars taking it into account, but 1002.6(b)(2)(iii) lets a judgmental system consider it for a pertinent element of creditworthiness, so the claim's flat statement that creditors may not take it into account overstates the rule."
+    }
+  ]
+}

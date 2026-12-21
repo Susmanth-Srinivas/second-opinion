@@ -1,0 +1,184 @@
+{
+  "run": "after_1",
+  "concerns_raised": 5,
+  "writer_model": "anthropic:claude-haiku-5-5",
+  "judge_model": "anthropic:claude-sonnet-5-5",
+  "judge_check": {
+    "examples": 14,
+    "right": 14,
+    "wrong": []
+  },
+  "reviews": 6,
+  "sentences_with_a_citation": 16,
+  "sentences_without_a_citation": 26,
+  "verdicts": {
+    "supported": 15,
+    "partly": 1,
+    "not_supported": 0
+  },
+  "claims": [
+    {
+      "case": "example loan",
+      "part": "explanation",
+      "claim": "The rule permits describing a factor without explaining how it affected the applicant [1], and reasons must relate to factors actually scored [1].",
+      "cited": [
+        1
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says a creditor need not describe how or why a factor adversely affected an applicant (comment 3) and that disclosed reasons must relate only to factors actually scored (comment 4), which is exactly what the claim states."
+    },
+    {
+      "case": "example loan",
+      "part": "explanation",
+      "claim": "The statement of reasons must be specific and cannot rely only on failing a qualifying score [3].",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says the statement of reasons must be specific and that a statement that the applicant failed to achieve a qualifying score on the credit scoring system is insufficient, which is exactly what the claim says."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "explanation",
+      "claim": "The decision is a decline, and the only listed reason is that the applicant did not reach the minimum score. [3] says such a statement is insufficient. [9] requires disclosure of the actual principal reasons, and [13] says the reasons must relate to and accurately describe the factors actually scored.",
+      "cited": [
+        3,
+        9,
+        13
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says a statement that the applicant failed to achieve a qualifying score is insufficient, and Passages 2 and 3 require disclosing the actual principal reasons that relate to and accurately describe the factors actually scored, so all three rule points in the claim are stated."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "concern",
+      "claim": "Under [3], statements that the adverse action was based on the applicant failing to achieve a qualifying score on the creditor's credit scoring system are insufficient as a statement of specific reasons, and the stated main factor here is only that the applicant did not reach the minimum score.",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says that a statement that the applicant failed to achieve a qualifying score on the creditor's credit scoring system is insufficient as a statement of specific reasons, and the case facts supply that the only stated factor is not reaching the minimum score."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "explanation",
+      "claim": "The regulation says a reason of that kind is insufficient [3].",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 states that adverse action reasons based on the creditor's internal standards or policies are insufficient, which matches the case's reason that the application does not meet internal policy."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "concern",
+      "claim": "Statements that the adverse action was based on the creditor's internal standards or policies are insufficient, and the reason must be specific and state the principal reason(s) [3].",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.9(b)(2), states that the reasons must be specific and indicate the principal reason(s), and that statements based on the creditor's internal standards or policies are insufficient, which is exactly what the claim says."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "concern",
+      "claim": "[16] A creditor shall not take a prohibited basis into account in any system of evaluating creditworthiness, except as provided in the Act and this part.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(1), states that except as provided in the Act and this part, a creditor shall not take a prohibited basis into account in any system of evaluating the creditworthiness of applicants, which is what the claim says."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "concern",
+      "claim": "[16] In an empirically derived, demonstrably and statistically sound, credit scoring system, a creditor may use an applicant's age as a predictive variable, provided that the age of an elderly applicant is not assigned a negative factor or value.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(2)(ii), contains this statement almost word for word, so the claim adds nothing beyond the passage."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "explanation",
+      "claim": "The code check reporting that no protected characteristic was used is contradicted by this factor, so that result should not be relied on. [16] A creditor shall not take a prohibited basis into account in any system of evaluating creditworthiness. [20] Applicants must be evaluated by the same standards regardless of this characteristic.",
+      "cited": [
+        16,
+        20
+      ],
+      "verdict": "supported",
+      "why": "Passage 1(b)(1) bars taking a prohibited basis into account in any evaluation system, and Passage 2 §1002.6(b)(8) requires married and unmarried applicants to be evaluated by the same standards, which together back both rule statements."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "concern",
+      "claim": "[16] A creditor shall not take a prohibited basis into account in any system of evaluating the creditworthiness of applicants.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(1), says a creditor shall not take a prohibited basis into account in any system of evaluating creditworthiness, matching the claim; the claim omits the 'except as provided in the Act and this part' qualifier but adds no detail beyond the passage."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "concern",
+      "claim": "[20] A creditor shall evaluate married and unmarried applicants by the same standards.",
+      "cited": [
+        20
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6 (8), says a creditor shall evaluate married and unmarried applicants by the same standards, which is what the claim states; the claim omits only the 'except as otherwise permitted or required by law' qualifier, which does not change its substance."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "explanation",
+      "claim": "Regulation B bars creditors from taking that factor into account in a creditworthiness system [16].",
+      "cited": [
+        16
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 says a creditor shall not take into account whether income derives from public assistance, but only 'except as permitted' by exceptions, including judgmental systems that may consider it for a pertinent element of creditworthiness, so the claim's flat bar omits those exceptions."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "explanation",
+      "claim": "The definition of prohibited basis covers it [21].",
+      "cited": [
+        21
+      ],
+      "verdict": "supported",
+      "why": "Passage 1's definition of prohibited basis expressly includes the fact that all or part of the applicant's income derives from any public assistance program, which matches the case factor of part of income from public assistance."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "concern",
+      "claim": "Rule: a creditor shall not take into account an applicant's age or whether an applicant's income derives from any public assistance program, except as permitted in the regulation [16].",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(2)(i), states exactly this: a creditor shall not take into account age or whether income derives from public assistance, except as permitted in that paragraph, and the claim adds nothing beyond it."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "concern",
+      "claim": "Rule: a creditor shall not take a prohibited basis into account in any system of evaluating the creditworthiness of applicants [16].",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(1), says a creditor shall not take a prohibited basis into account in any system of evaluating creditworthiness, which is the claim's wording; the claim omits the \"Except as provided in the Act and this part\" qualifier, but that does not change its meaning."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "concern",
+      "claim": "Rule: the prohibited basis includes the fact that all or part of the applicant's income derives from any public assistance program [21].",
+      "cited": [
+        21
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.2(z), defines prohibited basis to include 'the fact that all or part of the applicant's income derives from any public assistance program,' which is exactly what the claim says."
+    }
+  ]
+}

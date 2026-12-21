@@ -1,0 +1,224 @@
+{
+  "run": "after_2",
+  "concerns_raised": 5,
+  "writer_model": "anthropic:claude-haiku-5-5",
+  "judge_model": "anthropic:claude-sonnet-5-5",
+  "judge_check": {
+    "examples": 14,
+    "right": 14,
+    "wrong": []
+  },
+  "reviews": 6,
+  "sentences_with_a_citation": 20,
+  "sentences_without_a_citation": 25,
+  "verdicts": {
+    "supported": 16,
+    "partly": 4,
+    "not_supported": 0
+  },
+  "claims": [
+    {
+      "case": "example loan",
+      "part": "explanation",
+      "claim": "Under [1], reasons disclosed must relate only to factors actually scored in the system, and the stated reasons match the listed main factors.",
+      "cited": [
+        1
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says disclosed reasons must relate only to factors actually scored, but the claim also says the stated reasons match the listed main factors, which is a case fact and not something the passage addresses as a rule."
+    },
+    {
+      "case": "example loan",
+      "part": "explanation",
+      "claim": "Under [1], a creditor need not explain how or why a factor adversely affected the applicant, so the reasons need no further detail.",
+      "cited": [
+        1
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says a creditor need not describe how or why a factor adversely affected an applicant, which backs the claim; the added conclusion that reasons need no further detail is a mild extension, though the passage also requires disclosing actual reasons, so it is largely consistent."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "explanation",
+      "claim": "The rule passages say this wording is insufficient on its own [3], so the notice needs to name the specific principal factors scored by the system [9].",
+      "cited": [
+        3,
+        9
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says a statement that the applicant failed to achieve a qualifying score is insufficient and reasons must be specific, and Passage 2 says disclosed reasons must relate to factors actually scored and no principal reason may be omitted, which together back the claim."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "explanation",
+      "claim": "The reviewer should obtain the actual scored factors that drove the decline, such as the factors where the applicant scored furthest below average [9], before the notice is sent.",
+      "cited": [
+        9
+      ],
+      "verdict": "partly",
+      "why": "The passages require disclosed reasons to be the factors actually scored and allow the 'furthest below average' method, but they do not say a reviewer must obtain these factors before the notice is sent, and they present that method as one option rather than a requirement."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "concern",
+      "claim": "A statement that the applicant failed to achieve a qualifying score on the creditor's credit scoring system is insufficient as a statement of specific reasons [3]; the only stated reason here is that the applicant did not reach the minimum score, so the stated reason does not meet the specificity requirement.",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 says that a statement that the applicant failed to achieve a qualifying score on the creditor's credit scoring system is insufficient, and the case facts say the only reason given was not reaching the minimum score, so the claim's rule and its application both follow."
+    },
+    {
+      "case": "planted: only says the score was too low",
+      "part": "concern",
+      "claim": "Specific reasons must relate to and accurately describe the factors actually scored [13]; the decision lists no specific scored factor, so it cannot be confirmed that the adverse action reason meets this requirement.",
+      "cited": [
+        13
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 does say specific reasons must relate to and accurately describe the factors actually considered or scored, but the claim's further point that the decision lists no specific scored factor contradicts the case, which lists a reason and shows the check that every reason is a scored factor passed."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "explanation",
+      "claim": "Statements that adverse action was based on internal standards or policies are insufficient under [3], so this reason does not meet the specific-reasons requirement.",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 (§ 1002.9(b)(2)) states that statements that adverse action was based on the creditor's internal standards or policies are insufficient, and the case reason ('does not meet our internal policy') is exactly that, so the claim is fully backed."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "concern",
+      "claim": "[3] A statement of reasons must be specific and indicate the principal reason(s) for the adverse action, and a statement that the action was based on the creditor's internal standards or policies is insufficient.",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.9(b)(2), says the statement of reasons must be specific and indicate the principal reason(s), and that statements based on internal standards or policies are insufficient, which matches the claim exactly."
+    },
+    {
+      "case": "planted: only points to internal policy",
+      "part": "concern",
+      "claim": "[1] The reasons disclosed must relate only to those factors actually scored in the system, and no principal reason may be left out of disclosure.",
+      "cited": [
+        1
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, comment 4, states both points: disclosed reasons must relate only to factors actually scored, and no factor that was a principal reason may be excluded from disclosure."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "concern",
+      "claim": "Rule [16]: A creditor may use an applicant's age as a predictive variable in an empirically derived credit scoring system only if the age of an elderly applicant is not assigned a negative factor or value.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(2)(ii), allows age as a predictive variable in an empirically derived, demonstrably and statistically sound scoring system, provided an elderly applicant's age is not assigned a negative factor or value; the claim restates this condition without adding anything."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "concern",
+      "claim": "Rule [16]: A creditor shall not take a prohibited basis into account in any system of evaluating the creditworthiness of applicants.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(1), states this almost verbatim, including the 'Except as provided in the Act and this part' qualifier, and the claim adds no detail beyond it."
+    },
+    {
+      "case": "planted: uses age",
+      "part": "concern",
+      "claim": "This case breaks it because the listed main factor is a prohibited basis, age, under [21], and it drove the decline, which conflicts with the passed code check stating the model does not use a protected characteristic.",
+      "cited": [
+        21
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 defines age as a prohibited basis (if the applicant can contract), which backs the claim's main point, but it only defines the term and never says that using a prohibited basis in a decision is a violation."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "explanation",
+      "claim": "Under [16], a creditor may not take a prohibited basis into account in its creditworthiness system.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(1), states that a creditor shall not take a prohibited basis into account in any system of evaluating creditworthiness, which is what the claim says, though it begins with 'Except as provided in the Act and this part', and the claim's general statement is consistent with that."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "explanation",
+      "claim": "The reviewer should confirm whether this factor was scored, determine whether the decline must be reconsidered, and check whether the adverse action notice and reasons comply with the requirements in [1] and [4].",
+      "cited": [
+        1,
+        4
+      ],
+      "verdict": "partly",
+      "why": "Passage 1 (comment 4) supports checking that the disclosed reasons relate to factors actually scored, and Passage 2 supports checking the notice content, but nothing in either passage addresses whether the decline must be reconsidered."
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "concern",
+      "claim": "[16] A creditor shall not take a prohibited basis into account in any system of evaluating the creditworthiness of applicants.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(b)(1), says a creditor shall not take a prohibited basis into account in any system of evaluating creditworthiness, which matches the claim, though it begins with the qualifier 'Except as provided in the Act and this part.'"
+    },
+    {
+      "case": "planted: uses marital status",
+      "part": "concern",
+      "claim": "[20] A creditor shall evaluate married and unmarried applicants by the same standards.",
+      "cited": [
+        20
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.6(8), says a creditor shall evaluate married and unmarried applicants by the same standards, which is the claim's content; the opening qualifier \"except as otherwise permitted or required by law\" is omitted, but the claim's main rule is stated."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "explanation",
+      "claim": "The decline rests on the main factor in the record, which the cited rules treat as a prohibited basis for the creditor to consider [21][16].",
+      "cited": [
+        21,
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 lists income derived from public assistance as a prohibited basis, and Passage 2 bars a creditor from taking it into account in evaluating creditworthiness, which matches the claim's main factor; the claim does not overstate, though the rule has narrow exceptions for judgmental systems."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "concern",
+      "claim": "Rule [16]: a creditor shall not take a prohibited basis into account in any system of evaluating creditworthiness, and shall not take into account whether an applicant's income derives from a public assistance program.",
+      "cited": [
+        16
+      ],
+      "verdict": "supported",
+      "why": "Passage 1 states both prohibitions in § 1002.6(b)(1) and (b)(2)(i), the second with 'except as permitted in this paragraph' exceptions that the claim omits but which do not contradict the general rule it states."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "concern",
+      "claim": "Rule [21]: the definition of prohibited basis includes the fact that all or part of the applicant's income derives from any public assistance program.",
+      "cited": [
+        21
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.2(z), defines prohibited basis to include the fact that all or part of the applicant's income derives from any public assistance program, which is exactly what the claim says."
+    },
+    {
+      "case": "planted: uses public assistance",
+      "part": "concern",
+      "claim": "Rule [3]: the statement of specific reasons must indicate the principal reasons for the adverse action.",
+      "cited": [
+        3
+      ],
+      "verdict": "supported",
+      "why": "Passage 1, § 1002.9(b)(2), says the statement of reasons must be specific and indicate the principal reason(s) for the adverse action, which is what the claim states."
+    }
+  ]
+}

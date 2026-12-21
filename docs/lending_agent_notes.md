@@ -170,7 +170,7 @@ This is a portfolio project, not legal advice or a compliance tool.
 Week 2 checks in code that each citation points to a passage that exists.
 That does not show the passage says what the review claims. This check does.
 
-How it works (`citation_check.py`, `reports/lending_citation_check.json`):
+How it works (`citation_check.py`, `reports/lending_citation_check_before_1.json`):
 
 1. The agent reviewed 6 cases: the example loan and the 5 planted mistakes.
 2. Each review was split into sentences. A sentence with a citation is a claim.
@@ -202,8 +202,43 @@ What the 14 that are not fully supported look like:
   acceptable method, not a requirement.
 
 So the week 2 code check passed all 6 reviews, and this check still found
-that 14 of 32 cited sentences claim more than their passage says. The agent
-has not been changed because of it yet.
+that 14 of 32 cited sentences claim more than their passage says.
+
+### The fix, and what it changed
+
+The agent's instructions told it to cite "after each statement about a
+rule". It put citations on advice and on facts about the case too. The new
+instructions say: cite only a sentence that states what a rule says, cite
+the passage that contains it, say no more than the passage says, and write
+case facts and advice in their own sentences without a citation.
+
+The same check was run twice before and twice after the change, on the same
+6 cases, all on 2026-12-21:
+
+| Run | Cited sentences | Supported | Partly | Not supported | Uncited sentences |
+|---|---|---|---|---|---|
+| Before, run 1 | 32 | 18 | 10 | 4 | 14 |
+| Before, run 2 | 29 | 17 | 9 | 3 | 15 |
+| After, run 1 | 16 | 15 | 1 | 0 | 26 |
+| After, run 2 | 20 | 16 | 4 | 0 | 25 |
+
+Together: 35 of 61 supported before (57%), 31 of 36 after (86%). No
+sentence was judged not supported after the change. The agent still raised
+a concern on all 5 planted mistakes in every run, and every review still
+passed the week 2 citation check in code.
+
+What to keep in mind:
+
+- The agent now cites about half as often. The share went up because it
+  stopped citing sentences that are not about a rule, not because it knows
+  the rules better. That is the intended effect, but sentences without a
+  citation are not judged at all.
+- The new instructions were written after reading the failures on these
+  same 6 cases. A fair test of the fix needs cases it has not seen.
+- The 5 remaining "partly" sentences mostly still mix a rule with advice in
+  one sentence.
+- The 4 real loans of the week 2 agent check were not run again, because
+  PostgreSQL was not running.
 
 Limits: 6 reviews, 5 of them planted cases, so this is not what a normal day
 of loans looks like. One judge and one run. The 14 examples for the judge

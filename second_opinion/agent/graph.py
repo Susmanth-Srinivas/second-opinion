@@ -37,7 +37,10 @@ class Review(BaseModel):
         description="False if any passage suggests a problem with the decision or its reasons"
     )
     concerns: list[str] = Field(
-        description="One sentence per problem, each citing a passage like [1]. Empty if none."
+        description=(
+            "One item per problem: first the rule with its citation like [1], then a "
+            "sentence on how this case breaks it. Empty if none."
+        )
     )
     explanation: str = Field(
         description="Under 120 words for the human reviewer, citing passages like [1]"

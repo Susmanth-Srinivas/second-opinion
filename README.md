@@ -17,7 +17,7 @@ decides the risky cases.
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
-| 3 | QLoRA fine tuning, evaluation | In progress: fine tuned and compared, connecting it to the agent is next |
+| 3 | QLoRA fine tuning, evaluation | Done |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
 ## How a loan is reviewed
@@ -75,7 +75,8 @@ and impact. They are left out here to keep the example short.
 ## Results
 
 Every number below was measured in a real run. Nothing is estimated. The data
-and model numbers are from 2026-12-13, the agent numbers from 2026-12-16.
+and model numbers are from 2026-12-13, the agent numbers from 2026-12-16,
+and the week 3 numbers from 2026-12-21.
 
 ### Policy search and review agent
 
@@ -90,8 +91,48 @@ and model numbers are from 2026-12-13, the agent numbers from 2026-12-16.
 | Cost of one review with Claude Haiku 5.5, average | about $0.0015 |
 
 These checks are small, and the planted mistakes are obvious ones. They show
-that the parts work, not how often the agent is right. A proper evaluation is
-planned for week 3.
+that the parts work, not how often the agent is right.
+
+### Fine tuning and evaluation (week 3)
+
+The job: label the reason on a decline notice as specific, vague or
+protected. Regulation B requires specific reasons and forbids protected
+ones. A test set of 91 reasons was written first, labeled by two labelers
+without seeing each other's labels (Cohen's kappa 0.72), and never used for
+training.
+
+| Classifier | Right on the test set | Likely range | Protected reasons caught |
+|---|---|---|---|
+| Word list from week 2 (protected or not) | 82 of 91 (90.1%) | 82% to 95% | 22 of 30 |
+| Claude Haiku 5.5 | 91 of 91 (100%) | 96% to 100% | 30 of 30 |
+| SmolLM3-3B before training | 56 of 91 (61.5%) | 51% to 71% | 28 of 30 |
+| SmolLM3-3B after QLoRA | 86 of 91 (94.5%) | 88% to 98% | 30 of 30 |
+
+The small model was trained on 515 reasons written by Claude, for 14.6
+minutes on a free Kaggle GPU. Only 0.25% of its weights were trained.
+
+It was not put into the live agent. It beats the word list at catching
+protected reasons, but Claude is more accurate on this test, and the small
+model needs a GPU library and a 3 GB download to run. Claude also wrote most
+of the test and all of the training data, so this test is easier than real
+notices would be.
+
+A second evaluation asked whether the rules the agent cites support what it
+claims. A stronger model judged every sentence with a citation, after it
+scored 14 of 14 on examples with a known answer.
+
+| | Cited sentences | Fully supported |
+|---|---|---|
+| Before the fix, 2 runs | 61 | 35 (57%) |
+| After the fix, 2 runs | 36 | 31 (86%) |
+
+The fix was to the agent's instructions: cite only sentences that state a
+rule. The agent now cites about half as often, and the fix was written
+after reading failures on the same 6 cases, so it still needs a test on new
+cases.
+
+Sources: [docs/lending_finetuning_notes.md](docs/lending_finetuning_notes.md)
+and [docs/lending_agent_notes.md](docs/lending_agent_notes.md).
 
 ### Data
 
@@ -132,7 +173,9 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-118 tests pass, covering 70% of the code. The untested part is the scripts
+At the end of week 3, 140 tests pass and 16 are skipped when PostgreSQL is
+not running. At the end of week 2, with the database running, 118 tests
+passed and covered 70% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
 week 2, a fresh install from `requirements.txt` into a new environment passed
@@ -271,7 +314,18 @@ https://smith.langchain.com in the project `second-opinion`, with every step,
 its time and its cost. The application and the reviewer's name and note are
 hidden before anything is sent. Set `LANGSMITH_TRACING=false` to turn it off.
 
-### 11. Run the tests
+### 11. Repeat the week 3 evaluation (optional)
+
+```bash
+python -m second_opinion.domains.lending.reason_baselines     # word list and Claude
+python -m second_opinion.domains.lending.reason_comparison    # one table for all four
+python -m second_opinion.domains.lending.citation_check my_run
+```
+
+The two notebooks in `notebooks/` need a GPU. They ran on Kaggle with the
+GPU T4 accelerator and internet turned on.
+
+### 12. Run the tests
 
 ```bash
 pytest
@@ -376,6 +430,9 @@ and the [agent](docs/lending_agent_notes.md).
 - Only a first look at how well scores match real default rates.
 - No fairness checks yet.
 - The checks of the agent are small and use obvious mistakes.
+- Claude wrote most of the week 3 test set and all of the training data, and
+  no real decline notices were used.
+- The fine tuned model is not part of the live agent.
 - The guardrails use a word list, which can miss unusual wording.
 - There is no login, so the name of a reviewer is not proof of who decided.
 - The reasons describe what the model did. They do not prove what causes a
