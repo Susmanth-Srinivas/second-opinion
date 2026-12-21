@@ -20,7 +20,7 @@ decides the risky cases.
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
 | 3 | QLoRA fine tuning, evaluation | Done |
-| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI on every push |
+| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI, deployed to AWS |
 
 ## How a loan is reviewed
 
@@ -340,7 +340,21 @@ docker compose up --build
 Then open http://127.0.0.1:8000/docs. `docker compose down` stops it and
 keeps the data. `docker compose down -v` also deletes the data.
 
-### 13. Run the tests
+### 13. Deploy to AWS (week 4)
+
+This creates things that cost money, about $1.65 a day. It needs an AWS
+sign-in, Docker running, and the model uploaded to your S3 bucket.
+
+```bash
+deploy/aws/put_secrets.sh   # copies the three API keys from .env, encrypted
+deploy/aws/deploy.sh        # creates everything and prints the address
+deploy/aws/destroy.sh       # deletes everything again
+```
+
+See [docs/deployment_notes.md](docs/deployment_notes.md) for the parts and
+the cost.
+
+### 14. Run the tests
 
 ```bash
 ruff check .                   # code style
@@ -421,6 +435,7 @@ ruff.toml         settings of the code style check
 Dockerfile        builds the image that runs the API
 docker-compose.yml  starts the API and a database together
 .dockerignore     keeps secrets, data and models out of the image
+deploy/aws/       the AWS setup as one file, and scripts to create and delete it
 requirements.txt      what the programs need to run
 requirements-dev.txt  adds the tools for testing
 data/, models/    local data and model files, ignored by Git

@@ -93,5 +93,88 @@ A rehearsal on the Mac on 2026-12-21, with a copy of the code without keys,
 model or data and a throwaway PostgreSQL: 153 tests passed, 7 were skipped,
 and 68% of the code was covered.
 
+The first run on GitHub, for commit b2a6131 on 2026-12-21, passed both jobs
+in under 2 minutes.
+
 Known gaps: CI does not start the API or run a review, because that needs
 the model and the keys. It does not deploy anything yet. That is day 4.
+
+## AWS (week 4, day 3)
+
+Deployed and checked on 2026-12-21 in us-east-2 (Ohio).
+
+```
+internet -> load balancer -> API container (ECS Fargate) -> PostgreSQL (RDS)
+                                  |
+                                  +-> trained model from S3, keys from the secret stores
+```
+
+### The parts
+
+| Part | AWS service | Why |
+|---|---|---|
+| Image store | ECR | Holds the Docker image. Keeps the 5 newest |
+| API | ECS on Fargate | AWS runs the container, there is no server to look after |
+| Public address | Application Load Balancer | Sends requests to a healthy container |
+| Database | RDS PostgreSQL 17 | Managed: backups and updates are done by AWS |
+| Secrets | Parameter Store and Secrets Manager | Keys and the database password, encrypted |
+| Logs | CloudWatch | What the API prints, kept for 7 days |
+
+All of it is described in `deploy/aws/stack.yml` (CloudFormation). This is
+called infrastructure as code: the setup is a file in Git, so it can be
+reviewed, repeated and deleted with one command.
+
+### Security choices
+
+- Three firewall rules form a chain: the internet may reach only the load
+  balancer, only the load balancer may reach the API, only the API may reach
+  the database. The database has no public address.
+- No secret is in the image or in the setup file. AWS makes up the database
+  password itself and hands it to the container when it starts.
+- Two roles with the least rights that work. One lets AWS start the
+  container (pull the image, read the secrets). The other is for the running
+  API and allows one thing: reading the model file from S3.
+- Until the API has its own key (day 4), the load balancer only accepts
+  requests from one internet address.
+
+### What was checked on the public address
+
+- `/health` answered.
+- `/score` on the example loan returned 0.554 and decline, the same as on
+  the Mac and in Docker.
+- `/reviews` ran the whole agent and the case waited for a person. It took
+  8.2 seconds, measured once from the Mac.
+- A decision was accepted and a second one was refused with 409.
+- The database is not publicly reachable and is encrypted. The API's log
+  had no errors.
+
+The whole setup, with the database, was created by one run of
+`deploy/aws/deploy.sh`.
+
+### Cost
+
+From the AWS price list for us-east-2 on 2026-12-21, running all month:
+
+| Part | Per month |
+|---|---|
+| Load balancer | $16.43 |
+| RDS db.t4g.micro with 20 GB | $13.98 |
+| 3 public IPv4 addresses | $10.95 |
+| Fargate, 0.25 vCPU and 1 GB on ARM | $8.51 |
+| 1 secret | $0.40 |
+| Total | about $50, or $1.65 a day |
+
+It is not left running. `deploy/aws/destroy.sh` deletes everything, and
+`deploy/aws/deploy.sh` brings it back in about 15 minutes.
+
+### Known gaps
+
+- The address is plain HTTP. HTTPS needs a certificate, planned for day 4.
+- One container and one database in one zone. If either fails, the API is
+  down until AWS replaces it.
+- The container has a public address so it can reach Pinecone and Claude.
+  A private network with a NAT gateway is the stricter setup, and costs
+  about $32 a month more.
+- The first image was built on the Mac from code that was not committed yet.
+  From day 4 on, images are built by GitHub from a commit.
+- The demo database is deleted with the stack and has no long term backup.

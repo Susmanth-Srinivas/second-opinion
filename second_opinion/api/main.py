@@ -6,7 +6,6 @@ Run from the project root:
 Then open http://127.0.0.1:8000/docs to try it in the browser.
 """
 
-import os
 from contextlib import asynccontextmanager
 from typing import Optional, Union
 
@@ -14,6 +13,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from second_opinion import settings
 from second_opinion.api import audit, reviews
 from second_opinion.data_loading import storage
 from second_opinion.domains.lending.schema import LoanApplication
@@ -47,7 +47,7 @@ class ScoreResponse(BaseModel):
 async def lifespan(app: FastAPI):
     """Runs once when the API starts: load settings, the model and the table."""
     load_dotenv(".env")
-    app.state.database_url = os.environ["DATABASE_URL"]
+    app.state.database_url = settings.get_database_url()
 
     # Use the local model file. If it is missing, fetch it from S3.
     if not MODEL_PATH.exists():
