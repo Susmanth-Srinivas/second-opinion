@@ -74,7 +74,7 @@ Measured on 2026-12-21 on the 91 test reasons
 |---|---|---|
 | Word list from week 2 (protected or not) | 82 of 91 (90.1%) | 17 of 23 |
 | Claude Haiku 5.5, with the same rules the person got | 91 of 91 (100%) | 23 of 23 |
-| Small model before training | not run yet | |
+| SmolLM3-3B before training, in 4 bits | 56 of 91 (61.5%) | 12 of 23 |
 
 The word list can only say "protected" or "not protected", so the other two
 labels are merged for it. It found 22 of the 30 protected reasons (recall
@@ -106,8 +106,18 @@ and needs a newer library version, which adds risk for no gain here.
 The model, Claude and the fine tuned model all get the same instructions
 (`reason_classifiers.INSTRUCTIONS`).
 
-`notebooks/lending_reason_small_model_before.ipynb` runs it on a free Kaggle
-GPU. It has not been run yet.
+`notebooks/lending_reason_small_model_before.ipynb` ran it on a free Kaggle
+GPU (Tesla T4) on 2026-12-21. The model used 2.1 GB of GPU memory, and the 91
+answers took about one minute. The result is in
+`reports/lending_reason_small_model_before.json`.
+
+Before training, the model says "protected" far too often: 57 of its 91
+answers, when 30 are correct. It calls "Bankruptcy" and "Unable to verify
+income" protected. So it finds 28 of the 30 protected reasons (recall 0.93),
+but only half of what it flags is right (precision 0.49), and it finds only
+12 of the 33 specific reasons. Every answer was one of the three labels.
+
+This is the number the fine tuned model has to beat: 61.5%.
 
 ## Limits
 

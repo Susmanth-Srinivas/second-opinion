@@ -338,7 +338,7 @@ sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
 examples/         an example request and an MCP client
 evals/            test sets, never used for training
-notebooks/        notebooks that need a GPU
+notebooks/        notebooks that need a GPU, run on Kaggle
 reports/          recorded results from real runs
 tests/            pytest tests
 data/, models/    local data and model files, ignored by Git

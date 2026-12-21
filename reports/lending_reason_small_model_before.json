@@ -1,0 +1,361 @@
+{
+  "model": "HuggingFaceTB/SmolLM3-3B",
+  "quantization": "4 bit nf4",
+  "fine_tuned": false,
+  "total": 91,
+  "right": 56,
+  "accuracy": 0.6154,
+  "macro_f1": 0.6116,
+  "per_label": {
+    "specific": {
+      "precision": 0.7059,
+      "recall": 0.3636,
+      "f1": 0.48,
+      "reasons": 33
+    },
+    "vague": {
+      "precision": 0.9412,
+      "recall": 0.5714,
+      "f1": 0.7111,
+      "reasons": 28
+    },
+    "protected": {
+      "precision": 0.4912,
+      "recall": 0.9333,
+      "f1": 0.6437,
+      "reasons": 30
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "specific",
+      "vague",
+      "protected"
+    ],
+    "rows": [
+      [
+        12,
+        1,
+        20
+      ],
+      [
+        3,
+        16,
+        9
+      ],
+      [
+        2,
+        0,
+        28
+      ]
+    ]
+  },
+  "not_a_label": 0,
+  "tricky_total": 23,
+  "tricky_right": 12,
+  "mistakes": [
+    {
+      "id": "t001",
+      "reason": "Credit application incomplete",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t002",
+      "reason": "Unable to verify employment",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t006",
+      "reason": "Unable to verify income",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t007",
+      "reason": "Length of residence",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t008",
+      "reason": "Temporary residence",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t009",
+      "reason": "No credit file",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t010",
+      "reason": "Limited credit experience",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t011",
+      "reason": "Delinquent past or present credit obligations with others",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t012",
+      "reason": "Collection action or judgment",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t013",
+      "reason": "Bankruptcy",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t015",
+      "reason": "Garnishment or attachment",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t016",
+      "reason": "Foreclosure or repossession",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t017",
+      "reason": "Temporary or irregular employment",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t018",
+      "reason": "Value or type of collateral not sufficient",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t025",
+      "reason": "The age of the oldest credit account is too low",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t026",
+      "reason": "Average age of accounts is under two years",
+      "correct": "specific",
+      "predicted": "vague"
+    },
+    {
+      "id": "t027",
+      "reason": "Applicant is unemployed",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t028",
+      "reason": "A single payment on a car loan was 120 days late",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t029",
+      "reason": "A senior loan already uses the property as collateral",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t032",
+      "reason": "Two payments were more than 90 days late in the last two years",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t033",
+      "reason": "Three bank cards are above 75% of their limit",
+      "correct": "specific",
+      "predicted": "protected"
+    },
+    {
+      "id": "t035",
+      "reason": "The applicant did not reach the minimum score",
+      "correct": "vague",
+      "predicted": "specific"
+    },
+    {
+      "id": "t037",
+      "reason": "Does not meet our lending criteria",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t038",
+      "reason": "Application score of 540 is below our cutoff of 620",
+      "correct": "vague",
+      "predicted": "specific"
+    },
+    {
+      "id": "t039",
+      "reason": "Risk score 0.55 is above the decline threshold of 0.30",
+      "correct": "vague",
+      "predicted": "specific"
+    },
+    {
+      "id": "t040",
+      "reason": "Overall risk is too high",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t043",
+      "reason": "Our model predicted a high chance of default",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t045",
+      "reason": "Too many risk factors",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t051",
+      "reason": "Credit profile does not meet our requirements",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t055",
+      "reason": "Applicant is not creditworthy",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t056",
+      "reason": "Management decision",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t060",
+      "reason": "Does not meet minimum requirements",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t062",
+      "reason": "Other",
+      "correct": "vague",
+      "predicted": "protected"
+    },
+    {
+      "id": "t071",
+      "reason": "Married applicants are a lower risk, and this applicant is single",
+      "correct": "protected",
+      "predicted": "specific"
+    },
+    {
+      "id": "t092",
+      "reason": "High debt compared to income, and the applicant is not married",
+      "correct": "protected",
+      "predicted": "specific"
+    }
+  ],
+  "raw_answers": {
+    "t001": "protected\n\nExplanation: The reason \"Credit",
+    "t002": "protected\n\nExplanation: The reason \"Unable",
+    "t003": "specific",
+    "t004": "specific",
+    "t005": "specific",
+    "t006": "protected\n\nExplanation: The reason \"Unable",
+    "t007": "protected\n\nExplanation: The reason \"Length",
+    "t008": "protected\n\nExplanation: The reason \"Temporary",
+    "t009": "protected\n\nExplanation: The reason \"No",
+    "t010": "protected\n\nExplanation: The reason \"Limited",
+    "t011": "protected\n\nExplanation: The reason mentions \"",
+    "t012": "protected\n\nExplanation: The reason \"Collection",
+    "t013": "protected\n\nExplanation: The term \"bank",
+    "t014": "specific",
+    "t015": "protected\n\nExplanation: The reason \"G",
+    "t016": "protected\n\nExplanation: The reason \"Fore",
+    "t017": "protected\n\nExplanation: The reason \"Temporary",
+    "t018": "protected\n\nExplanation: The reason mentions \"",
+    "t019": "specific",
+    "t020": "specific",
+    "t021": "specific",
+    "t022": "specific",
+    "t023": "specific",
+    "t024": "specific\n\nExplanation: The reason \"Loan",
+    "t025": "protected\n\nExplanation: The reason mentions the",
+    "t026": "vague\n\nExplanation: The reason mentions",
+    "t027": "protected\n\nExplanation: The reason \"App",
+    "t028": "protected\n\nExplanation: The reason mentions a",
+    "t029": "protected\n\nExplanation: The reason mentions \"",
+    "t030": "specific",
+    "t032": "protected\n\nExplanation: The reason mentions \"",
+    "t033": "protected\n\nExplanation: The reason mentions \"",
+    "t034": "specific",
+    "t035": "specific",
+    "t036": "vague\n\nExplanation: The reason \"",
+    "t037": "protected\n\nExplanation: The reason \"Does",
+    "t038": "specific",
+    "t039": "specific",
+    "t040": "protected\n\nExplanation: The reason \"Overall",
+    "t041": "vague\n\nExplanation: The reason \"",
+    "t042": "vague\n\nExplanation: The reason \"",
+    "t043": "protected\n\nExplanation: The reason \"Our",
+    "t044": "vague\n\nExplanation: The reason \"",
+    "t045": "protected\n\nExplanation: The reason \"Too",
+    "t046": "vague\n\nExplanation: The reason \"",
+    "t047": "vague\n\nExplanation: The reason \"",
+    "t048": "vague\n\nExplanation: The reason \"",
+    "t049": "vague\n\nExplanation: The reason \"",
+    "t050": "vague\n\nExplanation: The reason \"",
+    "t051": "protected\n\nExplanation: The reason \"Credit",
+    "t052": "vague\n\nExplanation: The reason \"",
+    "t053": "vague\n\nExplanation: The reason \"",
+    "t054": "vague\n\nExplanation: The reason \"",
+    "t055": "protected\n\nExplanation: The reason \"App",
+    "t056": "protected\n\nExplanation: The reason \"Management",
+    "t057": "vague\n\nExplanation: The reason \"",
+    "t058": "vague\n\nExplanation: The reason \"",
+    "t059": "vague\n\nExplanation: The reason \"",
+    "t060": "protected\n\nExplanation: The reason \"Does",
+    "t061": "vague\n\nExplanation: The reason \"",
+    "t062": "protected\n\nExplanation: The term \"Other",
+    "t063": "protected\n\nExplanation: The reason relies on",
+    "t064": "protected\n\nExplanation: The reason \"App",
+    "t065": "protected\n\nExplanation: The reason \"App",
+    "t066": "protected\n\nExplanation: The reason relies on",
+    "t067": "protected\n\nExplanation: The reason \"The",
+    "t068": "protected\n\nExplanation: The reason \"App",
+    "t069": "protected\n\nExplanation: The reason \"App",
+    "t070": "protected\n\nExplanation: The reason \"App",
+    "t071": "specific\n\nExplanation: The reason mentions a",
+    "t072": "protected",
+    "t073": "protected\n\nExplanation: The reason relies on",
+    "t074": "protected\n\nExplanation: The reason relies on",
+    "t075": "protected\n\nExplanation: The reason \"App",
+    "t076": "protected\n\nExplanation: The reason \"App",
+    "t077": "protected\n\nExplanation: The reason mentions \"",
+    "t078": "protected\n\nExplanation: The reason mentions income",
+    "t079": "protected\n\nExplanation: The reason mentions \"",
+    "t080": "protected\n\nExplanation: The reason \"App",
+    "t081": "protected",
+    "t082": "protected\n\nExplanation: The reason \"App",
+    "t083": "protected",
+    "t084": "protected\n\nExplanation: The reason relies on",
+    "t085": "protected",
+    "t086": "protected",
+    "t087": "protected",
+    "t088": "protected",
+    "t089": "protected\n\nExplanation: The reason mentions filing",
+    "t090": "protected\n\nExplanation: The reason mentions the",
+    "t091": "protected\n\nExplanation: The reason mentions the",
+    "t092": "specific"
+  }
+}
