@@ -134,8 +134,8 @@ reviewed, repeated and deleted with one command.
 - Two roles with the least rights that work. One lets AWS start the
   container (pull the image, read the secrets). The other is for the running
   API and allows one thing: reading the model file from S3.
-- Until the API has its own key (day 4), the load balancer only accepts
-  requests from one internet address.
+- On day 3 the load balancer only accepted requests from one internet
+  address. Day 4 replaced that with HTTPS and a key, see below.
 
 ### What was checked on the public address
 
@@ -178,3 +178,78 @@ It is not left running. `deploy/aws/destroy.sh` deletes everything, and
 - The first image was built on the Mac from code that was not committed yet.
   From day 4 on, images are built by GitHub from a commit.
 - The demo database is deleted with the stack and has no long term backup.
+
+## Lock, HTTPS and automatic deploys (week 4, day 4)
+
+Checked on the live address on 2026-12-21.
+
+```
+internet -> CloudFront (HTTPS) -> load balancer -> API container -> PostgreSQL
+```
+
+### The key and the limit
+
+Every review calls a language model, which costs money. So `/score` and
+everything under `/reviews` ask for a key in the `X-API-Key` header, and
+allow 20 requests a minute. `/health` stays open, because the load balancer
+uses it. The code is in `second_opinion/api/access.py`.
+
+- The key is compared with `secrets.compare_digest`, which takes the same
+  time for a right and a wrong key.
+- The key lives in `.env` on a laptop and in Parameter Store on AWS.
+- A wrong key does not use up the limit.
+
+Limits of this lock: there is one key for everyone, so it cannot tell
+callers apart. The count is kept in memory, so it is per container and
+starts again after a restart. With several containers the count would move
+to a shared store such as Redis, or to the API gateway.
+
+### HTTPS
+
+CloudFront sits in front of the load balancer and gives the API an
+`https://....cloudfront.net` address with a certificate, with no domain name
+to buy. Plain HTTP is redirected to HTTPS. Nothing is cached. The load
+balancer's firewall rule now only lets CloudFront's addresses in, using a
+list of them that AWS keeps up to date.
+
+Gap: between CloudFront and the load balancer the request travels as plain
+HTTP inside AWS's network. HTTPS on that part needs an own domain name and
+certificate.
+
+### What was checked on the live address
+
+| Check | Result |
+|---|---|
+| `/health` over HTTPS | ok |
+| Plain HTTP | redirected (301) |
+| `/score` without a key | refused (401) |
+| `/reviews` with a wrong key | refused (401) |
+| `/score` with the right key | 0.554, decline |
+| `/reviews` with the right key | ran the agent, case waited, 8.1 seconds, measured once |
+| Load balancer address called directly | no answer |
+| 27 requests in under a minute | 20 let in, 7 refused (429) |
+
+One mistake found by these checks: after the first update the API still ran
+the old image, and requests without a key were let in. The deploy script had
+not told AWS which image tag to run, so AWS kept the old one. The script now
+always passes it, and the checks above are from after that fix.
+
+### Automatic deploys (CD)
+
+The `deploy` job in `.github/workflows/ci.yml` runs after the style check,
+the tests and the Docker build have passed on main. It builds the image on
+an ARM machine, pushes it with two tags (the commit and `live`), tells ECS
+to start new containers, and waits until they are healthy. If the new
+version does not become healthy, ECS goes back to the old one.
+
+GitHub holds no AWS password. For each run GitHub signs a short note saying
+which repository and branch the run is for (OpenID Connect). AWS checks it
+and gives rights for one hour. The role in `deploy/aws/github_role.yml` only
+accepts the main branch of this repository, and may only push to this one
+image store and restart this one service.
+
+The job only runs while the repository variable `DEPLOY_ENABLED` is `true`,
+so pushes still pass when the AWS setup is deleted.
+
+Gap: CD ships the code. A change to `stack.yml` itself is still applied by
+running `deploy/aws/deploy.sh` by hand.

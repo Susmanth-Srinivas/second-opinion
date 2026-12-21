@@ -1,5 +1,8 @@
-# Continuous integration: GitHub runs these checks on every push and pull request.
+# Continuous integration (CI): GitHub runs these checks on every push and pull request.
 # A red cross on a commit means that commit broke something.
+#
+# Continuous deployment (CD): when the checks pass on main, the new version
+# goes live on AWS by itself.
 
 name: CI
 
@@ -69,3 +72,48 @@ jobs:
 
       - name: Check that the code in the image can be imported
         run: docker run --rm second-opinion python -c "import second_opinion.api.main"
+
+  deploy:
+    name: Deploy to AWS
+    # Only after both checks passed, only for main, and only while the AWS
+    # setup exists. DEPLOY_ENABLED is a repository variable, set to "true"
+    # while the setup is up and removed when it is deleted.
+    needs: [test, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    # An ARM machine, because the API runs on ARM processors on AWS.
+    runs-on: ubuntu-24.04-arm
+    # One deploy at a time.
+    concurrency: deploy
+    permissions:
+      contents: read
+      id-token: write   # lets this job prove to AWS which repository it is
+    env:
+      AWS_REGION: us-east-2
+    steps:
+      - uses: actions/checkout@v7
+
+      # No AWS password is stored at GitHub. AWS checks GitHub's signed note
+      # and gives rights for one hour. See deploy/aws/github_role.yml.
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sign in to the image store
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push the image
+        env:
+          REPOSITORY: ${{ steps.ecr.outputs.registry }}/second-opinion
+        run: |
+          docker build -t "$REPOSITORY:${GITHUB_SHA::7}" -t "$REPOSITORY:live" .
+          docker push "$REPOSITORY:${GITHUB_SHA::7}"
+          docker push "$REPOSITORY:live"
+
+      - name: Start the new version and wait until it is healthy
+        run: |
+          aws ecs update-service --cluster second-opinion --service second-opinion-api \
+              --force-new-deployment > /dev/null
+          aws ecs wait services-stable --cluster second-opinion --services second-opinion-api

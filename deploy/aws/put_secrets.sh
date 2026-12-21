@@ -1,11 +1,12 @@
 #!/bin/sh
-# Copies the three API keys from .env into AWS Parameter Store, encrypted.
+# Copies the keys from .env into AWS Parameter Store, encrypted: the three
+# keys for outside services, and the key that callers of our own API must send.
 # The values are never printed. Run from the project root:
 #   deploy/aws/put_secrets.sh
 set -eu
 REGION="${AWS_REGION:-us-east-2}"
 
-for NAME in PINECONE_API_KEY ANTHROPIC_API_KEY LANGSMITH_API_KEY; do
+for NAME in PINECONE_API_KEY ANTHROPIC_API_KEY LANGSMITH_API_KEY API_KEY; do
     VALUE=$(grep "^$NAME=" .env | cut -d= -f2-)
     if [ -z "$VALUE" ]; then
         echo "$NAME is empty in .env" >&2

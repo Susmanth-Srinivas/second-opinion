@@ -20,7 +20,7 @@ decides the risky cases.
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
 | 3 | QLoRA fine tuning, evaluation | Done |
-| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI, deployed to AWS |
+| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI, deployed to AWS behind HTTPS and a key, with automatic deploys |
 
 ## How a loan is reviewed
 
@@ -346,13 +346,22 @@ This creates things that cost money, about $1.65 a day. It needs an AWS
 sign-in, Docker running, and the model uploaded to your S3 bucket.
 
 ```bash
-deploy/aws/put_secrets.sh   # copies the three API keys from .env, encrypted
+deploy/aws/put_secrets.sh   # copies the keys from .env, encrypted
 deploy/aws/deploy.sh        # creates everything and prints the address
 deploy/aws/destroy.sh       # deletes everything again
 ```
 
-See [docs/deployment_notes.md](docs/deployment_notes.md) for the parts and
-the cost.
+Callers send the key from `API_KEY` in `.env`:
+
+```bash
+curl -X POST https://YOUR-ADDRESS.cloudfront.net/score \
+  -H "X-API-Key: YOUR-KEY" -H "Content-Type: application/json" \
+  -d @examples/lending_application.json
+```
+
+After that, every push to main that passes the checks is deployed by GitHub
+Actions. See [docs/deployment_notes.md](docs/deployment_notes.md) for the
+parts, the cost and how GitHub signs in to AWS without a stored password.
 
 ### 14. Run the tests
 

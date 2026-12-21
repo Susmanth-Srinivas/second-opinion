@@ -1,0 +1,70 @@
+# Lets GitHub Actions deploy to AWS without a stored AWS password.
+#
+# How it works (OpenID Connect, OIDC): for each run, GitHub signs a short
+# note that says "this is the main branch of this repository". AWS checks
+# the signature and hands out rights that last one hour. There is no long
+# lived key that could leak.
+#
+#   aws cloudformation deploy --stack-name second-opinion-github \
+#       --template-file deploy/aws/github_role.yml --capabilities CAPABILITY_IAM \
+#       --parameter-overrides Repository=OWNER/NAME
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: A role that GitHub Actions of one repository may use to deploy Second Opinion
+
+Parameters:
+  Repository:
+    Type: String
+    Description: The GitHub repository, written as owner/name.
+
+Resources:
+  GitHub:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Ref GitHub
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                # Only the main branch of this one repository.
+                token.actions.githubusercontent.com:sub: !Sub repo:${Repository}:ref:refs/heads/main
+      Policies:
+        - PolicyName: push-the-image-and-restart-the-api
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: "*"
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:InitiateLayerUpload
+                  - ecr:UploadLayerPart
+                  - ecr:CompleteLayerUpload
+                  - ecr:PutImage
+                Resource: !Sub arn:aws:ecr:${AWS::Region}:${AWS::AccountId}:repository/second-opinion
+              - Effect: Allow
+                Action:
+                  - ecs:UpdateService
+                  - ecs:DescribeServices
+                Resource: !Sub arn:aws:ecs:${AWS::Region}:${AWS::AccountId}:service/second-opinion/second-opinion-api
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt DeployRole.Arn

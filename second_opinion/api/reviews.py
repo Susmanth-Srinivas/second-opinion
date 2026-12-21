@@ -11,7 +11,7 @@ import uuid
 from contextlib import contextmanager
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.types import Command
 from psycopg.rows import dict_row
@@ -19,13 +19,15 @@ from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, ConfigDict, Field
 
 from second_opinion.agent import cases
+from second_opinion.api.access import check_access
 from second_opinion.domains.lending.review import build_lending_graph
 from second_opinion.domains.lending.schema import LoanApplication
 
 DOMAIN = "lending"
 NEEDED_KEYS = ("PINECONE_API_KEY", "ANTHROPIC_API_KEY")
 
-router = APIRouter(prefix="/reviews", tags=["reviews"])
+# Every endpoint here needs the API key.
+router = APIRouter(prefix="/reviews", tags=["reviews"], dependencies=[Depends(check_access)])
 
 
 class PersonDecision(BaseModel):

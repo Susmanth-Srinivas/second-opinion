@@ -4,6 +4,9 @@ import os
 
 # Tests must never send traces. load_dotenv does not replace a value that is set.
 os.environ["LANGSMITH_TRACING"] = "false"
+# The same trick keeps the API key of .env out of the tests. Tests that are
+# about the key set it themselves.
+os.environ["API_KEY"] = ""
 
 import psycopg
 import pytest

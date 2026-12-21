@@ -10,11 +10,12 @@ from contextlib import asynccontextmanager
 from typing import Optional, Union
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from pydantic import BaseModel
 
 from second_opinion import settings
 from second_opinion.api import audit, reviews
+from second_opinion.api.access import check_access
 from second_opinion.data_loading import storage
 from second_opinion.domains.lending.schema import LoanApplication
 from second_opinion.domains.lending.scorer import (
@@ -70,7 +71,7 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-@app.post("/score", response_model=ScoreResponse)
+@app.post("/score", response_model=ScoreResponse, dependencies=[Depends(check_access)])
 def score(application: LoanApplication) -> ScoreResponse:
     """Score a loan application, decide, explain, and log the decision."""
     scorer = app.state.scorer

@@ -6,7 +6,7 @@
 #   deploy/aws/deploy.sh     create or update
 #   deploy/aws/destroy.sh    delete everything
 #
-#   internet -> load balancer -> API container (ECS Fargate) -> PostgreSQL (RDS)
+#   internet -> CloudFront (HTTPS) -> load balancer -> API container (ECS Fargate) -> PostgreSQL (RDS)
 
 AWSTemplateFormatVersion: "2010-09-09"
 Description: Second Opinion API on ECS Fargate with a PostgreSQL database
@@ -26,11 +26,11 @@ Parameters:
     Default: lending/models/lending_xgboost.joblib
   ImageTag:
     Type: String
-    Default: latest
-  AllowedCidr:
+    Default: live
+    Description: The image tag the API runs. A deploy moves this tag to the new image.
+  CloudFrontPrefixList:
     Type: String
-    Default: 0.0.0.0/0
-    Description: Who may open the public address. 0.0.0.0/0 is everyone, 1.2.3.4/32 is one computer.
+    Description: The id of AWS's list of CloudFront addresses in this region (pl-...).
   DesiredCount:
     Type: Number
     Default: 0
@@ -59,17 +59,17 @@ Resources:
       RetentionInDays: 7
 
   # ---- Who may talk to whom (firewall rules) ----
-  # internet -> load balancer (port 80) -> API (port 8000) -> database (port 5432)
+  # CloudFront -> load balancer (port 80) -> API (port 8000) -> database (port 5432)
   LoadBalancerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Who may reach the load balancer
+      GroupDescription: Only CloudFront may reach the load balancer
       VpcId: !Ref VpcId
       SecurityGroupIngress:
         - IpProtocol: tcp
           FromPort: 80
           ToPort: 80
-          CidrIp: !Ref AllowedCidr
+          SourcePrefixListId: !Ref CloudFrontPrefixList
 
   ApiSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -123,7 +123,7 @@ Resources:
       BackupRetentionPeriod: 1
       MultiAZ: false
 
-  # ---- The load balancer: the public address ----
+  # ---- The load balancer: spreads requests over healthy containers ----
   LoadBalancer:
     Type: AWS::ElasticLoadBalancingV2::LoadBalancer
     Properties:
@@ -156,6 +156,32 @@ Resources:
       DefaultActions:
         - Type: forward
           TargetGroupArn: !Ref TargetGroup
+
+  # ---- CloudFront: the public address, with HTTPS ----
+  # CloudFront gives the API an https://....cloudfront.net address with a
+  # certificate, with no domain name to buy. It passes every request on to
+  # the load balancer and stores nothing.
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Second Opinion API
+        PriceClass: PriceClass_100
+        HttpVersion: http2
+        Origins:
+          - Id: api
+            DomainName: !GetAtt LoadBalancer.DNSName
+            CustomOriginConfig:
+              OriginProtocolPolicy: http-only
+              OriginReadTimeout: 60   # a review can take 15 seconds
+        DefaultCacheBehavior:
+          TargetOriginId: api
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          # AWS's ready made settings: "do not cache" and "pass everything on".
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
 
   # ---- Permissions ----
   # Used by AWS to start the container: pull the image, write logs, read the secrets.
@@ -245,6 +271,8 @@ Resources:
               ValueFrom: !Sub "${Database.MasterUserSecret.SecretArn}:username::"
             - Name: DB_PASSWORD
               ValueFrom: !Sub "${Database.MasterUserSecret.SecretArn}:password::"
+            - Name: API_KEY
+              ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/second-opinion/API_KEY
             - Name: PINECONE_API_KEY
               ValueFrom: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/second-opinion/PINECONE_API_KEY
             - Name: ANTHROPIC_API_KEY
@@ -290,7 +318,7 @@ Resources:
 Outputs:
   Url:
     Description: The public address of the API
-    Value: !Sub http://${LoadBalancer.DNSName}
+    Value: !Sub https://${Distribution.DomainName}
   RepositoryUri:
     Value: !GetAtt Repository.RepositoryUri
   ClusterName:

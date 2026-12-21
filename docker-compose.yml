@@ -31,6 +31,7 @@ services:
     environment:
       # "db" is the name of the service above. Docker turns it into an address.
       DATABASE_URL: postgresql://second_opinion:${POSTGRES_PASSWORD}@db:5432/second_opinion
+      API_KEY: ${API_KEY:-}
       PINECONE_API_KEY: ${PINECONE_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
