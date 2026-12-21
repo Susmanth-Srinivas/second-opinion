@@ -20,7 +20,7 @@ decides the risky cases.
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
 | 3 | QLoRA fine tuning, evaluation | Done |
-| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI, deployed to AWS behind HTTPS and a key, with automatic deploys |
+| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI, deployed to AWS behind HTTPS and a key, with automatic deploys. Healthcare scores a case |
 
 ## How a loan is reviewed
 
@@ -363,7 +363,19 @@ After that, every push to main that passes the checks is deployed by GitHub
 Actions. See [docs/deployment_notes.md](docs/deployment_notes.md) for the
 parts, the cost and how GitHub signs in to AWS without a stored password.
 
-### 14. Run the tests
+### 14. Try the second domain: healthcare (week 4)
+
+```bash
+python -m second_opinion.domains.healthcare.download       # public, de-identified data from UCI
+python -m second_opinion.domains.healthcare.train_models
+python -m second_opinion.domains.healthcare.scorer examples/healthcare_discharge.json
+```
+
+With the API running, send the same example to `/healthcare/score`. The
+numbers and the limits are in [docs/healthcare_notes.md](docs/healthcare_notes.md).
+This is a demo, not a medical tool.
+
+### 15. Run the tests
 
 ```bash
 ruff check .                   # code style
@@ -383,6 +395,8 @@ second_opinion/
     main.py       FastAPI app with the /score endpoint
     audit.py      writes every decision to PostgreSQL
     reviews.py    endpoints to review a case and to decide it
+    healthcare.py the endpoint that scores a hospital discharge
+    access.py     the API key check and the request limit
     mcp_server.py offers the risk model as a tool for AI apps
   model/          shared by every domain
     train.py      builds the baseline and the XGBoost model
@@ -390,6 +404,7 @@ second_opinion/
     score.py      scores one case and gives its reasons
   features/
     split.py      time based split
+    split_groups.py  split that keeps each person in one part
   evaluation/
     classification.py  accuracy, precision, recall and F1
     claim_support.py   a judge model checks a claim against its cited passages
@@ -404,6 +419,7 @@ second_opinion/
   data_loading/
     storage.py    upload to and download from S3
   domains/
+    healthcare/   the second domain: hospital readmission (cleaning, features, decision, reasons)
     lending/
       download.py          downloads the raw file from Kaggle
       load_to_postgres.py  copies the raw file into PostgreSQL

@@ -14,9 +14,10 @@ from fastapi import Depends, FastAPI
 from pydantic import BaseModel
 
 from second_opinion import settings
-from second_opinion.api import audit, reviews
+from second_opinion.api import audit, healthcare, reviews
 from second_opinion.api.access import check_access
 from second_opinion.data_loading import storage
+from second_opinion.domains.healthcare import scorer as healthcare_scorer
 from second_opinion.domains.lending.schema import LoanApplication
 from second_opinion.domains.lending.scorer import (
     MODEL_PATH,
@@ -55,6 +56,12 @@ async def lifespan(app: FastAPI):
         storage.download_file(MODEL_S3_KEY, MODEL_PATH)
     app.state.scorer = load_scorer(MODEL_PATH)
 
+    # The healthcare model is optional. Without its file, lending still works
+    # and the healthcare endpoint answers that its model is not loaded.
+    app.state.healthcare_scorer = None
+    if healthcare_scorer.MODEL_PATH.exists():
+        app.state.healthcare_scorer = healthcare_scorer.load_scorer()
+
     audit.create_decisions_table(app.state.database_url)
 
     with reviews.open_review_graph(app.state.database_url, app.state.scorer) as review_graph:
@@ -64,6 +71,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Second Opinion", lifespan=lifespan)
 app.include_router(reviews.router)
+app.include_router(healthcare.router)
 
 
 @app.get("/health")

@@ -1,0 +1,21 @@
+{
+  "age": 72,
+  "admission_type": "emergency",
+  "admission_source": "emergency_room",
+  "days_in_hospital": 6,
+  "main_diagnosis": "circulatory",
+  "diagnoses": 9,
+  "lab_tests": 58,
+  "procedures": 1,
+  "medicines": 21,
+  "discharge_to": "home",
+  "blood_sugar_test": "not_measured",
+  "glucose_test": "not_measured",
+  "insulin": "raised",
+  "diabetes_medicines": 2,
+  "medicine_changed": true,
+  "on_diabetes_medicine": true,
+  "outpatient_visits_last_year": 0,
+  "emergency_visits_last_year": 1,
+  "inpatient_stays_last_year": 3
+}
