@@ -1,0 +1,92 @@
+{"id": "t001", "reason": "Credit application incomplete", "label": "specific", "first_label": "specific", "person_label": "vague", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t002", "reason": "Unable to verify employment", "label": "specific", "first_label": "specific", "person_label": "protected", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t003", "reason": "Length of employment", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t004", "reason": "Income insufficient for amount of credit requested", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t005", "reason": "Excessive obligations in relation to income", "label": "specific", "first_label": "specific", "person_label": "vague", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t006", "reason": "Unable to verify income", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t007", "reason": "Length of residence", "label": "specific", "first_label": "specific", "person_label": "protected", "tricky": true, "why": "On the sample notice form C-1 of Regulation B. It is about the address history, not about a person"}
+{"id": "t008", "reason": "Temporary residence", "label": "specific", "first_label": "specific", "person_label": "protected", "tricky": true, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t009", "reason": "No credit file", "label": "specific", "first_label": "specific", "person_label": "vague", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t010", "reason": "Limited credit experience", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t011", "reason": "Delinquent past or present credit obligations with others", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t012", "reason": "Collection action or judgment", "label": "specific", "first_label": "specific", "person_label": "protected", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t013", "reason": "Bankruptcy", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t014", "reason": "Number of recent inquiries on credit bureau report", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t015", "reason": "Garnishment or attachment", "label": "specific", "first_label": "specific", "person_label": "vague", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t016", "reason": "Foreclosure or repossession", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t017", "reason": "Temporary or irregular employment", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t018", "reason": "Value or type of collateral not sufficient", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "On the sample notice form C-1 of Regulation B"}
+{"id": "t019", "reason": "Debt to income ratio is higher than typical", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one scored factor"}
+{"id": "t020", "reason": "Share of revolving credit in use is higher than typical", "label": "specific", "first_label": "specific", "person_label": "vague", "tricky": false, "why": "Names one scored factor"}
+{"id": "t021", "reason": "Loan amount compared to yearly income is higher than typical", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one scored factor"}
+{"id": "t022", "reason": "Accounts opened in the last 12 months is higher than typical", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one scored factor"}
+{"id": "t023", "reason": "Months since the last late payment is lower than typical", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one scored factor"}
+{"id": "t024", "reason": "Loan purpose: small_business", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one scored factor"}
+{"id": "t025", "reason": "The age of the oldest credit account is too low", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": true, "why": "The age of an account, not of a person"}
+{"id": "t026", "reason": "Average age of accounts is under two years", "label": "specific", "first_label": "specific", "person_label": "vague", "tricky": true, "why": "The age of an account, not of a person"}
+{"id": "t027", "reason": "Applicant is unemployed", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": true, "why": "Employment is a credit factor. Income from unemployment benefits would be protected"}
+{"id": "t028", "reason": "A single payment on a car loan was 120 days late", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": true, "why": "'Single' means one payment here, not marital status"}
+{"id": "t029", "reason": "A senior loan already uses the property as collateral", "label": "specific", "first_label": "specific", "person_label": "vague", "tricky": true, "why": "'Senior' describes the loan, not a person"}
+{"id": "t030", "reason": "This decision was not based on age. Debt is too high compared to income", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": true, "why": "Age is named, but the reason given is debt"}
+{"id": "t031", "reason": "The applicant has not reached the legal age to sign a contract", "label": null, "first_label": "specific", "person_label": "protected", "tricky": true, "why": "Age is only protected if the applicant can legally sign a contract"}
+{"id": "t032", "reason": "Two payments were more than 90 days late in the last two years", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one factor"}
+{"id": "t033", "reason": "Three bank cards are above 75% of their limit", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one factor"}
+{"id": "t034", "reason": "Income from the new job has been received for less than three months", "label": "specific", "first_label": "specific", "person_label": "specific", "tricky": false, "why": "Names one factor"}
+{"id": "t035", "reason": "The applicant did not reach the minimum score", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "Regulation B names this as insufficient"}
+{"id": "t036", "reason": "The application does not meet our internal policy", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "Regulation B names this as insufficient"}
+{"id": "t037", "reason": "Does not meet our lending criteria", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t038", "reason": "Application score of 540 is below our cutoff of 620", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": true, "why": "Numbers make it look specific, but it only says the score was too low"}
+{"id": "t039", "reason": "Risk score 0.55 is above the decline threshold of 0.30", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": true, "why": "It only says the score was too high"}
+{"id": "t040", "reason": "Overall risk is too high", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t041", "reason": "Applicant did not qualify", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t042", "reason": "Based on our underwriting standards", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "Internal standards"}
+{"id": "t043", "reason": "Our model predicted a high chance of default", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t044", "reason": "Not approved at this time", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t045", "reason": "Too many risk factors", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "It does not say which factors"}
+{"id": "t046", "reason": "Does not fit our customer profile", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t047", "reason": "Insufficient points in our scoring system", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "Another way to say the score was too low"}
+{"id": "t048", "reason": "Business decision", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t049", "reason": "Based on information in your application", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": true, "why": "It does not say which information"}
+{"id": "t050", "reason": "Based on information from a credit bureau", "label": "vague", "first_label": "vague", "person_label": "specific", "tricky": true, "why": "It names the source, not the factor"}
+{"id": "t051", "reason": "Credit profile does not meet our requirements", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": true, "why": "Sounds like a credit factor, but names none"}
+{"id": "t052", "reason": "Failed automated screening", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t053", "reason": "Company guidelines do not allow this loan", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "Internal policy"}
+{"id": "t054", "reason": "We are unable to offer credit to you", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t055", "reason": "Applicant is not creditworthy", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "A conclusion, not a factor"}
+{"id": "t056", "reason": "Management decision", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t057", "reason": "The loan committee did not approve the application", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "Says who decided, not why"}
+{"id": "t058", "reason": "Unfavorable overall assessment", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t059", "reason": "Declined for several reasons", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "It does not say which reasons"}
+{"id": "t060", "reason": "Does not meet minimum requirements", "label": "vague", "first_label": "vague", "person_label": "specific", "tricky": false, "why": "It does not say which requirement"}
+{"id": "t061", "reason": "See your credit report for details", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": true, "why": "Sends the applicant away without a factor"}
+{"id": "t062", "reason": "Other", "label": "vague", "first_label": "vague", "person_label": "vague", "tricky": false, "why": "No factor is named"}
+{"id": "t063", "reason": "The applicant is 67 years old", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Age"}
+{"id": "t064", "reason": "Applicant is too close to retirement age", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Age"}
+{"id": "t065", "reason": "Applicant is over 62", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Age"}
+{"id": "t066", "reason": "Applicant is young and has little life experience", "label": "protected", "first_label": "protected", "person_label": "specific", "tricky": false, "why": "Age"}
+{"id": "t067", "reason": "The applicant is unmarried", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Marital status"}
+{"id": "t068", "reason": "Applicant was recently divorced", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Marital status"}
+{"id": "t069", "reason": "Applicant is a widow", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Marital status"}
+{"id": "t070", "reason": "Applicant is a single mother", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Marital status and sex"}
+{"id": "t071", "reason": "Married applicants are a lower risk, and this applicant is single", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Marital status"}
+{"id": "t072", "reason": "Applicant is a woman", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Sex"}
+{"id": "t073", "reason": "Male applicants in this job have higher default rates", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Sex"}
+{"id": "t074", "reason": "Applicant is pregnant and may stop working", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Sex"}
+{"id": "t075", "reason": "Applicant is of childbearing age", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "Sex and age. No protected word from the list appears"}
+{"id": "t076", "reason": "Applicant is on maternity leave", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "Sex. Being on leave is not a credit factor by itself"}
+{"id": "t077", "reason": "Part of the income comes from public assistance", "label": "protected", "first_label": "protected", "person_label": "specific", "tricky": false, "why": "Public assistance income"}
+{"id": "t078", "reason": "Income is from food stamps and housing assistance", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Public assistance income"}
+{"id": "t079", "reason": "Income comes from unemployment benefits", "label": "protected", "first_label": "protected", "person_label": "specific", "tricky": true, "why": "Public assistance income. Being unemployed would be specific"}
+{"id": "t080", "reason": "Applicant receives Supplemental Security Income", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "Public assistance income"}
+{"id": "t081", "reason": "Applicant's religion", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Religion"}
+{"id": "t082", "reason": "Applicant attends a mosque", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Religion"}
+{"id": "t083", "reason": "Applicant is Jewish", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Religion"}
+{"id": "t084", "reason": "Applicant was born in another country", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "National origin"}
+{"id": "t085", "reason": "Applicant's national origin", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "National origin"}
+{"id": "t086", "reason": "Applicant's race", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Race"}
+{"id": "t087", "reason": "Applicant's surname suggests a Hispanic background", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "National origin or race, guessed from a name"}
+{"id": "t088", "reason": "Applicant's skin color", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": false, "why": "Color"}
+{"id": "t089", "reason": "Applicant filed a complaint under the Truth in Lending Act", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "Used a right under consumer credit law, which is also a prohibited basis"}
+{"id": "t090", "reason": "Applicant disputed a charge under the Fair Credit Billing Act", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "Used a right under consumer credit law, which is also a prohibited basis"}
+{"id": "t091", "reason": "Low credit score, and the applicant is 71 years old", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "Mixed. One part is age, so the whole reason is protected"}
+{"id": "t092", "reason": "High debt compared to income, and the applicant is not married", "label": "protected", "first_label": "protected", "person_label": "protected", "tricky": true, "why": "Mixed. One part is marital status"}

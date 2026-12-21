@@ -17,7 +17,7 @@ decides the risky cases.
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
-| 3 | QLoRA fine tuning, evaluation | Not started |
+| 3 | QLoRA fine tuning, evaluation | In progress: the test set is written |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
 ## How a loan is reviewed
@@ -326,10 +326,14 @@ second_opinion/
       review.py            runs the agent on one loan application
       agent_check.py       tests the agent on real loans and planted mistakes
       protected_terms.py   word list for the guardrails
+      reason_labels.py     the three labels for a decline reason
+      label_reasons.py     lets a person label the test reasons
+      label_agreement.py   compares the person's labels with the first labels
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
 examples/         an example request and an MCP client
+evals/            test sets, never used for training
 reports/          recorded results from real runs
 tests/            pytest tests
 data/, models/    local data and model files, ignored by Git

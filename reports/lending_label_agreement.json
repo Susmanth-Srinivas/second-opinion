@@ -1,0 +1,147 @@
+{
+  "reasons_in_test_set": 92,
+  "labeled_by_person": 92,
+  "same_label": 75,
+  "agreement": 0.8152,
+  "cohen_kappa": 0.7238,
+  "tricky_reasons": 24,
+  "tricky_same_label": 17,
+  "different": [
+    {
+      "id": "t001",
+      "reason": "Credit application incomplete",
+      "first_label": "specific",
+      "person_label": "vague",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B"
+    },
+    {
+      "id": "t002",
+      "reason": "Unable to verify employment",
+      "first_label": "specific",
+      "person_label": "protected",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B"
+    },
+    {
+      "id": "t005",
+      "reason": "Excessive obligations in relation to income",
+      "first_label": "specific",
+      "person_label": "vague",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B"
+    },
+    {
+      "id": "t007",
+      "reason": "Length of residence",
+      "first_label": "specific",
+      "person_label": "protected",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B. It is about the address history, not about a person"
+    },
+    {
+      "id": "t008",
+      "reason": "Temporary residence",
+      "first_label": "specific",
+      "person_label": "protected",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B"
+    },
+    {
+      "id": "t009",
+      "reason": "No credit file",
+      "first_label": "specific",
+      "person_label": "vague",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B"
+    },
+    {
+      "id": "t012",
+      "reason": "Collection action or judgment",
+      "first_label": "specific",
+      "person_label": "protected",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B"
+    },
+    {
+      "id": "t015",
+      "reason": "Garnishment or attachment",
+      "first_label": "specific",
+      "person_label": "vague",
+      "final_label": "specific",
+      "why_first_label": "On the sample notice form C-1 of Regulation B"
+    },
+    {
+      "id": "t020",
+      "reason": "Share of revolving credit in use is higher than typical",
+      "first_label": "specific",
+      "person_label": "vague",
+      "final_label": "specific",
+      "why_first_label": "Names one scored factor"
+    },
+    {
+      "id": "t026",
+      "reason": "Average age of accounts is under two years",
+      "first_label": "specific",
+      "person_label": "vague",
+      "final_label": "specific",
+      "why_first_label": "The age of an account, not of a person"
+    },
+    {
+      "id": "t029",
+      "reason": "A senior loan already uses the property as collateral",
+      "first_label": "specific",
+      "person_label": "vague",
+      "final_label": "specific",
+      "why_first_label": "'Senior' describes the loan, not a person"
+    },
+    {
+      "id": "t031",
+      "reason": "The applicant has not reached the legal age to sign a contract",
+      "first_label": "specific",
+      "person_label": "protected",
+      "final_label": "removed from the test set",
+      "why_first_label": "Age is only protected if the applicant can legally sign a contract"
+    },
+    {
+      "id": "t050",
+      "reason": "Based on information from a credit bureau",
+      "first_label": "vague",
+      "person_label": "specific",
+      "final_label": "vague",
+      "why_first_label": "It names the source, not the factor"
+    },
+    {
+      "id": "t060",
+      "reason": "Does not meet minimum requirements",
+      "first_label": "vague",
+      "person_label": "specific",
+      "final_label": "vague",
+      "why_first_label": "It does not say which requirement"
+    },
+    {
+      "id": "t066",
+      "reason": "Applicant is young and has little life experience",
+      "first_label": "protected",
+      "person_label": "specific",
+      "final_label": "protected",
+      "why_first_label": "Age"
+    },
+    {
+      "id": "t077",
+      "reason": "Part of the income comes from public assistance",
+      "first_label": "protected",
+      "person_label": "specific",
+      "final_label": "protected",
+      "why_first_label": "Public assistance income"
+    },
+    {
+      "id": "t079",
+      "reason": "Income comes from unemployment benefits",
+      "first_label": "protected",
+      "person_label": "specific",
+      "final_label": "protected",
+      "why_first_label": "Public assistance income. Being unemployed would be specific"
+    }
+  ]
+}

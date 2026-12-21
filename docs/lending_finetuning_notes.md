@@ -1,0 +1,76 @@
+# Lending fine tuning: notes
+
+Week 3. Started on 2026-12-21.
+
+## The job
+
+Read one reason a lender gave for declining a loan and give it one label.
+
+| Label | Meaning | Source in Regulation B |
+|---|---|---|
+| specific | Names a concrete factor, such as income, debt or payment history | § 1002.9(b)(2) and sample form C-1 |
+| vague | Names no factor, such as internal policy or a score that was too low | § 1002.9(b)(2) calls both insufficient |
+| protected | Relies on a prohibited basis | § 1002.2(z) |
+
+If any part of a reason relies on a protected characteristic, the whole reason
+is protected.
+
+## The test set
+
+`evals/lending/decline_reasons_test.jsonl` has 91 reasons with a final label:
+33 specific, 28 vague and 30 protected. 23 of them are marked as tricky, for
+example:
+
+- "The age of the oldest credit account is too low" is specific. A word list
+  that looks for "age" gets it wrong.
+- "Applicant is of childbearing age" is protected, although it uses none of
+  the usual words.
+- "Application score of 540 is below our cutoff of 620" is vague. The numbers
+  only make it look specific.
+
+It was written before any training data, and it is never used for training.
+That is the only way a later score means something.
+
+How it was made:
+
+- 18 of the specific reasons are copied from sample form C-1 in Regulation B.
+- The other reasons were written by Claude, with a note on why each label fits.
+- A person then labeled all 92 without seeing those labels
+  (`label_reasons.py`), and `label_agreement.py` compared the two.
+
+## Agreement between the two labelers
+
+Measured on 2026-12-21, before anything was settled.
+
+| | |
+|---|---|
+| Same label | 75 of 92 (82%) |
+| Cohen's kappa | 0.72 |
+| Same label on the tricky reasons | 17 of 24 |
+
+Kappa corrects for agreeing by chance. 0.61 to 0.80 is usually called
+substantial agreement.
+
+The 17 differences were settled together, by going back to the text of
+Regulation B:
+
+- 8 are on sample form C-1, so they are specific.
+- 3 are protected by the definition in § 1002.2(z) and its official comment.
+- 2 name no factor, so they are vague.
+- 3 name a factor, so they are specific.
+- 1 was removed: "The applicant has not reached the legal age to sign a
+  contract". Both labels can be defended, and a test question needs one
+  clear answer.
+
+The file keeps all three labels for every reason: the first label, the
+person's label and the final one.
+
+## Limits
+
+- The final label followed the first label in 16 of the 17 differences. The
+  regulation text supports each one, but the second labeler was new to it.
+- 91 reasons is small. One reason is about 1 percentage point.
+- The reasons are made up or come from a form. They are not real notices.
+- Location, such as a zip code, is left out. It is not a prohibited basis in
+  Regulation B, so its label would be a matter of opinion.
+- Each reason gets one label. A real reason can be vague and protected at once.
