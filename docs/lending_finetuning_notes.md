@@ -119,7 +119,57 @@ but only half of what it flags is right (precision 0.49), and it finds only
 
 This is the number the fine tuned model has to beat: 61.5%.
 
+## Training data
+
+Made on 2026-12-21 by `reason_training_data.py`
+(`reports/lending_reason_training_data.json`).
+
+1. Claude Haiku 5.5 wrote 20 reasons for each of 31 topics. The topics come
+   from Regulation B: form C-1 for specific reasons, and the protected
+   characteristics in § 1002.2(z). 620 reasons were written.
+2. A second pass labeled each reason again, without being told what it was
+   written as. 612 got the same label and were kept. 8 were dropped.
+3. Any reason that copies or nearly copies a test reason was removed: 7
+   reasons, 5 of them exact copies such as "Management decision". "Nearly"
+   means 80% or more of the characters match after lower casing.
+4. The rest was split, with the same share of each label on both sides.
+
+| | Total | Specific | Vague | Protected |
+|---|---|---|---|---|
+| Training | 515 | 204 | 133 | 178 |
+| Validation | 90 | 36 | 23 | 31 |
+
+The three sets have three jobs. The model learns from the training set. The
+validation set is looked at during training, to see when to stop and to
+compare settings. The test set is used once at the end. If settings were
+chosen by looking at the test set, its score would be too good to be true.
+
+This way of making training data is called distillation: a big model (the
+teacher) writes and labels examples, and a small model (the student) learns
+from them.
+
+## The training notebook
+
+`notebooks/lending_reason_finetune.ipynb`. QLoRA in short:
+
+- The model's 3 billion weights are frozen and stored in 4 bits each.
+- Small extra matrices (LoRA adapters) are added to the attention layers.
+  Only they are trained, so training fits on a free GPU, and the result is
+  a small file.
+- The model is graded only on the label it writes, not on the prompt.
+
+The training loop is written by hand in about 20 lines, so every step can be
+explained. Settings: rank 16, alpha 32, learning rate 0.0002, batch size 8,
+3 epochs. They are common starting values and have not been tuned yet.
+
 ## Limits
+
+- The training data has the same weakness as the test set: Claude wrote both.
+  A paraphrase of a test reason can be in the training data, for example
+  "Debt-to-income ratio too high". Only copies and near copies were removed.
+- The second pass that checked the training labels is also Claude. No person
+  checked all 605 labels. Only a sample from every topic was read.
+- The training data has fewer vague reasons (133) than specific ones (204).
 
 - The final label followed the first label in 16 of the 17 differences. The
   regulation text supports each one, but the second labeler was new to it.

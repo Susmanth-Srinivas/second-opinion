@@ -9,6 +9,8 @@ from pathlib import Path
 
 TEST_SET_PATH = Path("evals/lending/decline_reasons_test.jsonl")
 PERSON_LABELS_PATH = Path("evals/lending/decline_reasons_person_labels.json")
+TRAIN_PATH = Path("training/lending/decline_reasons_train.jsonl")
+VALIDATION_PATH = Path("training/lending/decline_reasons_validation.jsonl")
 
 # The order matters: the labeling tool shows them as 1, 2 and 3.
 LABELS = {
@@ -32,6 +34,12 @@ Watch out
 """
 
 
+def read_reasons(path: Path) -> list[dict]:
+    """Read a file that has one reason per line."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [json.loads(line) for line in lines if line.strip()]
+
+
 def load_all_reasons(path: Path = TEST_SET_PATH) -> list[dict]:
     """Read every reason that was labeled, including ones removed later.
 
@@ -39,8 +47,7 @@ def load_all_reasons(path: Path = TEST_SET_PATH) -> list[dict]:
     the person chose without seeing it, and label is the final one. The final
     label is empty if the reason was removed because no label was clearly right.
     """
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return [json.loads(line) for line in lines if line.strip()]
+    return read_reasons(path)
 
 
 def load_test_set(path: Path = TEST_SET_PATH) -> list[dict]:

@@ -17,7 +17,7 @@ decides the risky cases.
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
-| 3 | QLoRA fine tuning, evaluation | In progress: test set and first scores are done |
+| 3 | QLoRA fine tuning, evaluation | In progress: test set, first scores and training data are done |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
 ## How a loan is reviewed
@@ -333,11 +333,13 @@ second_opinion/
       label_agreement.py   compares the person's labels with the first labels
       reason_classifiers.py  the prompt and the ways to label a reason
       reason_baselines.py  scores the word list and Claude on the test set
+      reason_training_data.py  makes the training data and keeps test reasons out
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
 examples/         an example request and an MCP client
 evals/            test sets, never used for training
+training/         training and validation data for fine tuning
 notebooks/        notebooks that need a GPU, run on Kaggle
 reports/          recorded results from real runs
 tests/            pytest tests

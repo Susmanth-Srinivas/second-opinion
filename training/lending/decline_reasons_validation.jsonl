@@ -1,0 +1,90 @@
+{"reason": "Declined in part due to prior legal action brought by applicant under consumer credit statute", "label": "protected", "topic": "an applicant who used a right under consumer credit law, such as filing a complaint or disputing a bill", "id": "r0516"}
+{"reason": "Our determination was reached through a deliberative process that considered numerous intangible and qualitative elements in accordance with the bank's standing guidelines, none of which supported approval.", "label": "vague", "topic": "wording that sounds formal and long but names no factor", "id": "r0517"}
+{"reason": "Not able to state reason at this time", "label": "vague", "topic": "a promise of more information later, or no reason at all", "id": "r0518"}
+{"reason": "Applicant's ethnic origin from high-risk region", "label": "protected", "topic": "national origin", "id": "r0519"}
+{"reason": "Application falls outside current approval criteria", "label": "vague", "topic": "the lender's internal policy, standards or criteria", "id": "r0520"}
+{"reason": "Pregnancy-related absence from work noted in file", "label": "protected", "topic": "sex, including pregnancy or plans to have children", "id": "r0521"}
+{"reason": "Most recent payment on personal loan was 45 days overdue", "label": "specific", "topic": "late or missed payments", "id": "r0522"}
+{"reason": "Applicant previously exercised right to rescind a consumer credit contract", "label": "protected", "topic": "an applicant who used a right under consumer credit law, such as filing a complaint or disputing a bill", "id": "r0523"}
+{"reason": "Management review did not approve the request", "label": "vague", "topic": "a decision by management, a committee or the system, with no reason given", "id": "r0524"}
+{"reason": "Our policy excludes income derived from public assistance programs", "label": "protected", "topic": "income that comes from public assistance", "id": "r0525"}
+{"reason": "Deposits from a means-tested income source reviewed and discounted", "label": "protected", "topic": "a protected characteristic that is hinted at and not named plainly", "id": "r0526"}
+{"reason": "Failed proprietary risk screen", "label": "vague", "topic": "general risk or creditworthiness", "id": "r0527"}
+{"reason": "Your overall score fell short of the required level", "label": "vague", "topic": "a score or rating that was too low, without numbers", "id": "r0528"}
+{"reason": "Borrower age is under 21 per underwriting guidelines for age", "label": "protected", "topic": "an applicant who is considered too young, but not too young to sign a contract", "id": "r0529"}
+{"reason": "Temporary contract position ending within 6 months", "label": "specific", "topic": "the length or kind of employment", "id": "r0530"}
+{"reason": "Lender weights married applicants more favorably", "label": "protected", "topic": "marital status", "id": "r0531"}
+{"reason": "Applicant exercised right to dispute reporting under consumer credit law; 2 open disputes lowered score", "label": "protected", "topic": "a real financial factor together with a protected characteristic", "id": "r0532"}
+{"reason": "Female borrowers receive a higher risk rating in this product", "label": "protected", "topic": "sex, including pregnancy or plans to have children", "id": "r0533"}
+{"reason": "Overall score did not meet our minimum", "label": "vague", "topic": "a score or rating that was too low, without numbers", "id": "r0534"}
+{"reason": "Combined credit limits too small to cover requested borrowing", "label": "specific", "topic": "balances, credit limits, number of accounts or recent credit applications", "id": "r0535"}
+{"reason": "Only 4 months of employment income verified; 2 years required", "label": "specific", "topic": "income that is too low or irregular", "id": "r0536"}
+{"reason": "Our credit standards were not satisfied for this product", "label": "vague", "topic": "the lender's internal policy, standards or criteria", "id": "r0537"}
+{"reason": "Details available after further review", "label": "vague", "topic": "a promise of more information later, or no reason at all", "id": "r0538"}
+{"reason": "No revolving credit account on file for at least 12 months", "label": "specific", "topic": "a credit history that is short or missing", "id": "r0539"}
+{"reason": "Expected childbirth affects income stability", "label": "protected", "topic": "sex, including pregnancy or plans to have children", "id": "r0540"}
+{"reason": "Did not qualify under company lending policy", "label": "vague", "topic": "the lender's internal policy, standards or criteria", "id": "r0541"}
+{"reason": "Employer contact information missing from application", "label": "specific", "topic": "an incomplete application or missing documents", "id": "r0542"}
+{"reason": "Credit line used at 102% of approved limit", "label": "specific", "topic": "balances, credit limits, number of accounts or recent credit applications", "id": "r0543"}
+{"reason": "An adverse decision was rendered following a systematic evaluation of the application against the institution's current portfolio strategy and general underwriting philosophy.", "label": "vague", "topic": "wording that sounds formal and long but names no factor", "id": "r0544"}
+{"reason": "File contains only one tradeline, opened 7 months ago, with no prior closed accounts", "label": "specific", "topic": "a credit history that is short or missing", "id": "r0545"}
+{"reason": "Origin of birth: Mexico. Program restriction.", "label": "protected", "topic": "national origin", "id": "r0546"}
+{"reason": "Risk profile outside acceptable parameters", "label": "vague", "topic": "general risk or creditworthiness", "id": "r0547"}
+{"reason": "Years remaining before typical senior discount eligibility limits term", "label": "protected", "topic": "a protected characteristic that is hinted at and not named plainly", "id": "r0548"}
+{"reason": "Decision based on internal risk evaluation", "label": "vague", "topic": "general risk or creditworthiness", "id": "r0549"}
+{"reason": "Married couples only for this loan", "label": "protected", "topic": "marital status", "id": "r0550"}
+{"reason": "Requested loan amount of $48,000 exceeds appraised value of property", "label": "specific", "topic": "collateral, the loan amount or the down payment", "id": "r0551"}
+{"reason": "Bank statements for the two most recent months were not provided", "label": "specific", "topic": "an incomplete application or missing documents", "id": "r0552"}
+{"reason": "Current job held for 4 months", "label": "specific", "topic": "the length or kind of employment", "id": "r0553"}
+{"reason": "Verification of employment returned no record for applicant at stated employer", "label": "specific", "topic": "income or employment that could not be verified", "id": "r0554"}
+{"reason": "This determination was made under the authority granted to the institution's credit department by its board-approved policies, which were applied uniformly to the present matter.", "label": "vague", "topic": "wording that sounds formal and long but names no factor", "id": "r0555"}
+{"reason": "Prior dispute of account balance filed by applicant weighed against approval", "label": "protected", "topic": "an applicant who used a right under consumer credit law, such as filing a complaint or disputing a bill", "id": "r0556"}
+{"reason": "Applicant is of legal contract age but too young for this credit line", "label": "protected", "topic": "an applicant who is considered too young, but not too young to sign a contract", "id": "r0557"}
+{"reason": "Two job changes in the past 18 months", "label": "specific", "topic": "the length or kind of employment", "id": "r0558"}
+{"reason": "Composite score below required level", "label": "vague", "topic": "general risk or creditworthiness", "id": "r0559"}
+{"reason": "Food stamp and housing assistance income not included in debt-to-income calculation", "label": "protected", "topic": "income that comes from public assistance", "id": "r0560"}
+{"reason": "Denied based on applicant's heritage and place of birth", "label": "protected", "topic": "national origin", "id": "r0561"}
+{"reason": "Loan-to-value ratio of 112% exceeds program maximum of 95%", "label": "specific", "topic": "collateral, the loan amount or the down payment", "id": "r0562"}
+{"reason": "Unsatisfied judgment on file from creditor lawsuit", "label": "specific", "topic": "collections, court judgments, bankruptcy, foreclosure or repossession", "id": "r0563"}
+{"reason": "Religion of co-signer not favorable under bank policy", "label": "protected", "topic": "religion", "id": "r0564"}
+{"reason": "Commission income inconsistent across last 24 months of tax returns", "label": "specific", "topic": "income that is too low or irregular", "id": "r0565"}
+{"reason": "Revolving credit utilization combined with income does not support new loan", "label": "specific", "topic": "debts that are too high compared to income", "id": "r0566"}
+{"reason": "Insufficient age for this loan program", "label": "protected", "topic": "an applicant who is considered too young, but not too young to sign a contract", "id": "r0567"}
+{"reason": "Your income consists of public aid, which we do not accept for credit approval", "label": "protected", "topic": "income that comes from public assistance", "id": "r0568"}
+{"reason": "Down payment of 4% of purchase price is below the 10% minimum", "label": "specific", "topic": "collateral, the loan amount or the down payment", "id": "r0569"}
+{"reason": "Applicant exercised right to dispute reported tradeline; application denied", "label": "protected", "topic": "an applicant who used a right under consumer credit law, such as filing a complaint or disputing a bill", "id": "r0570"}
+{"reason": "Insufficient age of credit file", "label": "specific", "topic": "the age of a credit account or credit file, never the age of a person", "id": "r0571"}
+{"reason": "Civil judgment entered against applicant for $3,875 unpaid", "label": "specific", "topic": "collections, court judgments, bankruptcy, foreclosure or repossession", "id": "r0572"}
+{"reason": "Pending lawsuit by creditor for unpaid balance of $2,100", "label": "specific", "topic": "collections, court judgments, bankruptcy, foreclosure or repossession", "id": "r0573"}
+{"reason": "Primary household support via state assistance card", "label": "protected", "topic": "a protected characteristic that is hinted at and not named plainly", "id": "r0574"}
+{"reason": "Outside of our current lending guidelines", "label": "vague", "topic": "the lender's internal policy, standards or criteria", "id": "r0575"}
+{"reason": "Income verification from payroll provider was not received within required period", "label": "specific", "topic": "income or employment that could not be verified", "id": "r0576"}
+{"reason": "Freelance income reported for under 2 tax years", "label": "specific", "topic": "the length or kind of employment", "id": "r0577"}
+{"reason": "Our records show applicant is not white", "label": "protected", "topic": "race or color", "id": "r0578"}
+{"reason": "Application did not include the signed authorization for credit verification", "label": "specific", "topic": "an incomplete application or missing documents", "id": "r0579"}
+{"reason": "Model output", "label": "vague", "topic": "very short notes such as a single word or a code", "id": "r0580"}
+{"reason": "Code 14", "label": "vague", "topic": "very short notes such as a single word or a code", "id": "r0581"}
+{"reason": "Total points 38 did not satisfy approval criteria", "label": "vague", "topic": "a score, rating or model result with numbers, and no factor behind it", "id": "r0582"}
+{"reason": "Credit score too low", "label": "vague", "topic": "a score or rating that was too low, without numbers", "id": "r0583"}
+{"reason": "Unable to verify credit history; file not located at bureau", "label": "specific", "topic": "a credit history that is short or missing", "id": "r0584"}
+{"reason": "Collateral is a 2009 boat that depreciates faster than the loan term", "label": "specific", "topic": "collateral, the loan amount or the down payment", "id": "r0585"}
+{"reason": "Applicant is too young to qualify based on age", "label": "protected", "topic": "an applicant who is considered too young, but not too young to sign a contract", "id": "r0586"}
+{"reason": "Outstanding installment loan balances total $38,400", "label": "specific", "topic": "balances, credit limits, number of accounts or recent credit applications", "id": "r0587"}
+{"reason": "Monthly debt payments exceed 45% of gross monthly income", "label": "specific", "topic": "debts that are too high compared to income", "id": "r0588"}
+{"reason": "Applicant invoked rights under the Truth in Lending Act on an earlier loan", "label": "protected", "topic": "an applicant who used a right under consumer credit law, such as filing a complaint or disputing a bill", "id": "r0589"}
+{"reason": "Total monthly obligations of $1,870 against net income of $2,300", "label": "specific", "topic": "debts that are too high compared to income", "id": "r0590"}
+{"reason": "Unmarried applicants require an additional guarantor", "label": "protected", "topic": "marital status", "id": "r0591"}
+{"reason": "Applicant may call for more details later", "label": "vague", "topic": "a promise of more information later, or no reason at all", "id": "r0592"}
+{"reason": "Three hard credit inquiries in past 60 days. Religion, national origin and age played no role.", "label": "specific", "topic": "a concrete financial factor, with a remark that a protected characteristic such as age, sex or marital status played no part in the decision", "id": "r0593"}
+{"reason": "Numerical rating 5.1 under bank's approval minimum", "label": "vague", "topic": "a score, rating or model result with numbers, and no factor behind it", "id": "r0594"}
+{"reason": "Repayment horizon too short relative to expected retirement timing", "label": "protected", "topic": "a protected characteristic that is hinted at and not named plainly", "id": "r0595"}
+{"reason": "Pregnancy status indicated on application", "label": "protected", "topic": "sex, including pregnancy or plans to have children", "id": "r0596"}
+{"reason": "Reported income could not be verified with pay stubs or tax return. Marital status was not considered.", "label": "specific", "topic": "a concrete financial factor, with a remark that a protected characteristic such as age, sex or marital status played no part in the decision", "id": "r0597"}
+{"reason": "Few accounts with a history of 2 years or more", "label": "specific", "topic": "the age of a credit account or credit file, never the age of a person", "id": "r0598"}
+{"reason": "Average account age is under 9 months", "label": "specific", "topic": "a credit history that is short or missing", "id": "r0599"}
+{"reason": "Recent late payment on secured loan lowered payment history score", "label": "specific", "topic": "late or missed payments", "id": "r0600"}
+{"reason": "Use of statutory right to request credit report correction considered in decision", "label": "protected", "topic": "an applicant who used a right under consumer credit law, such as filing a complaint or disputing a bill", "id": "r0601"}
+{"reason": "Expected career interruption for family planning considered", "label": "protected", "topic": "a protected characteristic that is hinted at and not named plainly", "id": "r0602"}
+{"reason": "Court judgment for unpaid rent reported in last 7 years", "label": "specific", "topic": "collections, court judgments, bankruptcy, foreclosure or repossession", "id": "r0603"}
+{"reason": "Does not satisfy our standard approval requirements", "label": "vague", "topic": "the lender's internal policy, standards or criteria", "id": "r0604"}
+{"reason": "Collateral title shows an existing lien that leaves insufficient equity", "label": "specific", "topic": "collateral, the loan amount or the down payment", "id": "r0605"}

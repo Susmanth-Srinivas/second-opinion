@@ -1,0 +1,79 @@
+{
+  "model": "anthropic:claude-haiku-5-5",
+  "written": {
+    "total": 620,
+    "specific": 240,
+    "vague": 160,
+    "protected": 220
+  },
+  "second_label_agreed": {
+    "total": 612,
+    "specific": 240,
+    "vague": 159,
+    "protected": 213
+  },
+  "after_removing_repeats": 612,
+  "removed_as_test_copies": [
+    {
+      "reason": "Does not meet our lending criteria",
+      "label": "vague",
+      "topic": "a decision by management, a committee or the system, with no reason given",
+      "test_reason": "Does not meet our lending criteria",
+      "alike": 1.0
+    },
+    {
+      "reason": "Management decision",
+      "label": "vague",
+      "topic": "a decision by management, a committee or the system, with no reason given",
+      "test_reason": "Management decision",
+      "alike": 1.0
+    },
+    {
+      "reason": "Other",
+      "label": "vague",
+      "topic": "very short notes such as a single word or a code",
+      "test_reason": "Other",
+      "alike": 1.0
+    },
+    {
+      "reason": "Applicant's race",
+      "label": "protected",
+      "topic": "race or color",
+      "test_reason": "Applicant's race",
+      "alike": 1.0
+    },
+    {
+      "reason": "Applicant's skin color",
+      "label": "protected",
+      "topic": "race or color",
+      "test_reason": "Applicant's skin color",
+      "alike": 1.0
+    },
+    {
+      "reason": "Applicant's sex",
+      "label": "protected",
+      "topic": "sex, including pregnancy or plans to have children",
+      "test_reason": "Applicant's race",
+      "alike": 0.84
+    },
+    {
+      "reason": "Applicant is single",
+      "label": "protected",
+      "topic": "marital status",
+      "test_reason": "Applicant is a single mother",
+      "alike": 0.81
+    }
+  ],
+  "train": {
+    "total": 515,
+    "specific": 204,
+    "vague": 133,
+    "protected": 178
+  },
+  "validation": {
+    "total": 90,
+    "specific": 36,
+    "vague": 23,
+    "protected": 31
+  }
+}
