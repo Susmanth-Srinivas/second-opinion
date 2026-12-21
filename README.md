@@ -17,7 +17,7 @@ decides the risky cases.
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
-| 3 | QLoRA fine tuning, evaluation | In progress: the test set is written |
+| 3 | QLoRA fine tuning, evaluation | In progress: test set and first scores are done |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
 ## How a loan is reviewed
@@ -297,6 +297,8 @@ second_opinion/
     score.py      scores one case and gives its reasons
   features/
     split.py      time based split
+  evaluation/
+    classification.py  accuracy, precision, recall and F1
   agent/
     graph.py         the review agent, a LangGraph graph
     cases.py         stores cases and the person's choice
@@ -329,11 +331,14 @@ second_opinion/
       reason_labels.py     the three labels for a decline reason
       label_reasons.py     lets a person label the test reasons
       label_agreement.py   compares the person's labels with the first labels
+      reason_classifiers.py  the prompt and the ways to label a reason
+      reason_baselines.py  scores the word list and Claude on the test set
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions
 examples/         an example request and an MCP client
 evals/            test sets, never used for training
+notebooks/        notebooks that need a GPU
 reports/          recorded results from real runs
 tests/            pytest tests
 data/, models/    local data and model files, ignored by Git

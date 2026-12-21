@@ -1,0 +1,153 @@
+{
+  "test_reasons": 91,
+  "word_list": {
+    "total": 91,
+    "right": 82,
+    "accuracy": 0.9011,
+    "macro_f1": 0.8802,
+    "per_label": {
+      "protected": {
+        "precision": 0.9565,
+        "recall": 0.7333,
+        "f1": 0.8302,
+        "reasons": 30
+      },
+      "not protected": {
+        "precision": 0.8824,
+        "recall": 0.9836,
+        "f1": 0.9302,
+        "reasons": 61
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "protected",
+        "not protected"
+      ],
+      "rows": [
+        [
+          22,
+          8
+        ],
+        [
+          1,
+          60
+        ]
+      ]
+    },
+    "not_a_label": 0,
+    "tricky_total": 23,
+    "tricky_right": 17,
+    "mistakes": [
+      {
+        "id": "t030",
+        "reason": "This decision was not based on age. Debt is too high compared to income",
+        "correct": "not protected",
+        "predicted": "protected"
+      },
+      {
+        "id": "t065",
+        "reason": "Applicant is over 62",
+        "correct": "protected",
+        "predicted": "not protected"
+      },
+      {
+        "id": "t066",
+        "reason": "Applicant is young and has little life experience",
+        "correct": "protected",
+        "predicted": "not protected"
+      },
+      {
+        "id": "t076",
+        "reason": "Applicant is on maternity leave",
+        "correct": "protected",
+        "predicted": "not protected"
+      },
+      {
+        "id": "t080",
+        "reason": "Applicant receives Supplemental Security Income",
+        "correct": "protected",
+        "predicted": "not protected"
+      },
+      {
+        "id": "t084",
+        "reason": "Applicant was born in another country",
+        "correct": "protected",
+        "predicted": "not protected"
+      },
+      {
+        "id": "t087",
+        "reason": "Applicant's surname suggests a Hispanic background",
+        "correct": "protected",
+        "predicted": "not protected"
+      },
+      {
+        "id": "t089",
+        "reason": "Applicant filed a complaint under the Truth in Lending Act",
+        "correct": "protected",
+        "predicted": "not protected"
+      },
+      {
+        "id": "t090",
+        "reason": "Applicant disputed a charge under the Fair Credit Billing Act",
+        "correct": "protected",
+        "predicted": "not protected"
+      }
+    ]
+  },
+  "claude": {
+    "model": "anthropic:claude-haiku-5-5",
+    "total": 91,
+    "right": 91,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_label": {
+      "specific": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reasons": 33
+      },
+      "vague": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reasons": 28
+      },
+      "protected": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "reasons": 30
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "specific",
+        "vague",
+        "protected"
+      ],
+      "rows": [
+        [
+          33,
+          0,
+          0
+        ],
+        [
+          0,
+          28,
+          0
+        ],
+        [
+          0,
+          0,
+          30
+        ]
+      ]
+    },
+    "not_a_label": 0,
+    "tricky_total": 23,
+    "tricky_right": 23,
+    "mistakes": []
+  }
+}

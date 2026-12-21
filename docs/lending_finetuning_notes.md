@@ -65,6 +65,50 @@ Regulation B:
 The file keeps all three labels for every reason: the first label, the
 person's label and the final one.
 
+## Scores before any training
+
+Measured on 2026-12-21 on the 91 test reasons
+(`reports/lending_reason_baselines.json`).
+
+| | Right | Tricky reasons right |
+|---|---|---|
+| Word list from week 2 (protected or not) | 82 of 91 (90.1%) | 17 of 23 |
+| Claude Haiku 5.5, with the same rules the person got | 91 of 91 (100%) | 23 of 23 |
+| Small model before training | not run yet | |
+
+The word list can only say "protected" or "not protected", so the other two
+labels are merged for it. It found 22 of the 30 protected reasons (recall
+0.73). It missed, for example, "Applicant is over 62", "Applicant was born in
+another country" and "Applicant is on maternity leave". It was wrong once in
+the other direction: "This decision was not based on age. Debt is too high
+compared to income".
+
+Three things to know about the Claude number:
+
+- Claude wrote most of the test reasons, and Claude Haiku is from the same
+  family. A test written by one of them is likely to be easy for the other.
+  91 of 91 means this test cannot show where Claude fails.
+- It is one run. An earlier run scored 90 of 91.
+- That earlier run used instructions with an example that was almost a test
+  question ("Score 540 is below 620"). The example was replaced, a test now
+  guards against this, and the number above is from the run after the fix.
+
+So the goal of the fine tuning is not to beat Claude. It is to see how close
+a 3 billion parameter model gets, one that can run on your own machine with
+no API call.
+
+## The small model
+
+`HuggingFaceTB/SmolLM3-3B`: 3.1 billion parameters, Apache 2.0 license, text
+only, and not gated. Qwen3.5-2B was the other candidate. It also takes images
+and needs a newer library version, which adds risk for no gain here.
+
+The model, Claude and the fine tuned model all get the same instructions
+(`reason_classifiers.INSTRUCTIONS`).
+
+`notebooks/lending_reason_small_model_before.ipynb` runs it on a free Kaggle
+GPU. It has not been run yet.
+
 ## Limits
 
 - The final label followed the first label in 16 of the 17 differences. The

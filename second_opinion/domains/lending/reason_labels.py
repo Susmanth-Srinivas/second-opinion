@@ -28,7 +28,7 @@ GUIDE = """How to choose
 Watch out
   - The age of an account is not the age of a person.
   - A reason can mention a protected word without relying on it.
-  - A number does not make a reason specific. "Score 540 is below 620" names no factor.
+  - A number does not make a reason specific. "Rating: 3 out of 10" names no factor.
 """
 
 
