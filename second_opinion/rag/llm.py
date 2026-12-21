@@ -17,11 +17,13 @@ def get_model_name() -> str:
     return os.environ.get("LLM_MODEL") or DEFAULT_MODEL
 
 
-def get_model():
+def get_model(name: str | None = None):
     """Return a LangChain chat model. Its API key is read from .env.
+
+    name is only given when a program needs another model than the usual one.
 
     Tracing is set up here, so no program can use the model without the rules
     that hide private data.
     """
     setup_tracing()
-    return init_chat_model(get_model_name(), max_tokens=MAX_ANSWER_TOKENS)
+    return init_chat_model(name or get_model_name(), max_tokens=MAX_ANSWER_TOKENS)

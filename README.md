@@ -17,7 +17,7 @@ decides the risky cases.
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
-| 3 | QLoRA fine tuning, evaluation | In progress: the small model is fine tuned, the comparison is next |
+| 3 | QLoRA fine tuning, evaluation | In progress: fine tuned and compared, connecting it to the agent is next |
 | 4 | Docker, cloud deployment, CI/CD, healthcare domain | Not started |
 
 ## How a loan is reviewed
@@ -299,6 +299,7 @@ second_opinion/
     split.py      time based split
   evaluation/
     classification.py  accuracy, precision, recall and F1
+    claim_support.py   a judge model checks a claim against its cited passages
   agent/
     graph.py         the review agent, a LangGraph graph
     cases.py         stores cases and the person's choice
@@ -334,6 +335,8 @@ second_opinion/
       reason_classifiers.py  the prompt and the ways to label a reason
       reason_baselines.py  scores the word list and Claude on the test set
       reason_training_data.py  makes the training data and keeps test reasons out
+      reason_comparison.py  one table for all four classifiers
+      citation_check.py    checks that cited rules support the agent's claims
       policies/            Regulation B as text files
 sql/lending/      SQL to explore the data and build the clean table
 docs/             notes on data and model decisions

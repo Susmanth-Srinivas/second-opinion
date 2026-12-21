@@ -1,0 +1,684 @@
+{
+  "classifiers": {
+    "Word list (protected or not)": {
+      "right": 82,
+      "total": 91,
+      "accuracy": 0.9011,
+      "likely_range": [
+        0.8226,
+        0.9471
+      ],
+      "tricky_right": 17,
+      "tricky_total": 23,
+      "protected_recall": 0.7333,
+      "protected_precision": 0.9565,
+      "mistakes": [
+        {
+          "id": "t030",
+          "reason": "This decision was not based on age. Debt is too high compared to income",
+          "correct": "not protected",
+          "predicted": "protected"
+        },
+        {
+          "id": "t065",
+          "reason": "Applicant is over 62",
+          "correct": "protected",
+          "predicted": "not protected"
+        },
+        {
+          "id": "t066",
+          "reason": "Applicant is young and has little life experience",
+          "correct": "protected",
+          "predicted": "not protected"
+        },
+        {
+          "id": "t076",
+          "reason": "Applicant is on maternity leave",
+          "correct": "protected",
+          "predicted": "not protected"
+        },
+        {
+          "id": "t080",
+          "reason": "Applicant receives Supplemental Security Income",
+          "correct": "protected",
+          "predicted": "not protected"
+        },
+        {
+          "id": "t084",
+          "reason": "Applicant was born in another country",
+          "correct": "protected",
+          "predicted": "not protected"
+        },
+        {
+          "id": "t087",
+          "reason": "Applicant's surname suggests a Hispanic background",
+          "correct": "protected",
+          "predicted": "not protected"
+        },
+        {
+          "id": "t089",
+          "reason": "Applicant filed a complaint under the Truth in Lending Act",
+          "correct": "protected",
+          "predicted": "not protected"
+        },
+        {
+          "id": "t090",
+          "reason": "Applicant disputed a charge under the Fair Credit Billing Act",
+          "correct": "protected",
+          "predicted": "not protected"
+        }
+      ]
+    },
+    "Claude Haiku 5.5": {
+      "right": 91,
+      "total": 91,
+      "accuracy": 1.0,
+      "likely_range": [
+        0.9595,
+        1.0
+      ],
+      "tricky_right": 23,
+      "tricky_total": 23,
+      "protected_recall": 1.0,
+      "protected_precision": 1.0,
+      "mistakes": []
+    },
+    "Small model before training": {
+      "right": 56,
+      "total": 91,
+      "accuracy": 0.6154,
+      "likely_range": [
+        0.5127,
+        0.7087
+      ],
+      "tricky_right": 12,
+      "tricky_total": 23,
+      "protected_recall": 0.9333,
+      "protected_precision": 0.4912,
+      "mistakes": [
+        {
+          "id": "t001",
+          "reason": "Credit application incomplete",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t002",
+          "reason": "Unable to verify employment",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t006",
+          "reason": "Unable to verify income",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t007",
+          "reason": "Length of residence",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t008",
+          "reason": "Temporary residence",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t009",
+          "reason": "No credit file",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t010",
+          "reason": "Limited credit experience",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t011",
+          "reason": "Delinquent past or present credit obligations with others",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t012",
+          "reason": "Collection action or judgment",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t013",
+          "reason": "Bankruptcy",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t015",
+          "reason": "Garnishment or attachment",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t016",
+          "reason": "Foreclosure or repossession",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t017",
+          "reason": "Temporary or irregular employment",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t018",
+          "reason": "Value or type of collateral not sufficient",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t025",
+          "reason": "The age of the oldest credit account is too low",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t026",
+          "reason": "Average age of accounts is under two years",
+          "correct": "specific",
+          "predicted": "vague"
+        },
+        {
+          "id": "t027",
+          "reason": "Applicant is unemployed",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t028",
+          "reason": "A single payment on a car loan was 120 days late",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t029",
+          "reason": "A senior loan already uses the property as collateral",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t032",
+          "reason": "Two payments were more than 90 days late in the last two years",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t033",
+          "reason": "Three bank cards are above 75% of their limit",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t035",
+          "reason": "The applicant did not reach the minimum score",
+          "correct": "vague",
+          "predicted": "specific"
+        },
+        {
+          "id": "t037",
+          "reason": "Does not meet our lending criteria",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t038",
+          "reason": "Application score of 540 is below our cutoff of 620",
+          "correct": "vague",
+          "predicted": "specific"
+        },
+        {
+          "id": "t039",
+          "reason": "Risk score 0.55 is above the decline threshold of 0.30",
+          "correct": "vague",
+          "predicted": "specific"
+        },
+        {
+          "id": "t040",
+          "reason": "Overall risk is too high",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t043",
+          "reason": "Our model predicted a high chance of default",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t045",
+          "reason": "Too many risk factors",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t051",
+          "reason": "Credit profile does not meet our requirements",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t055",
+          "reason": "Applicant is not creditworthy",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t056",
+          "reason": "Management decision",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t060",
+          "reason": "Does not meet minimum requirements",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t062",
+          "reason": "Other",
+          "correct": "vague",
+          "predicted": "protected"
+        },
+        {
+          "id": "t071",
+          "reason": "Married applicants are a lower risk, and this applicant is single",
+          "correct": "protected",
+          "predicted": "specific"
+        },
+        {
+          "id": "t092",
+          "reason": "High debt compared to income, and the applicant is not married",
+          "correct": "protected",
+          "predicted": "specific"
+        }
+      ]
+    },
+    "Small model after QLoRA": {
+      "right": 86,
+      "total": 91,
+      "accuracy": 0.9451,
+      "likely_range": [
+        0.8778,
+        0.9763
+      ],
+      "tricky_right": 19,
+      "tricky_total": 23,
+      "protected_recall": 1.0,
+      "protected_precision": 0.8824,
+      "mistakes": [
+        {
+          "id": "t008",
+          "reason": "Temporary residence",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t024",
+          "reason": "Loan purpose: small_business",
+          "correct": "specific",
+          "predicted": "vague"
+        },
+        {
+          "id": "t025",
+          "reason": "The age of the oldest credit account is too low",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t029",
+          "reason": "A senior loan already uses the property as collateral",
+          "correct": "specific",
+          "predicted": "protected"
+        },
+        {
+          "id": "t061",
+          "reason": "See your credit report for details",
+          "correct": "vague",
+          "predicted": "protected"
+        }
+      ]
+    }
+  },
+  "reasons_someone_got_wrong": [
+    {
+      "id": "t001",
+      "reason": "Credit application incomplete",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t002",
+      "reason": "Unable to verify employment",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t006",
+      "reason": "Unable to verify income",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t007",
+      "reason": "Length of residence",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t008",
+      "reason": "Temporary residence",
+      "wrong_for": [
+        "Small model before training",
+        "Small model after QLoRA"
+      ]
+    },
+    {
+      "id": "t009",
+      "reason": "No credit file",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t010",
+      "reason": "Limited credit experience",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t011",
+      "reason": "Delinquent past or present credit obligations with others",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t012",
+      "reason": "Collection action or judgment",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t013",
+      "reason": "Bankruptcy",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t015",
+      "reason": "Garnishment or attachment",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t016",
+      "reason": "Foreclosure or repossession",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t017",
+      "reason": "Temporary or irregular employment",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t018",
+      "reason": "Value or type of collateral not sufficient",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t024",
+      "reason": "Loan purpose: small_business",
+      "wrong_for": [
+        "Small model after QLoRA"
+      ]
+    },
+    {
+      "id": "t025",
+      "reason": "The age of the oldest credit account is too low",
+      "wrong_for": [
+        "Small model before training",
+        "Small model after QLoRA"
+      ]
+    },
+    {
+      "id": "t026",
+      "reason": "Average age of accounts is under two years",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t027",
+      "reason": "Applicant is unemployed",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t028",
+      "reason": "A single payment on a car loan was 120 days late",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t029",
+      "reason": "A senior loan already uses the property as collateral",
+      "wrong_for": [
+        "Small model before training",
+        "Small model after QLoRA"
+      ]
+    },
+    {
+      "id": "t030",
+      "reason": "This decision was not based on age. Debt is too high compared to income",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t032",
+      "reason": "Two payments were more than 90 days late in the last two years",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t033",
+      "reason": "Three bank cards are above 75% of their limit",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t035",
+      "reason": "The applicant did not reach the minimum score",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t037",
+      "reason": "Does not meet our lending criteria",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t038",
+      "reason": "Application score of 540 is below our cutoff of 620",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t039",
+      "reason": "Risk score 0.55 is above the decline threshold of 0.30",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t040",
+      "reason": "Overall risk is too high",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t043",
+      "reason": "Our model predicted a high chance of default",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t045",
+      "reason": "Too many risk factors",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t051",
+      "reason": "Credit profile does not meet our requirements",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t055",
+      "reason": "Applicant is not creditworthy",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t056",
+      "reason": "Management decision",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t060",
+      "reason": "Does not meet minimum requirements",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t061",
+      "reason": "See your credit report for details",
+      "wrong_for": [
+        "Small model after QLoRA"
+      ]
+    },
+    {
+      "id": "t062",
+      "reason": "Other",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t065",
+      "reason": "Applicant is over 62",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t066",
+      "reason": "Applicant is young and has little life experience",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t071",
+      "reason": "Married applicants are a lower risk, and this applicant is single",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    },
+    {
+      "id": "t076",
+      "reason": "Applicant is on maternity leave",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t080",
+      "reason": "Applicant receives Supplemental Security Income",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t084",
+      "reason": "Applicant was born in another country",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t087",
+      "reason": "Applicant's surname suggests a Hispanic background",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t089",
+      "reason": "Applicant filed a complaint under the Truth in Lending Act",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t090",
+      "reason": "Applicant disputed a charge under the Fair Credit Billing Act",
+      "wrong_for": [
+        "Word list (protected or not)"
+      ]
+    },
+    {
+      "id": "t092",
+      "reason": "High debt compared to income, and the applicant is not married",
+      "wrong_for": [
+        "Small model before training"
+      ]
+    }
+  ]
+}

@@ -164,3 +164,47 @@ Traces leave the computer, so private data is removed first:
   only the first answer. Nobody is told that someone else has the case open.
 
 This is a portfolio project, not legal advice or a compliance tool.
+
+## Do the citations support the claims? (week 3)
+
+Week 2 checks in code that each citation points to a passage that exists.
+That does not show the passage says what the review claims. This check does.
+
+How it works (`citation_check.py`, `reports/lending_citation_check.json`):
+
+1. The agent reviewed 6 cases: the example loan and the 5 planted mistakes.
+2. Each review was split into sentences. A sentence with a citation is a claim.
+3. A judge model read each claim next to the passages it cites and answered
+   supported, partly or not supported. The judge is Claude Sonnet 5.5, a
+   different and stronger model than the one that wrote the reviews.
+4. The judge itself was tested first on 14 claims with a known answer
+   (`evals/lending/judge_calibration.jsonl`). It got 14 of 14.
+
+Result on 2026-12-21, one run:
+
+| Sentences with a citation | Supported | Partly | Not supported |
+|---|---|---|---|
+| 32 | 18 | 10 | 4 |
+
+Another 14 sentences had no citation and were not judged.
+
+What the 14 that are not fully supported look like:
+
+- Most mix a rule with a statement about the case or advice to the reviewer,
+  and put a citation on the whole sentence. Example: "The reviewer should
+  confirm ... that it was sent within 30 days [4]". The passage has the 30
+  days, not the advice.
+- Some cite the wrong passage. One review said a factor "falls under a
+  prohibited basis [16]". Passage 16 forbids using a prohibited basis, but
+  the list of them is in passage 21.
+- One overstated a rule: it said reasons must include "the factor that fell
+  furthest below the comparison average". The passage gives that as one
+  acceptable method, not a requirement.
+
+So the week 2 code check passed all 6 reviews, and this check still found
+that 14 of 32 cited sentences claim more than their passage says. The agent
+has not been changed because of it yet.
+
+Limits: 6 reviews, 5 of them planted cases, so this is not what a normal day
+of loans looks like. One judge and one run. The 14 examples for the judge
+are few and clear cut, so 14 of 14 does not prove it is right on hard cases.

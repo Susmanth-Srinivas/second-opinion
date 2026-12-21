@@ -59,3 +59,17 @@ def score_with_details(test_set: list[dict], predicted: list[str], labels: list[
         if a != b
     ]
     return result
+
+
+def likely_range(right: int, total: int) -> tuple[float, float]:
+    """The range the true accuracy probably lies in (95% Wilson interval).
+
+    A score on a small test set is only an estimate. With 91 reasons, 86 right
+    could come from a model whose true accuracy is anywhere in this range.
+    """
+    z = 1.96
+    share = right / total
+    middle = share + z * z / (2 * total)
+    spread = z * ((share * (1 - share) + z * z / (4 * total)) / total) ** 0.5
+    bottom = 1 + z * z / total
+    return round((middle - spread) / bottom, 4), round((middle + spread) / bottom, 4)

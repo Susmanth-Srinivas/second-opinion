@@ -211,6 +211,45 @@ Things to know about this result:
 - The trained adapters are a 29 MB file. They are kept outside Git, in
   `models/lending_reason_adapter/` and in the Kaggle notebook's output.
 
+## All four side by side
+
+From `reason_comparison.py` (`reports/lending_reason_comparison.json`). It
+runs no model. It reads the saved results above.
+
+| | Right | Likely range | Tricky | Protected caught | Flags that were right |
+|---|---|---|---|---|---|
+| Word list (protected or not) | 82 of 91 (90.1%) | 82% to 95% | 17 of 23 | 73% | 96% |
+| Claude Haiku 5.5 | 91 of 91 (100%) | 96% to 100% | 23 of 23 | 100% | 100% |
+| Small model before training | 56 of 91 (61.5%) | 51% to 71% | 12 of 23 | 93% | 49% |
+| Small model after QLoRA | 86 of 91 (94.5%) | 88% to 98% | 19 of 23 | 100% | 88% |
+
+How to read it:
+
+- "Likely range" is a 95% confidence interval. 91 reasons is a small test, so
+  each score is an estimate. The fine tuned model's true accuracy is probably
+  between 88% and 98%.
+- "Protected caught" is recall, "Flags that were right" is precision.
+- The word list is scored on protected or not, a simpler job than the three
+  labels the others do. So its 90.1% is not the same kind of number.
+
+Where each one fails:
+
+- Word list: it only knows the words on the list. It missed 8 of 30 protected
+  reasons that use other words ("over 62", "maternity leave", "born in
+  another country"). It rarely flags by mistake (1 time).
+- Small model before training: it says protected for almost anything.
+- Small model after QLoRA: it catches every protected reason, but 4 of its
+  34 flags are false alarms on words like "age of the account" and "senior
+  loan". For a guardrail that is the safer side to fail on: a false alarm
+  costs a person a look, a miss lets a protected reason through.
+- Claude: no mistake on this test, which Claude helped write. The fine tuned
+  model and Claude differ on 5 reasons, and the ranges overlap, so this test
+  cannot say how big the real gap is.
+
+What the comparison is really about: the fine tuned model beats the word
+list at catching protected reasons (30 of 30 against 22 of 30), and it runs
+without an API call. Claude is still more accurate here.
+
 ## Limits
 
 - The training data has the same weakness as the test set: Claude wrote both.
