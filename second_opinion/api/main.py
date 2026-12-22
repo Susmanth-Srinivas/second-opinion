@@ -59,13 +59,21 @@ async def lifespan(app: FastAPI):
     # The healthcare model is optional. Without its file, lending still works
     # and the healthcare endpoint answers that its model is not loaded.
     app.state.healthcare_scorer = None
+    if not healthcare_scorer.MODEL_PATH.exists():
+        try:
+            storage.download_file(healthcare_scorer.MODEL_S3_KEY, healthcare_scorer.MODEL_PATH)
+        except Exception as error:   # no file in S3, or no S3 at all
+            print(f"Healthcare model not loaded: {error}")
     if healthcare_scorer.MODEL_PATH.exists():
         app.state.healthcare_scorer = healthcare_scorer.load_scorer()
 
     audit.create_decisions_table(app.state.database_url)
 
-    with reviews.open_review_graph(app.state.database_url, app.state.scorer) as review_graph:
-        app.state.review_graph = review_graph
+    with reviews.open_review_graphs(
+        app.state.database_url, app.state.scorer, app.state.healthcare_scorer
+    ) as graphs:
+        app.state.review_graph = graphs["lending"]
+        app.state.healthcare_review_graph = graphs["healthcare"]
         yield
 
 

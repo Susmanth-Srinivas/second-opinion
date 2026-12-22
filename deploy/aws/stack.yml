@@ -24,6 +24,9 @@ Parameters:
   ModelKey:
     Type: String
     Default: lending/models/lending_xgboost.joblib
+  HealthcareModelKey:
+    Type: String
+    Default: healthcare/models/healthcare_xgboost.joblib
   ImageTag:
     Type: String
     Default: live
@@ -209,7 +212,7 @@ Resources:
                 Action: secretsmanager:GetSecretValue
                 Resource: !GetAtt Database.MasterUserSecret.SecretArn
 
-  # Used by the running API. It may read one file: the trained model.
+  # Used by the running API. It may read the trained models and nothing else.
   ApiRole:
     Type: AWS::IAM::Role
     Properties:
@@ -227,7 +230,9 @@ Resources:
             Statement:
               - Effect: Allow
                 Action: s3:GetObject
-                Resource: !Sub arn:aws:s3:::${ModelBucket}/${ModelKey}
+                Resource:
+                  - !Sub arn:aws:s3:::${ModelBucket}/${ModelKey}
+                  - !Sub arn:aws:s3:::${ModelBucket}/${HealthcareModelKey}
 
   # ---- The API container ----
   Cluster:

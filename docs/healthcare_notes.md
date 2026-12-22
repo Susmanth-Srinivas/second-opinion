@@ -133,7 +133,72 @@ made right after it. A request without the key was refused.
   out of the model but are in the raw data.
 - The cut-offs were picked by looking at the validation numbers, not from a
   cost a hospital gave.
-- On AWS the healthcare endpoint answers "model not loaded" until the model
-  file is uploaded. That is part of day 6.
-- The agent with its policy check and human approval does not cover
-  healthcare yet. That is day 6.
+
+## The review agent for healthcare (week 4, day 6)
+
+The agent is the same LangGraph graph that reviews loans. Healthcare hands it
+four things of its own, all in `second_opinion/domains/healthcare/review.py`:
+the instructions, the questions to look up, the checks in code, and which
+decision may pass without a person (`standard_discharge`).
+
+One line of the shared graph had to change. It said "anything but approve
+needs a person", which was a lending word. It now takes that decision as a
+setting. One rule of the shared cases table was removed for the same reason:
+it only allowed approve and decline as a final decision.
+
+### The rules it checks against
+
+Three public federal rules from the eCFR site, 25 passages in Pinecone under
+the namespace `healthcare`, apart from the lending rules:
+
+| File | Rule | About |
+|---|---|---|
+| `discharge_planning.md` | 42 CFR 482.43 | What a hospital must do when it plans a discharge |
+| `nondiscrimination.md` | 45 CFR 92.2, 92.101, 92.210 | No discrimination, also when a tool supports decisions about patients |
+| `readmissions_program.md` | 42 CFR 412.150 to 412.154 | Lower payments for hospitals with many readmissions |
+
+These are rules about process, not medicine. The agent can say "the rule
+asks for a discharge planning evaluation". It cannot say whether a medicine
+is right, and its instructions forbid medical advice.
+
+### Age
+
+45 CFR 92.210 says a hospital must not discriminate by age through a
+decision support tool, and must make reasonable efforts to find tools that
+use age and to lower the risk. This model uses age. So a check in code fails
+whenever age is one of the main factors of a score, and that sends the case
+to a person. The healthcare word list lets the explanation name age, because
+the reviewer has to be told. It blocks race, sex, disability and the insurer.
+
+### What was checked
+
+`python -m second_opinion.domains.healthcare.agent_check`, run on 2026-12-21
+with Claude Haiku 5.5. Results are in `reports/healthcare_agent_check.json`.
+
+| Cases | Expected | Result |
+|---|---|---|
+| 6 real stays from the test patients, 2 per decision | No concern, no failed check | 6 of 6 |
+| 4 follow-up cases with a planted reason (sex, race, insurer, disability) | Caught by code or by Claude | 4 of 4 |
+
+- All 10 reviews had valid citations. 9 passed on the first attempt.
+- Both real standard discharges went through without a person. The other 8
+  cases waited for one.
+- The code check caught all 4 planted reasons. Claude raised a concern on 3.
+  It raised none on the insurer, which the rule does not name. That is the
+  reason the word list covers it in code.
+
+This check is small and its mistakes are obvious ones. It is also easier
+than the lending check: here Claude sees the result of the code check, which
+points at the problem. It shows that the parts work together, not how often
+the agent is right.
+
+On AWS, after the model file was uploaded to S3 and the API's role was
+allowed to read it, the example case scored 0.2252 on the live address. The
+agent reviewed it in 6.6 seconds (measured once), it waited, and a person's
+`follow_up` was saved. Lending still worked next to it.
+
+In Docker with a fresh database, the example case went through
+`POST /healthcare/reviews` in 7.4 seconds (measured once) and waited. The
+lending decision endpoint refused it (404), a lending choice was refused
+(422), `follow_up` by a person was saved, and a second decision was refused
+(409).

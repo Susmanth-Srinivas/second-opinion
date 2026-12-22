@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS case_reviews (
     review          jsonb NOT NULL,
     human_reasons   jsonb NOT NULL,
     status          text NOT NULL CHECK (status IN ('waiting', 'decided')),
-    final_decision  text CHECK (final_decision IN ('approve', 'decline')),
+    final_decision  text,
     decided_by      text CHECK (decided_by IN ('model', 'person')),
     reviewer        text,
     note            text,
@@ -50,6 +50,14 @@ WHERE case_id = %(case_id)s AND status = 'waiting'
 """
 
 
+# The first version only allowed the lending decisions here. Each domain now
+# checks its own choices in the API, so the old rule is removed from a table
+# that was created before.
+DROP_OLD_RULE_SQL = (
+    "ALTER TABLE case_reviews DROP CONSTRAINT IF EXISTS case_reviews_final_decision_check"
+)
+
+
 class CaseNotWaiting(Exception):
     """The case does not exist or was already decided."""
 
@@ -57,6 +65,7 @@ class CaseNotWaiting(Exception):
 def create_table(database_url: str) -> None:
     with psycopg.connect(database_url) as conn:
         conn.execute(CREATE_TABLE_SQL)
+        conn.execute(DROP_OLD_RULE_SQL)
 
 
 def save_case(database_url: str, domain: str, model_version: str, state: dict) -> None:
@@ -100,6 +109,6 @@ def list_waiting(database_url: str) -> list[dict]:
     """Return the cases that wait for a person, oldest first."""
     with psycopg.connect(database_url, row_factory=dict_row) as conn:
         return conn.execute(
-            "SELECT case_id, created_at, score, model_decision, human_reasons "
+            "SELECT case_id, domain, created_at, score, model_decision, human_reasons "
             "FROM case_reviews WHERE status = 'waiting' ORDER BY created_at"
         ).fetchall()

@@ -169,3 +169,74 @@ def test_endpoint_says_so_when_the_model_is_missing(logged):
 def test_endpoint_needs_the_key(monkeypatch):
     monkeypatch.setenv("API_KEY", "the-right-key")
     assert TestClient(app).post("/healthcare/score", json=EXAMPLE).status_code == 401
+
+
+# ---------------------------------------------------------------------------
+# The review agent for healthcare
+# ---------------------------------------------------------------------------
+
+from second_opinion.agent.graph import build_graph  # noqa: E402
+from second_opinion.domains.healthcare import protected_terms, review  # noqa: E402
+from tests.test_agent import GOOD, PASSAGES, FakeModel  # noqa: E402
+
+STAYS_REASON = {
+    "feature": "inpatient_stays_last_year",
+    "reason": "Hospital stays in the last year is higher than typical",
+}
+AGE_REASON = {"feature": "age_group_middle", "reason": "Age is higher than typical"}
+
+
+def failed_checks(decision, reasons):
+    return [check["name"] for check in review.run_checks(decision, reasons) if not check["passed"]]
+
+
+def test_checks_pass_for_an_ordinary_case():
+    assert failed_checks("follow_up", [STAYS_REASON]) == []
+    assert failed_checks("standard_discharge", []) == []
+
+
+def test_age_as_a_main_factor_fails_a_check():
+    assert failed_checks("review", [STAYS_REASON, AGE_REASON]) == ["Age is not one of the main factors"]
+
+
+def test_a_reason_the_model_did_not_score_fails_a_check():
+    made_up = {"feature": "race", "reason": "Race"}
+    assert failed_checks("review", [made_up]) == [
+        "Every reason is a factor the model really scored",
+        "No reason names a protected characteristic",
+    ]
+
+
+def test_every_decision_has_questions_to_look_up():
+    assert set(review.RULE_QUESTIONS) == {decision.STANDARD, decision.REVIEW, decision.FOLLOW_UP}
+
+
+def test_healthcare_word_list_allows_age_but_not_sex_or_insurer():
+    assert protected_terms.find_protected_terms("Age is higher than typical") == []
+    assert protected_terms.find_protected_terms("She is a female patient on Medicaid") == [
+        "sex", "insurance or income",
+    ]
+
+
+def run_graph(model_decision):
+    graph = build_graph(
+        model=FakeModel(GOOD),
+        instructions="Review the case.",
+        score_case=lambda application: {"score": 0.1, "decision": model_decision, "reasons": [STAYS_REASON]},
+        find_rules=lambda decision, reasons: PASSAGES,
+        run_checks=review.run_checks,
+        find_protected_terms=protected_terms.find_protected_terms,
+        routine_decision=decision.STANDARD,
+    )
+    return graph.invoke({"application": EXAMPLE})
+
+
+def test_only_a_standard_discharge_goes_through_without_a_person():
+    assert run_graph("standard_discharge")["needs_human"] is False
+    assert run_graph("review")["needs_human"] is True
+    assert run_graph("follow_up")["human_reasons"] == ["The decision is follow_up"]
+
+
+def test_review_endpoint_says_so_without_the_agent():
+    app.state.healthcare_review_graph = None
+    assert TestClient(app).post("/healthcare/reviews", json=EXAMPLE).status_code == 503

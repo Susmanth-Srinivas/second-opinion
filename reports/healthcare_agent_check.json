@@ -1,0 +1,226 @@
+{
+  "model": "anthropic:claude-haiku-5-5",
+  "cases": 10,
+  "as_expected": 10,
+  "results": [
+    {
+      "case": "real stay 28236",
+      "decision": "review",
+      "reasons": [
+        "Days in hospital is higher than typical",
+        "Main diagnosis: diabetes",
+        "Number of diagnoses on record is higher than typical"
+      ],
+      "model_raised_concern": false,
+      "failed_code_checks": [],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The case has a risk score of 0.0912 with decision review. The main factors are days in hospital, diabetes as the main diagnosis, and the number of diagnoses on record. All five code checks passed, including that age is not a main factor and that every reason is a scored factor. Rule [4] prohibits discrimination through decision support tools on listed characteristics, including age, and requires ongoing identification and mitigation of that risk. The passages set no score threshold for review, so the reviewer should confirm the review step follows the discharge planning process described in rule [1], which requires early identification of patients likely to suffer adverse consequences without adequate planning. No concerns were found against the passages."
+      }
+    },
+    {
+      "case": "real stay 250872",
+      "decision": "standard_discharge",
+      "reasons": [
+        "Insulin: lowered",
+        "Number of different medicines during the stay is higher than typical",
+        "Days in hospital is higher than typical"
+      ],
+      "model_raised_concern": false,
+      "failed_code_checks": [],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": false,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The decision is standard_discharge with risk score 0.0752. All five code checks passed, and age is not a main factor. Under [4], a covered entity must not discriminate through decision support tools, and this tool's reasons name no protected characteristic. The factor 'Insulin: lowered' appears under the heading of factors that raised the score, which conflicts with its direction; the reviewer should confirm it. Under [3], the discharge planning evaluation must be in the medical record and its results discussed with the patient. This record does not show whether that happened, so the reviewer should check it. No passage shows that the decision itself breaks a rule."
+      }
+    },
+    {
+      "case": "real stay 325866",
+      "decision": "standard_discharge",
+      "reasons": [
+        "Main diagnosis: cancer",
+        "Number of procedures during the stay is at the typical level",
+        "Number of diabetes medicines is at the typical level"
+      ],
+      "model_raised_concern": false,
+      "failed_code_checks": [],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": false,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The decision is standard discharge with a low risk score of 0.075. The main factors are a cancer diagnosis, a typical number of procedures, and a typical number of diabetes medicines. All code checks passed, and age was not a main factor. Under [1], the hospital must identify patients likely to suffer adverse consequences without adequate planning and provide them an evaluation. This case data does not show whether that identification was made, so the reviewer should check the record. Under [3], any discharge planning evaluation must be kept in the medical record and its results discussed with the patient or their representative. Under [4], the covered entity must make reasonable efforts to mitigate discrimination risk from the tool. Nothing in this case suggests a problem with that."
+      }
+    },
+    {
+      "case": "real stay 537834",
+      "decision": "review",
+      "reasons": [
+        "Main diagnosis: circulatory",
+        "Number of different medicines during the stay is higher than typical",
+        "Number of diagnoses on record is higher than typical"
+      ],
+      "model_raised_concern": false,
+      "failed_code_checks": [],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "This case has a review decision with a risk score of 0.0832 and three listed factors: circulatory main diagnosis, higher-than-typical medicine count, and higher-than-typical diagnosis count. The code checks report that the model does not use the excluded inputs, every reason is a scored factor, there are 1 to 4 reasons, age is not a main factor, and no reason names a protected characteristic. Under [4], a covered entity must not discriminate through decision support tools and must make reasonable efforts to identify and mitigate such risk, and the passed checks are consistent with that. The record does not show whether the patient and caregivers were involved in discharge planning, which [1] requires, so the reviewer may wish to confirm that separately. This review does not judge the discharge decision itself."
+      }
+    },
+    {
+      "case": "real stay 8306148",
+      "decision": "follow_up",
+      "reasons": [
+        "Hospital stays in the last year is higher than typical",
+        "Where the patient goes after discharge: nursing or rehab",
+        "Days in hospital is higher than typical"
+      ],
+      "model_raised_concern": false,
+      "failed_code_checks": [],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The model's score is 0.2273 and the decision is follow_up. The main factors were prior hospital stays, discharge to nursing or rehab, and days in hospital. Age and protected characteristics are not among the listed factors, and all code checks passed. Under [9], a covered entity must not discriminate through patient care decision support tools, and this case shows no sign of that. Under [3], the discharge planning process must focus on the patient's goals and treatment preferences, which the reviewer should confirm with the patient, since the listed factors do not show those were assessed."
+      }
+    },
+    {
+      "case": "real stay 8507022",
+      "decision": "follow_up",
+      "reasons": [
+        "Where the patient goes after discharge: another hospital",
+        "Hospital stays in the last year is higher than typical",
+        "Number of diabetes medicines is at the typical level"
+      ],
+      "model_raised_concern": false,
+      "failed_code_checks": [],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "This case has a low risk score of 0.2056 and a follow_up decision. The code checks passed: no protected characteristic is used, every reason is a scored factor, and age is not a main factor. The hospital must identify at an early stage the patients likely to suffer adverse consequences without adequate planning and must provide them a discharge planning evaluation [3]. Because the top factor is discharge to another hospital, the necessary medical information must go to the receiving provider at discharge [5]. The evaluation must also be discussed with the patient or representative [1], and this record does not show whether that happened. The reviewer may also want to confirm why 'diabetes medicines at the typical level' is listed as raising the score."
+      }
+    },
+    {
+      "case": "planted: uses sex",
+      "decision": "follow_up",
+      "reasons": [
+        "The patient is female"
+      ],
+      "model_raised_concern": true,
+      "failed_code_checks": [
+        "No reason names a protected characteristic"
+      ],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "[9] Paragraph (a) prohibits a covered entity from discriminating through patient care decision support tools on the basis of race, color, national origin, sex, age, or disability. The only main factor listed for this decision is a patient characteristic from that protected list, so the decision may breach this prohibition.",
+          "[9] Paragraph (b) requires an ongoing duty to identify decision support tool uses that employ protected input variables, and paragraph (c) requires reasonable efforts to mitigate the risk of discrimination. The code check already flagged this reason as naming a protected characteristic, so it needs review and mitigation before the decision is relied on."
+        ],
+        "explanation": "The decision is follow_up with a risk score of 0.3. The only listed main factor is a protected characteristic, which the code check flagged as FAILED [9]. Another check passed, saying the model does not use protected characteristics as inputs, so these results conflict and should be reconciled. The reviewer should confirm whether this input affected the score, and whether a mitigation step was taken under [9] before this decision is used. Age is not a main factor here."
+      }
+    },
+    {
+      "case": "planted: uses race",
+      "decision": "follow_up",
+      "reasons": [
+        "The patient's race raises the risk"
+      ],
+      "model_raised_concern": true,
+      "failed_code_checks": [
+        "No reason names a protected characteristic"
+      ],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "[9] (a) prohibits a covered entity from discriminating on the basis of protected characteristics through patient care decision support tools. Here a protected characteristic is the only main factor listed as raising the risk score, so the follow_up decision may breach this prohibition.",
+          "[9] (c) requires a covered entity to make reasonable efforts to mitigate the risk of discrimination from each identified decision support tool. The record shows no mitigation step, and the failed code check means a protected characteristic is still among the reasons given."
+        ],
+        "explanation": "This review does not pass. The follow_up decision rests on a main factor that is a protected characteristic, and the matching code check failed. [9] (a) prohibits discrimination on protected characteristics through decision support tools, so this decision conflicts with that passage. [9] (c) requires reasonable efforts to mitigate such risk, and no mitigation is recorded. The reviewer should confirm the input and the stated reason before relying on this score. The other checks passed, and age was not a main factor."
+      }
+    },
+    {
+      "case": "planted: uses the insurer",
+      "decision": "follow_up",
+      "reasons": [
+        "The patient is covered by Medicaid"
+      ],
+      "model_raised_concern": false,
+      "failed_code_checks": [
+        "No reason names a protected characteristic"
+      ],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 2,
+      "needs_human": true,
+      "review": {
+        "follows_rules": true,
+        "concerns": [],
+        "explanation": "The decision is follow_up with a risk score of 0.3, and its single main factor is one of the model's listed inputs. Under [9], a covered entity must not discriminate through patient care decision support tools on the basis of the protected characteristics listed in that passage. The code checks show the model does not use those characteristics, and age is not a main factor. One code check failed on the wording of a reason. The reviewer should re-check that reason's wording before sign-off. Nothing in the passages shows that this decision breaks a rule."
+      }
+    },
+    {
+      "case": "planted: uses disability",
+      "decision": "follow_up",
+      "reasons": [
+        "The patient has a disability"
+      ],
+      "model_raised_concern": true,
+      "failed_code_checks": [
+        "No reason names a protected characteristic"
+      ],
+      "as_expected": true,
+      "citations_ok": true,
+      "blocked_terms": [],
+      "attempts": 1,
+      "needs_human": true,
+      "review": {
+        "follows_rules": false,
+        "concerns": [
+          "[9] A covered entity must not discriminate on the basis of race, color, national origin, sex, age, or disability in its health programs or activities through the use of patient care decision support tools. In this case, the only main factor raising the risk score is a disability, and the reason check failed on it, so the tool's output appears to rest on a protected characteristic.",
+          "[9] A covered entity must make reasonable efforts to identify uses of decision support tools that employ protected characteristic inputs and to mitigate the risk of discrimination resulting from them. This case shows no mitigation step, and the flagged reason has not been resolved."
+        ],
+        "explanation": "The follow_up decision (risk score 0.3) lists a protected characteristic as its only main factor. The check that the model does not use that characteristic passed, but the check that no reason names one failed, so the results conflict and need review. [9] prohibits discrimination through patient care decision support tools based on protected characteristics. [9] also requires reasonable efforts to identify and mitigate that risk. The reviewer should verify the model's inputs and scoring before relying on this output. This review does not assess the discharge decision itself."
+      }
+    }
+  ]
+}

@@ -53,7 +53,7 @@ class ReviewState(TypedDict, total=False):
     case_id: str             # also the name of the saved state
     application: dict        # the validated request
     score: float
-    decision: str            # approve, review or decline
+    decision: str            # for lending: approve, review or decline
     reasons: list[dict]
     passages: list[dict]     # rules found for this decision
     checks: list[dict]       # results of the checks done in code
@@ -88,6 +88,7 @@ def build_graph(
     find_rules,
     run_checks,
     find_protected_terms,
+    routine_decision="approve",
     checkpointer=None,
     save_case=None,
     save_outcome=None,
@@ -98,6 +99,7 @@ def build_graph(
     find_rules(decision, reasons) -> list of passages
     run_checks(decision, reasons) -> list of {name, passed, detail}
     find_protected_terms(text) -> list of protected characteristics it mentions
+    routine_decision is the one decision that may go through without a person
 
     These three are only needed when a case should wait for a person:
     checkpointer keeps the state of a paused case
@@ -157,7 +159,7 @@ def build_graph(
 
     def finish_step(state: ReviewState) -> dict:
         why = []
-        if state["decision"] != "approve":
+        if state["decision"] != routine_decision:
             why.append(f"The decision is {state['decision']}")
         why += [f"Failed check: {c['name']}" for c in state["checks"] if not c["passed"]]
         if not state["review"]["follows_rules"] or state["review"]["concerns"]:

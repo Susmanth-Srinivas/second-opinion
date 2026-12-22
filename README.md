@@ -6,21 +6,63 @@ A decision review system. A model scores a case and explains the score, an
 agent checks the decision against policy documents, and a person approves the
 risky ones.
 
-One codebase, many domains. Each domain is a plug in folder with its own data
-loader, feature list and policy documents. Lending is the first domain.
+One codebase, many domains. Each domain is a plug in folder with its own
+data, feature list, decision rule and policy documents. There are two:
+
+| Domain | The question | The rules the agent checks |
+|---|---|---|
+| Lending | Will this loan default? | Regulation B (equal credit opportunity) |
+| Healthcare | Will this patient be back in hospital within 30 days? | Federal rules on discharge planning and nondiscrimination |
+
+The healthcare domain is a demo of the design on public, de-identified data.
+It is not a medical tool.
 
 ## Status
 
-**Weeks 1 and 2 of 4 are done.** What exists today is the scoring service and
-the review agent: it checks each decision against Regulation B, and a person
-decides the risky cases.
+**All 4 weeks are done.**
 
 | Week | Part | Status |
 |---|---|---|
 | 1 | Data, SQL, features, risk model, SHAP reasons, API, audit trail | Done |
 | 2 | Vector database, RAG, LangGraph agent with human approval, MCP tool, guardrails, tracing | Done |
 | 3 | QLoRA fine tuning, evaluation | Done |
-| 4 | Docker, cloud deployment, CI/CD, healthcare domain | In progress: runs in Docker, checked by CI, deployed to AWS behind HTTPS and a key, with automatic deploys. Healthcare scores a case |
+| 4 | Docker, CI/CD, AWS deployment, healthcare domain | Done |
+
+## How it is built
+
+```mermaid
+flowchart TB
+    U[Caller with an API key] -->|HTTPS| CF[CloudFront]
+    CF --> LB[Load balancer]
+    LB --> API[FastAPI in a container on ECS Fargate]
+
+    subgraph shared["Shared by every domain"]
+        API --> KEY[Key check and request limit]
+        KEY --> SC[Scorer: XGBoost and SHAP reasons]
+        KEY --> AG[Review agent: LangGraph]
+    end
+
+    subgraph domains["One folder per domain"]
+        L[Lending: features, decision rule, checks, Regulation B]
+        H[Healthcare: features, decision rule, checks, hospital rules]
+    end
+
+    SC -.uses.-> L
+    SC -.uses.-> H
+    AG -.uses.-> L
+    AG -.uses.-> H
+
+    AG --> PC[(Pinecone: one namespace of rules per domain)]
+    AG --> CL[Claude]
+    SC --> DB[(PostgreSQL on RDS: decisions, cases, paused reviews)]
+    AG --> DB
+    API --> S3[(S3: trained models)]
+
+    GH[GitHub Actions: style, tests, Docker build] -->|deploys on a push to main| API
+```
+
+The shared part is written once. A new domain adds a folder
+and two small files for its API endpoints and tests.
 
 ## How a loan is reviewed
 
@@ -41,6 +83,9 @@ flowchart LR
 A person is needed for every review or decline, and for any case where a
 check fails or Claude raises a concern. The agent never changes the score or
 the decision.
+
+A hospital discharge goes through the same graph. Only a clean
+`standard_discharge` passes without a person.
 
 ## How a loan is scored
 
@@ -78,7 +123,7 @@ and impact. They are left out here to keep the example short.
 
 Every number below was measured in a real run. Nothing is estimated. The data
 and model numbers are from 2026-12-13, the agent numbers from 2026-12-16,
-and the week 3 numbers from 2026-12-21.
+and the week 3 and week 4 numbers from 2026-12-21.
 
 ### Policy search and review agent
 
@@ -136,6 +181,69 @@ cases.
 Sources: [docs/lending_finetuning_notes.md](docs/lending_finetuning_notes.md)
 and [docs/lending_agent_notes.md](docs/lending_agent_notes.md).
 
+### Second domain: healthcare (week 4)
+
+Hospital stays of patients with diabetes, from a public de-identified
+dataset. The model predicts a return to hospital within 30 days.
+
+| | Number |
+|---|---|
+| Hospital stays used | 99,343 (2,423 that ended in death or hospice were left out) |
+| Returned within 30 days | 11.4% |
+| Features | 20. Race, gender and the insurer are left out |
+
+Split by patient, so nobody is in both training and the test.
+
+| AUC | Validation | Test |
+|---|---|---|
+| Logistic regression baseline | 0.6631 | 0.6523 |
+| XGBoost | 0.6793 | 0.6583 |
+
+That is a modest score, lower than lending. A return to hospital depends on
+things the data does not hold, such as help at home. The model is still
+useful for sorting. On the test patients:
+
+| Decision | Share of stays | Returned within 30 days |
+|---|---|---|
+| standard discharge | 35.7% | 6.1% |
+| review by a person | 56.4% | 12.1% |
+| follow-up | 8.0% | 26.7% |
+
+The review agent for healthcare:
+
+| Check | Result |
+|---|---|
+| Real stays where neither code nor Claude raised a problem | 6 of 6 |
+| Follow-up cases with a planted reason (sex, race, insurer, disability) that were caught | 4 of 4 |
+| Of those 4, caught by the check in code | 4 |
+| Of those 4, where Claude also raised a concern | 3 (not the insurer) |
+
+This check is small, and Claude could see the result of the code check.
+
+What was reused unchanged: model training, scoring with SHAP reasons, the
+audit table, the key check, Docker and CI. One line of the shared agent
+graph changed, and one rule of the shared cases table was removed, because
+both had lending words in them. Source:
+[docs/healthcare_notes.md](docs/healthcare_notes.md).
+
+### Deployment (week 4)
+
+| Check on the live AWS address | Result |
+|---|---|
+| Request without the API key | Refused (401) |
+| Lending example with the key | 0.554, decline, same as on a laptop |
+| Lending review by the agent | Worked, case waited for a person |
+| Healthcare example with the key | 0.2252, follow-up |
+| Healthcare review by the agent | 6.6 seconds, measured once. Waited, then a person's choice was saved |
+| 27 requests in under a minute | 20 let in, 7 refused (429) |
+| A push to main | Deployed by GitHub Actions in 4 minutes 7 seconds |
+
+The setup is one CloudFormation file: ECS Fargate, RDS PostgreSQL, a load
+balancer, CloudFront for HTTPS, and secrets in Parameter Store and Secrets
+Manager. It costs about $50 a month, so it is deleted when not in use and
+recreated with one command. Source:
+[docs/deployment_notes.md](docs/deployment_notes.md).
+
 ### Data
 
 | | Rows | Columns |
@@ -175,8 +283,8 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-At the end of week 3, 140 tests pass and 16 are skipped when PostgreSQL is
-not running. At the end of week 2, with the database running, 118 tests
+At the end of week 4, 182 tests pass and 16 are skipped when PostgreSQL is
+not running. At the end of week 3 it was 140 and 16. At the end of week 2, with the database running, 118 tests
 passed and covered 70% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
@@ -369,10 +477,13 @@ parts, the cost and how GitHub signs in to AWS without a stored password.
 python -m second_opinion.domains.healthcare.download       # public, de-identified data from UCI
 python -m second_opinion.domains.healthcare.train_models
 python -m second_opinion.domains.healthcare.scorer examples/healthcare_discharge.json
+python -m second_opinion.domains.healthcare.fetch_policies # public rules from the eCFR site
+python -m second_opinion.domains.healthcare.index_policies # into Pinecone, namespace healthcare
+python -m second_opinion.domains.healthcare.review examples/healthcare_discharge.json
 ```
 
-With the API running, send the same example to `/healthcare/score`. The
-numbers and the limits are in [docs/healthcare_notes.md](docs/healthcare_notes.md).
+With the API running, send the same example to `/healthcare/score` or to
+`/healthcare/reviews`. The numbers and the limits are in [docs/healthcare_notes.md](docs/healthcare_notes.md).
 This is a demo, not a medical tool.
 
 ### 15. Run the tests
@@ -395,7 +506,7 @@ second_opinion/
     main.py       FastAPI app with the /score endpoint
     audit.py      writes every decision to PostgreSQL
     reviews.py    endpoints to review a case and to decide it
-    healthcare.py the endpoint that scores a hospital discharge
+    healthcare.py the endpoints that score and review a hospital discharge
     access.py     the API key check and the request limit
     mcp_server.py offers the risk model as a tool for AI apps
   model/          shared by every domain
@@ -419,7 +530,8 @@ second_opinion/
   data_loading/
     storage.py    upload to and download from S3
   domains/
-    healthcare/   the second domain: hospital readmission (cleaning, features, decision, reasons)
+    healthcare/   the second domain: hospital readmission (cleaning, features, decision,
+                  reasons, its rules, and its part of the review agent)
     lending/
       download.py          downloads the raw file from Kaggle
       load_to_postgres.py  copies the raw file into PostgreSQL
@@ -481,6 +593,10 @@ data/, models/    local data and model files, ignored by Git
 | A graph with steps, not one big prompt | Each step can be tested alone, and the language model is used only where judgment is needed. |
 | Guardrails in code | A prompt is a request. Code is a rule. |
 | Private data is hidden in traces | Traces leave the computer. |
+| Each domain has its own list of protected characteristics | Age is protected in lending. In medicine it is a clinical fact, so the model may use it, and a person looks when it drives a score. |
+| Healthcare is split by patient, not by time | The data has no dates, and one patient has several stays. |
+| The cloud setup is one file | It can be reviewed, deleted to save money, and recreated with one command. |
+| GitHub signs in to AWS without a stored password | OpenID Connect gives rights for one hour to one branch of one repository. |
 
 The details are in the notes on the [data](docs/lending_data_notes.md), the
 [model](docs/lending_model_notes.md), the [policy search](docs/lending_rag_notes.md)
@@ -491,7 +607,13 @@ and the [agent](docs/lending_agent_notes.md).
 - 60 month loans and joint applications are not covered.
 - No tuning of the XGBoost settings.
 - Only a first look at how well scores match real default rates.
-- No fairness checks yet.
+- No fairness checks yet, in either domain.
+- The healthcare data is from 1999 to 2008 and only covers patients with
+  diabetes. More than half of its stays land in review, too many for a real
+  hospital. Its rules are about process, not medicine.
+- The request limit is counted in memory, per container.
+- The public address uses plain HTTP between CloudFront and the load
+  balancer, inside AWS.
 - The checks of the agent are small and use obvious mistakes.
 - Claude wrote most of the week 3 test set and all of the training data, and
   no real decline notices were used.
