@@ -7,10 +7,12 @@ Then open http://127.0.0.1:8000/docs to try it in the browser.
 """
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Optional, Union
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from second_opinion import settings
@@ -80,6 +82,16 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Second Opinion", lifespan=lifespan)
 app.include_router(reviews.router)
 app.include_router(healthcare.router)
+
+
+REVIEW_PAGE = Path(__file__).parent / "static" / "review.html"
+
+
+@app.get("/", include_in_schema=False)
+def review_page() -> FileResponse:
+    """The screen for the person who reviews cases. It holds no data itself:
+    it asks for the API key and then calls the endpoints below."""
+    return FileResponse(REVIEW_PAGE)
 
 
 @app.get("/health")

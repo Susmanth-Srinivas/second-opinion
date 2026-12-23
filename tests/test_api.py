@@ -140,3 +140,24 @@ def test_missing_required_field_is_rejected(client, logged):
     application = {k: v for k, v in VALID_APPLICATION.items() if k != "open_acc"}
     assert client.post("/score", json=application).status_code == 422
     assert logged == []
+
+
+def test_review_page_is_served_and_holds_no_key(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "Review desk" in response.text
+    # The page must work with the examples in the repo.
+    assert '"loan_amnt"' in response.text and '"days_in_hospital"' in response.text
+    # It never writes text from the API into the page as HTML.
+    assert "innerHTML" not in response.text
+
+
+def test_review_page_examples_match_the_example_files(client):
+    import json
+    from pathlib import Path
+
+    page = client.get("/").text
+    for name in ("lending_application.json", "healthcare_discharge.json"):
+        example = json.loads(Path("examples", name).read_text())
+        for field, value in example.items():
+            assert f'"{field}": {json.dumps(value)}' in page

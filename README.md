@@ -64,6 +64,19 @@ flowchart TB
 The shared part is written once. A new domain adds a folder
 and two small files for its API endpoints and tests.
 
+## The reviewer's screen
+
+![The review desk: a waiting case with its score, reasons, checks and the agent's review](docs/images/review_desk.jpg)
+
+The API serves one page at `/` for the person who decides. It lists the
+waiting cases of both domains. For a case it shows the score, what raised
+it, the checks done in code, the agent's review, and the rules the agent
+read. Clicking a citation like [3] opens that rule. The person picks a
+decision, gives a name and a reason, and the paused case finishes.
+
+The page is one HTML file with plain JavaScript and no build step. It asks
+for the API key and holds no data itself.
+
 ## How a loan is reviewed
 
 ```mermaid
@@ -226,6 +239,33 @@ graph changed, and one rule of the shared cases table was removed, because
 both had lending words in them. Source:
 [docs/healthcare_notes.md](docs/healthcare_notes.md).
 
+### Fairness check
+
+Each model was measured per group on its test set, with the same code for
+both domains. The group is never a model input here.
+
+| Healthcare, 14,851 test stays | Flagged for follow-up | Returns that were caught | False alarms |
+|---|---|---|---|
+| Caucasian patients | 7.7% | 19.6% | 6.1% |
+| African American patients | 9.9% | 16.3% | 9.2% |
+| Under 40 | 14.6% | 43.8% | 11.0% |
+| 80 and over | 7.1% | 14.4% | 6.1% |
+
+The model never sees race, and is still somewhat less accurate for African
+American patients: more false alarms and fewer returns caught. The largest
+gap is by age. It catches 43.8% of returns under 40 and 14.4% at 80 and over.
+
+| Lending, 282,787 test loans | Declined | Defaults that were caught | False alarms |
+|---|---|---|---|
+| Income under $40,000 | 11.4% | 19.6% | 9.3% |
+| Income $100,000 and over | 1.9% | 6.2% | 1.3% |
+| Largest gap between the four US regions | 0.4 points | 1.8 points | 0.3 points |
+
+The lending data holds no race, sex or age, so this is not a fair lending
+test. Nothing in the models was changed because of these numbers. They are
+reported so a reviewer knows where the model is weakest. Source:
+[docs/fairness_notes.md](docs/fairness_notes.md).
+
 ### Deployment (week 4)
 
 | Check on the live AWS address | Result |
@@ -283,8 +323,9 @@ Cut-offs were chosen on the 2014 validation loans.
 
 ### Tests
 
-At the end of week 4, 182 tests pass and 16 are skipped when PostgreSQL is
-not running. At the end of week 3 it was 140 and 16. At the end of week 2, with the database running, 118 tests
+With the database running, 204 tests pass and cover 65% of the code
+(2026-12-22). Without it, 188 pass and 16 are skipped. At the end of week 3
+it was 140 and 16. At the end of week 2, with the database running, 118 tests
 passed and covered 70% of the code. The untested part is the scripts
 that need an outside service: downloading the data and the regulation,
 loading PostgreSQL and Pinecone, and training the models. At the end of
@@ -507,6 +548,7 @@ second_opinion/
     audit.py      writes every decision to PostgreSQL
     reviews.py    endpoints to review a case and to decide it
     healthcare.py the endpoints that score and review a hospital discharge
+    static/review.html  the reviewer's screen, one page with plain JavaScript
     access.py     the API key check and the request limit
     mcp_server.py offers the risk model as a tool for AI apps
   model/          shared by every domain
@@ -593,6 +635,8 @@ data/, models/    local data and model files, ignored by Git
 | A graph with steps, not one big prompt | Each step can be tested alone, and the language model is used only where judgment is needed. |
 | Guardrails in code | A prompt is a request. Code is a rule. |
 | Private data is hidden in traces | Traces leave the computer. |
+| The reviewer's screen writes text, never HTML | A case or a review cannot inject code into the page. |
+| Fairness is measured per group, after scoring | Leaving a column out of the model does not make the result equal. |
 | Each domain has its own list of protected characteristics | Age is protected in lending. In medicine it is a clinical fact, so the model may use it, and a person looks when it drives a score. |
 | Healthcare is split by patient, not by time | The data has no dates, and one patient has several stays. |
 | The cloud setup is one file | It can be reviewed, deleted to save money, and recreated with one command. |
@@ -607,7 +651,9 @@ and the [agent](docs/lending_agent_notes.md).
 - 60 month loans and joint applications are not covered.
 - No tuning of the XGBoost settings.
 - Only a first look at how well scores match real default rates.
-- No fairness checks yet, in either domain.
+- The fairness check found gaps and nothing was done about them yet. For
+  lending it could only use region and income, because the data has no
+  protected attributes.
 - The healthcare data is from 1999 to 2008 and only covers patients with
   diabetes. More than half of its stays land in review, too many for a real
   hospital. Its rules are about process, not medicine.

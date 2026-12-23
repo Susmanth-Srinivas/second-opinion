@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Opinion: review desk</title>
+<style>
+  :root { --ink: #1f2933; --soft: #5f6c7b; --line: #d9dee5; --bg: #f5f7fa; --card: #ffffff;
+          --blue: #1d4ed8; --green: #15803d; --amber: #b45309; --red: #b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  header p { margin: 0; color: var(--soft); flex: 1; min-width: 200px; }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 20px 24px; max-width: 1280px; margin: 0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); margin: 0 0 10px; }
+  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); cursor: pointer; }
+  button:hover { border-color: var(--soft); }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  input, textarea, select { font: inherit; width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; }
+  textarea { min-height: 70px; resize: vertical; }
+  label { display: block; font-size: 13px; color: var(--soft); margin: 10px 0 3px; }
+  .queue button { display: block; width: 100%; text-align: left; margin-bottom: 8px; }
+  .queue button.selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; }
+  .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); } .info { color: var(--blue); }
+  .score { font-size: 34px; font-weight: 700; line-height: 1; }
+  .row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  ul { margin: 0; padding-left: 20px; } li { margin-bottom: 4px; }
+  .cite { color: var(--blue); cursor: pointer; font-weight: 600; }
+  .rule { border-left: 3px solid var(--line); padding: 6px 12px; margin-bottom: 8px; }
+  .rule.cited { border-left-color: var(--soft); }
+  .rule.lit { border-left-color: var(--blue); background: #eff4ff; }
+  .rule summary { font-size: 13px; color: var(--ink); }
+  .rule .text { white-space: pre-wrap; font-size: 13.5px; margin-top: 8px; }
+  .muted { color: var(--soft); } .error { color: var(--red); }
+  .hidden { display: none; }
+  details summary { cursor: pointer; color: var(--soft); }
+  pre { white-space: pre-wrap; font-size: 12.5px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Second Opinion</h1>
+  <p>Review desk. A model scored each case, an agent checked it against the rules, and you decide the risky ones.</p>
+  <span id="who" class="muted"></span>
+  <button id="sign-out" class="hidden">Forget key</button>
+</header>
+
+<main>
+  <section>
+    <div class="card" id="key-card">
+      <h2>API key</h2>
+      <p class="muted">The key is kept in this browser tab only and is sent with each request.</p>
+      <input id="key" type="password" placeholder="X-API-Key" autocomplete="off">
+      <p><button id="use-key" class="primary">Open the desk</button></p>
+      <p id="key-error" class="error"></p>
+    </div>
+
+    <div class="card hidden" id="queue-card">
+      <h2>Waiting for a person <span id="count"></span></h2>
+      <div id="queue" class="queue"></div>
+      <button id="refresh">Refresh</button>
+    </div>
+
+    <div class="card hidden" id="new-card">
+      <h2>Send an example case</h2>
+      <p class="muted">Runs the whole agent. It takes about 10 seconds and uses a little Claude credit.</p>
+      <button data-example="lending">Loan application</button>
+      <button data-example="healthcare">Hospital discharge</button>
+      <p id="new-status" class="muted"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="empty"><p class="muted">Choose a case on the left.</p></div>
+
+    <div id="case" class="hidden">
+      <div class="card">
+        <h2 id="case-title"></h2>
+        <div class="row">
+          <div><div class="score" id="score"></div><div class="muted">risk score, 0 to 1</div></div>
+          <div><div>The model says <span id="decision" class="tag"></span></div>
+               <div class="muted" id="status"></div></div>
+        </div>
+      </div>
+
+      <div class="card"><h2>Why a person is needed</h2><ul id="human-reasons"></ul></div>
+      <div class="card"><h2>What raised the score</h2><ul id="reasons"></ul></div>
+      <div class="card"><h2>Checks done in code</h2><ul id="checks"></ul></div>
+
+      <div class="card">
+        <h2>The agent's review</h2>
+        <p id="explanation"></p>
+        <div id="concerns-box" class="hidden"><strong class="bad">Concerns</strong><ul id="concerns"></ul></div>
+        <p class="muted">Click a number like [1] to open the rule it points to.</p>
+      </div>
+
+      <div class="card"><h2>The rules the agent read</h2><div id="rules"></div></div>
+
+      <div class="card">
+        <details><summary>The case as it was sent</summary><pre id="request"></pre></details>
+      </div>
+
+      <div class="card" id="decide-card">
+        <h2>Your decision</h2>
+        <label for="choice">Decision</label>
+        <select id="choice"></select>
+        <label for="reviewer">Your name</label>
+        <input id="reviewer" maxlength="100">
+        <label for="note">Why, in a sentence</label>
+        <textarea id="note" maxlength="2000"></textarea>
+        <p><button id="decide" class="primary">Save decision</button></p>
+        <p id="decide-error" class="error"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Everything on this page comes from the API. Text is always put on the page
+// with textContent, never as HTML, so a case cannot inject code.
+
+const EXAMPLES = {
+  "lending": {
+    "loan_amnt": 18000.0,
+    "term_months": 36,
+    "purpose": "small_business",
+    "application_date": "2015-06-01",
+    "annual_inc": 50000.0,
+    "dti": 23.45,
+    "home_ownership": "RENT",
+    "verification_status": "Verified",
+    "emp_length_years": 3,
+    "earliest_cr_line": "1980-10-01",
+    "fico_range_low": 715.0,
+    "fico_range_high": 719.0,
+    "delinq_2yrs": 0.0,
+    "inq_last_6mths": 0.0,
+    "mths_since_last_delinq": null,
+    "mths_since_last_record": 52.0,
+    "mths_since_last_major_derog": null,
+    "open_acc": 12.0,
+    "pub_rec": 1.0,
+    "revol_bal": 4014.0,
+    "revol_util": 23.9,
+    "total_acc": 27.0,
+    "collections_12_mths_ex_med": 0.0,
+    "acc_now_delinq": 0.0,
+    "tot_coll_amt": 75.0,
+    "tot_cur_bal": 142234.0,
+    "total_rev_hi_lim": 16800.0,
+    "acc_open_past_24mths": 6.0,
+    "avg_cur_bal": 11853.0,
+    "bc_open_to_buy": 639.0,
+    "bc_util": 8.7,
+    "chargeoff_within_12_mths": 0.0,
+    "delinq_amnt": 0.0,
+    "mo_sin_old_il_acct": 415.0,
+    "mo_sin_old_rev_tl_op": 176.0,
+    "mo_sin_rcnt_rev_tl_op": 11.0,
+    "mo_sin_rcnt_tl": 4.0,
+    "mort_acc": 0.0,
+    "mths_since_recent_bc": 32.0,
+    "mths_since_recent_bc_dlq": null,
+    "mths_since_recent_inq": 4.0,
+    "mths_since_recent_revol_delinq": null,
+    "num_accts_ever_120_pd": 0.0,
+    "num_actv_bc_tl": 1.0,
+    "num_actv_rev_tl": 5.0,
+    "num_bc_sats": 1.0,
+    "num_bc_tl": 4.0,
+    "num_il_tl": 14.0,
+    "num_op_rev_tl": 8.0,
+    "num_rev_accts": 13.0,
+    "num_rev_tl_bal_gt_0": 5.0,
+    "num_sats": 12.0,
+    "num_tl_120dpd_2m": 0.0,
+    "num_tl_30dpd": 0.0,
+    "num_tl_90g_dpd_24m": 0.0,
+    "num_tl_op_past_12m": 3.0,
+    "pct_tl_nvr_dlq": 100.0,
+    "percent_bc_gt_75": 0.0,
+    "pub_rec_bankruptcies": 1.0,
+    "tax_liens": 0.0,
+    "tot_hi_cred_lim": 159242.0,
+    "total_bal_ex_mort": 142234.0,
+    "total_bc_limit": 700.0,
+    "total_il_high_credit_limit": 142442.0
+  },
+  "healthcare": {
+    "age": 72,
+    "admission_type": "emergency",
+    "admission_source": "emergency_room",
+    "days_in_hospital": 6,
+    "main_diagnosis": "circulatory",
+    "diagnoses": 9,
+    "lab_tests": 58,
+    "procedures": 1,
+    "medicines": 21,
+    "discharge_to": "home",
+    "blood_sugar_test": "not_measured",
+    "glucose_test": "not_measured",
+    "insulin": "raised",
+    "diabetes_medicines": 2,
+    "medicine_changed": true,
+    "on_diabetes_medicine": true,
+    "outpatient_visits_last_year": 0,
+    "emergency_visits_last_year": 1,
+    "inpatient_stays_last_year": 3
+  }
+};
+
+// What differs between the domains: where to send a case and what a person may choose.
+const DOMAINS = {
+  lending: { start: "/reviews", decide: id => `/reviews/${id}/decision`,
+             choices: { approve: "Approve", decline: "Decline" } },
+  healthcare: { start: "/healthcare/reviews", decide: id => `/healthcare/reviews/${id}/decision`,
+                choices: { standard_discharge: "Standard discharge", follow_up: "Arrange a follow-up" } },
+};
+const CALM = ["approve", "standard_discharge"];
+
+const $ = id => document.getElementById(id);
+let key = sessionStorage.getItem("key") || "";
+let current = null;
+
+async function call(path, body) {
+  const options = { headers: { "X-API-Key": key } };
+  if (body) {
+    options.method = "POST";
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data);
+    throw new Error(`${response.status}: ${detail}`);
+  }
+  return data;
+}
+
+function show(id, visible) { $(id).classList.toggle("hidden", !visible); }
+
+function fillList(id, items, make) {
+  const list = $(id);
+  list.replaceChildren();
+  for (const item of items) {
+    const li = document.createElement("li");
+    make(li, item);
+    list.append(li);
+  }
+  if (!items.length) {
+    const li = document.createElement("li");
+    li.textContent = "None";
+    li.className = "muted";
+    list.append(li);
+  }
+}
+
+// Put a text on the page and turn each [1] into a link to its rule.
+function fillWithCitations(element, text) {
+  element.replaceChildren();
+  for (const part of text.split(/(\[\d+\])/)) {
+    const match = part.match(/^\[(\d+)\]$/);
+    if (!match) { element.append(part); continue; }
+    const link = document.createElement("span");
+    link.className = "cite";
+    link.textContent = part;
+    link.onclick = () => lightRule(Number(match[1]));
+    element.append(link);
+  }
+}
+
+function lightRule(number) {
+  document.querySelectorAll(".rule").forEach(rule => rule.classList.remove("lit"));
+  const rule = $(`rule-${number}`);
+  if (rule) { rule.open = true; rule.classList.add("lit"); rule.scrollIntoView({ behavior: "smooth", block: "center" }); }
+}
+
+async function loadQueue() {
+  const waiting = await call("/reviews/waiting");
+  $("count").textContent = `(${waiting.length})`;
+  const queue = $("queue");
+  queue.replaceChildren();
+  for (const item of waiting) {
+    const button = document.createElement("button");
+    button.textContent = `${item.domain} · ${item.model_decision.replace("_", " ")} · score ${item.score.toFixed(3)}`;
+    button.dataset.id = item.case_id;
+    button.classList.toggle("selected", current === item.case_id);
+    button.onclick = () => openCase(item.case_id);
+    queue.append(button);
+  }
+  if (!waiting.length) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "Nothing is waiting.";
+    queue.append(p);
+  }
+}
+
+async function openCase(id) {
+  const data = await call(`/reviews/${id}`);
+  current = id;
+  document.querySelectorAll("#queue button").forEach(b => b.classList.toggle("selected", b.dataset.id === id));
+  show("empty", false); show("case", true);
+
+  $("case-title").textContent = `${data.domain} case ${data.case_id.slice(0, 8)}`;
+  $("score").textContent = data.score.toFixed(3);
+  $("decision").textContent = data.model_decision.replace("_", " ");
+  $("decision").className = "tag " + (CALM.includes(data.model_decision) ? "ok" : data.model_decision === "review" ? "warn" : "bad");
+  $("status").textContent = data.status === "waiting"
+    ? "Waiting for a person"
+    : `Decided: ${String(data.final_decision).replace("_", " ")}, by ${data.decided_by === "person" ? data.reviewer : "the model"}`;
+
+  fillList("human-reasons", data.human_reasons, (li, text) => li.textContent = text);
+  fillList("reasons", data.reasons, (li, reason) => li.textContent = reason.reason);
+  fillList("checks", data.checks, (li, check) => {
+    const tag = document.createElement("span");
+    tag.className = "tag " + (check.passed ? "ok" : "bad");
+    tag.textContent = check.passed ? "passed" : "failed";
+    li.append(tag, " " + check.name + (check.passed || !check.detail ? "" : `: ${check.detail}`));
+  });
+
+  fillWithCitations($("explanation"), data.review.explanation);
+  show("concerns-box", data.review.concerns.length > 0);
+  fillList("concerns", data.review.concerns, (li, text) => fillWithCitations(li, text));
+
+  const rules = $("rules");
+  rules.replaceChildren();
+  // Each rule is closed until it is clicked. The ones the review cites are marked.
+  const reviewText = [data.review.explanation, ...data.review.concerns].join(" ");
+  (data.passages || []).forEach((passage, index) => {
+    const number = index + 1;
+    const cited = reviewText.includes(`[${number}]`);
+    const box = document.createElement("details");
+    box.className = "rule" + (cited ? " cited" : "");
+    box.id = `rule-${number}`;
+    const where = document.createElement("summary");
+    where.textContent = `[${number}] ${passage.document} · ${passage.section}` + (cited ? "" : " (not cited)");
+    const text = document.createElement("div");
+    text.className = "text";
+    text.textContent = passage.text;
+    box.append(where, text);
+    rules.append(box);
+  });
+  if (!(data.passages || []).length) rules.textContent = "The rules were not saved for this case.";
+
+  $("request").textContent = JSON.stringify(data.request, null, 2);
+
+  const domain = DOMAINS[data.domain];
+  show("decide-card", data.status === "waiting" && Boolean(domain));
+  if (domain) {
+    const choice = $("choice");
+    choice.replaceChildren();
+    for (const [value, label] of Object.entries(domain.choices)) choice.append(new Option(label, value));
+  }
+  $("decide-error").textContent = "";
+  $("decide").dataset.domain = data.domain;
+}
+
+async function saveDecision() {
+  const domain = DOMAINS[$("decide").dataset.domain];
+  $("decide-error").textContent = "";
+  $("decide").disabled = true;
+  try {
+    await call(domain.decide(current), {
+      choice: $("choice").value, reviewer: $("reviewer").value, note: $("note").value,
+    });
+    $("note").value = "";
+    await openCase(current);
+    await loadQueue();
+  } catch (error) {
+    $("decide-error").textContent = error.message.startsWith("422")
+      ? "Please give your name and a note of at least 10 characters."
+      : error.message;
+  } finally {
+    $("decide").disabled = false;
+  }
+}
+
+async function sendExample(name) {
+  $("new-status").textContent = "The agent is reviewing the case...";
+  document.querySelectorAll("[data-example]").forEach(b => b.disabled = true);
+  try {
+    const data = await call(DOMAINS[name].start, EXAMPLES[name]);
+    $("new-status").textContent = data.status === "waiting" ? "Done. The case is waiting." : "Done. No person was needed.";
+    await loadQueue();
+    await openCase(data.case_id);
+  } catch (error) {
+    $("new-status").textContent = error.message;
+  } finally {
+    document.querySelectorAll("[data-example]").forEach(b => b.disabled = false);
+  }
+}
+
+async function openDesk() {
+  $("key-error").textContent = "";
+  try {
+    await loadQueue();
+    sessionStorage.setItem("key", key);
+    show("key-card", false); show("queue-card", true); show("new-card", true); show("sign-out", true);
+  } catch (error) {
+    $("key-error").textContent = error.message.startsWith("401") ? "That key was not accepted." : error.message;
+  }
+}
+
+$("use-key").onclick = () => { key = $("key").value.trim(); openDesk(); };
+$("key").onkeydown = event => { if (event.key === "Enter") $("use-key").click(); };
+$("sign-out").onclick = () => { sessionStorage.removeItem("key"); location.reload(); };
+$("refresh").onclick = () => loadQueue();
+$("decide").onclick = saveDecision;
+document.querySelectorAll("[data-example]").forEach(b => b.onclick = () => sendExample(b.dataset.example));
+if (key) openDesk();
+</script>
+</body>
+</html>

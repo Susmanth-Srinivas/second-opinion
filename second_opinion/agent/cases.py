@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS case_reviews (
     reasons         jsonb NOT NULL,
     checks          jsonb NOT NULL,
     review          jsonb NOT NULL,
+    passages        jsonb NOT NULL DEFAULT '[]',
     human_reasons   jsonb NOT NULL,
     status          text NOT NULL CHECK (status IN ('waiting', 'decided')),
     final_decision  text,
@@ -30,11 +31,11 @@ CREATE TABLE IF NOT EXISTS case_reviews (
 INSERT_SQL = """
 INSERT INTO case_reviews (
     case_id, domain, model_version, request, score, model_decision, reasons,
-    checks, review, human_reasons, status, final_decision, decided_by, decided_at
+    checks, review, passages, human_reasons, status, final_decision, decided_by, decided_at
 )
 VALUES (
     %(case_id)s, %(domain)s, %(model_version)s, %(request)s, %(score)s,
-    %(model_decision)s, %(reasons)s, %(checks)s, %(review)s, %(human_reasons)s,
+    %(model_decision)s, %(reasons)s, %(checks)s, %(review)s, %(passages)s, %(human_reasons)s,
     %(status)s, %(final_decision)s, %(decided_by)s,
     CASE WHEN %(status)s::text = 'decided' THEN now() END
 )
@@ -58,6 +59,13 @@ DROP_OLD_RULE_SQL = (
 )
 
 
+# The rules the agent found were not stored at first. The reviewer screen
+# shows them next to the review, so a table created before gets the column.
+ADD_PASSAGES_SQL = (
+    "ALTER TABLE case_reviews ADD COLUMN IF NOT EXISTS passages jsonb NOT NULL DEFAULT '[]'"
+)
+
+
 class CaseNotWaiting(Exception):
     """The case does not exist or was already decided."""
 
@@ -66,6 +74,7 @@ def create_table(database_url: str) -> None:
     with psycopg.connect(database_url) as conn:
         conn.execute(CREATE_TABLE_SQL)
         conn.execute(DROP_OLD_RULE_SQL)
+        conn.execute(ADD_PASSAGES_SQL)
 
 
 def save_case(database_url: str, domain: str, model_version: str, state: dict) -> None:
@@ -81,6 +90,13 @@ def save_case(database_url: str, domain: str, model_version: str, state: dict) -
         "reasons": Jsonb(state["reasons"]),
         "checks": Jsonb(state["checks"]),
         "review": Jsonb(state["review"]),
+        # Only what the reviewer reads: where each rule is from and its text.
+        "passages": Jsonb(
+            [
+                {"document": p.get("document"), "section": p.get("section"), "text": p.get("text")}
+                for p in state.get("passages", [])
+            ]
+        ),
         "human_reasons": Jsonb(state["human_reasons"]),
         "status": "waiting" if waiting else "decided",
         "final_decision": None if waiting else state["decision"],

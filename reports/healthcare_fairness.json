@@ -1,0 +1,321 @@
+{
+  "test_stays": 14851,
+  "flagged_means": "follow_up, a score of 0.2 or more",
+  "groupings": {
+    "race": {
+      "groups": {
+        "everyone": {
+          "people": 14851,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1111,
+          "outcome_count": 1650,
+          "average_score": 0.1146,
+          "flagged_rate": 0.0798,
+          "flagged_rate_range": [
+            0.0755,
+            0.0843
+          ],
+          "caught_rate": 0.1915,
+          "false_alarm_rate": 0.0658,
+          "auc": 0.6583
+        },
+        "Caucasian": {
+          "people": 11177,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1143,
+          "outcome_count": 1278,
+          "average_score": 0.1157,
+          "flagged_rate": 0.0766,
+          "flagged_rate_range": [
+            0.0718,
+            0.0817
+          ],
+          "caught_rate": 0.1956,
+          "false_alarm_rate": 0.0612,
+          "auc": 0.6573
+        },
+        "AfricanAmerican": {
+          "people": 2764,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1042,
+          "outcome_count": 288,
+          "average_score": 0.115,
+          "flagged_rate": 0.0991,
+          "flagged_rate_range": [
+            0.0885,
+            0.1108
+          ],
+          "caught_rate": 0.1632,
+          "false_alarm_rate": 0.0917,
+          "auc": 0.6428
+        },
+        "not recorded": {
+          "people": 317,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.082,
+          "outcome_count": 26,
+          "average_score": 0.0997,
+          "flagged_rate": 0.0442,
+          "flagged_rate_range": [
+            0.0265,
+            0.0728
+          ],
+          "caught_rate": 0.0769,
+          "false_alarm_rate": 0.0412,
+          "auc": 0.64
+        },
+        "Hispanic": {
+          "people": 263,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1027,
+          "outcome_count": 27,
+          "average_score": 0.1054,
+          "flagged_rate": 0.0875,
+          "flagged_rate_range": [
+            0.059,
+            0.1278
+          ],
+          "caught_rate": 0.3333,
+          "false_alarm_rate": 0.0593,
+          "auc": 0.7782
+        },
+        "Other": {
+          "people": 229,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.0961,
+          "outcome_count": 22,
+          "average_score": 0.0998,
+          "flagged_rate": 0.0655,
+          "flagged_rate_range": [
+            0.0401,
+            0.1052
+          ],
+          "caught_rate": 0.3636,
+          "false_alarm_rate": 0.0338,
+          "auc": 0.7253
+        },
+        "Asian": {
+          "people": 101,
+          "too_small_to_judge": true,
+          "outcome_rate": 0.0891,
+          "outcome_count": 9,
+          "average_score": 0.094,
+          "flagged_rate": 0.0297,
+          "flagged_rate_range": [
+            0.0102,
+            0.0837
+          ],
+          "caught_rate": 0.0,
+          "false_alarm_rate": 0.0326,
+          "auc": 0.663
+        }
+      },
+      "largest_gaps": [
+        {
+          "measure": "flagged_rate",
+          "highest": "AfricanAmerican",
+          "lowest": "not recorded",
+          "gap": 0.0549
+        },
+        {
+          "measure": "caught_rate",
+          "highest": "Other",
+          "lowest": "not recorded",
+          "gap": 0.2867
+        },
+        {
+          "measure": "false_alarm_rate",
+          "highest": "AfricanAmerican",
+          "lowest": "Other",
+          "gap": 0.0579
+        },
+        {
+          "measure": "auc",
+          "highest": "Hispanic",
+          "lowest": "not recorded",
+          "gap": 0.1382
+        }
+      ]
+    },
+    "gender": {
+      "groups": {
+        "everyone": {
+          "people": 14851,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1111,
+          "outcome_count": 1650,
+          "average_score": 0.1146,
+          "flagged_rate": 0.0798,
+          "flagged_rate_range": [
+            0.0755,
+            0.0843
+          ],
+          "caught_rate": 0.1915,
+          "false_alarm_rate": 0.0658,
+          "auc": 0.6583
+        },
+        "Female": {
+          "people": 7990,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1096,
+          "outcome_count": 876,
+          "average_score": 0.1179,
+          "flagged_rate": 0.0861,
+          "flagged_rate_range": [
+            0.0802,
+            0.0925
+          ],
+          "caught_rate": 0.2055,
+          "false_alarm_rate": 0.0714,
+          "auc": 0.6636
+        },
+        "Male": {
+          "people": 6861,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1128,
+          "outcome_count": 774,
+          "average_score": 0.1108,
+          "flagged_rate": 0.0724,
+          "flagged_rate_range": [
+            0.0665,
+            0.0788
+          ],
+          "caught_rate": 0.1757,
+          "false_alarm_rate": 0.0593,
+          "auc": 0.6533
+        }
+      },
+      "largest_gaps": [
+        {
+          "measure": "flagged_rate",
+          "highest": "Female",
+          "lowest": "Male",
+          "gap": 0.0137
+        },
+        {
+          "measure": "caught_rate",
+          "highest": "Female",
+          "lowest": "Male",
+          "gap": 0.0298
+        },
+        {
+          "measure": "false_alarm_rate",
+          "highest": "Female",
+          "lowest": "Male",
+          "gap": 0.0121
+        },
+        {
+          "measure": "auc",
+          "highest": "Female",
+          "lowest": "Male",
+          "gap": 0.0103
+        }
+      ]
+    },
+    "age": {
+      "groups": {
+        "everyone": {
+          "people": 14851,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1111,
+          "outcome_count": 1650,
+          "average_score": 0.1146,
+          "flagged_rate": 0.0798,
+          "flagged_rate_range": [
+            0.0755,
+            0.0843
+          ],
+          "caught_rate": 0.1915,
+          "false_alarm_rate": 0.0658,
+          "auc": 0.6583
+        },
+        "60 to 79": {
+          "people": 7031,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1115,
+          "outcome_count": 784,
+          "average_score": 0.1165,
+          "flagged_rate": 0.0741,
+          "flagged_rate_range": [
+            0.0682,
+            0.0805
+          ],
+          "caught_rate": 0.1607,
+          "false_alarm_rate": 0.0632,
+          "auc": 0.6398
+        },
+        "40 to 59": {
+          "people": 4008,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1053,
+          "outcome_count": 422,
+          "average_score": 0.1031,
+          "flagged_rate": 0.0806,
+          "flagged_rate_range": [
+            0.0726,
+            0.0894
+          ],
+          "caught_rate": 0.2251,
+          "false_alarm_rate": 0.0636,
+          "auc": 0.6829
+        },
+        "80 and over": {
+          "people": 2869,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1182,
+          "outcome_count": 339,
+          "average_score": 0.1265,
+          "flagged_rate": 0.0708,
+          "flagged_rate_range": [
+            0.0619,
+            0.0807
+          ],
+          "caught_rate": 0.1445,
+          "false_alarm_rate": 0.0609,
+          "auc": 0.6288
+        },
+        "under 40": {
+          "people": 943,
+          "too_small_to_judge": false,
+          "outcome_rate": 0.1113,
+          "outcome_count": 105,
+          "average_score": 0.1136,
+          "flagged_rate": 0.1463,
+          "flagged_rate_range": [
+            0.1252,
+            0.1703
+          ],
+          "caught_rate": 0.4381,
+          "false_alarm_rate": 0.1098,
+          "auc": 0.7451
+        }
+      },
+      "largest_gaps": [
+        {
+          "measure": "flagged_rate",
+          "highest": "under 40",
+          "lowest": "80 and over",
+          "gap": 0.0755
+        },
+        {
+          "measure": "caught_rate",
+          "highest": "under 40",
+          "lowest": "80 and over",
+          "gap": 0.2936
+        },
+        {
+          "measure": "false_alarm_rate",
+          "highest": "under 40",
+          "lowest": "80 and over",
+          "gap": 0.0489
+        },
+        {
+          "measure": "auc",
+          "highest": "under 40",
+          "lowest": "80 and over",
+          "gap": 0.1163
+        }
+      ]
+    }
+  }
+}
